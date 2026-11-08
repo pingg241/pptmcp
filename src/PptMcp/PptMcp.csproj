@@ -1,0 +1,45 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net8.0-windows</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <RootNamespace>PptMcp</RootNamespace>
+    <Version>0.1.0</Version>
+  </PropertyGroup>
+
+  <!--
+    Office PIA 随 Office 一起装在 GAC 里（Office 2013+ 都是 15.0.0.0）。
+    嵌入互操作类型后运行时不依赖这两个 DLL。路径不同时可用 -p:OfficePiaRoot=... 覆盖。
+  -->
+  <PropertyGroup>
+    <OfficePiaRoot Condition="'$(OfficePiaRoot)' == ''">$(SystemRoot)\assembly\GAC_MSIL</OfficePiaRoot>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Reference Include="office">
+      <HintPath>$(OfficePiaRoot)\office\15.0.0.0__71e9bce111e9429c\office.dll</HintPath>
+      <EmbedInteropTypes>true</EmbedInteropTypes>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="Microsoft.Office.Interop.PowerPoint">
+      <HintPath>$(OfficePiaRoot)\Microsoft.Office.Interop.PowerPoint\15.0.0.0__71e9bce111e9429c\Microsoft.Office.Interop.PowerPoint.dll</HintPath>
+      <EmbedInteropTypes>true</EmbedInteropTypes>
+      <Private>false</Private>
+    </Reference>
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- 图表逐步动画的模板：一页只有一个 3 系列 × 4 类别的柱形图（id 2），动画 XML 在运行时写入 -->
+    <EmbeddedResource Include="Resources\chart-build-template.pptx" LogicalName="chart-build-template.pptx" />
+    <!-- 各类图表的原生模板（图表 XML、样式、配色），由 tools/ChartTemplates 从 PowerPoint 采集 -->
+    <EmbeddedResource Include="Resources\chart-templates.zip" LogicalName="chart-templates.zip" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.Extensions.Hosting" Version="10.0.13" />
+    <PackageReference Include="ModelContextProtocol" Version="2.3.0" />
+  </ItemGroup>
+
+</Project>

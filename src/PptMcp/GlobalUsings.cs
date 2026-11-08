@@ -1,0 +1,33 @@
+global using System.ComponentModel;
+global using Microsoft.Office.Interop.PowerPoint;
+global using ModelContextProtocol;
+
+// Office.Core 里有不少和 PowerPoint 同名的类型（Shape、TextFrame 等），只按需取别名，避免歧义。
+global using Font2 = Microsoft.Office.Core.Font2;
+global using MsoAlignCmd = Microsoft.Office.Core.MsoAlignCmd;
+global using MsoArrowheadStyle = Microsoft.Office.Core.MsoArrowheadStyle;
+global using MsoAutoShapeType = Microsoft.Office.Core.MsoAutoShapeType;
+global using MsoAutoSize = Microsoft.Office.Core.MsoAutoSize;
+global using MsoBulletType = Microsoft.Office.Core.MsoBulletType;
+global using MsoDistributeCmd = Microsoft.Office.Core.MsoDistributeCmd;
+global using MsoFillType = Microsoft.Office.Core.MsoFillType;
+global using MsoFlipCmd = Microsoft.Office.Core.MsoFlipCmd;
+global using MsoFontLanguageIndex = Microsoft.Office.Core.MsoFontLanguageIndex;
+global using MsoGradientStyle = Microsoft.Office.Core.MsoGradientStyle;
+global using MsoLineDashStyle = Microsoft.Office.Core.MsoLineDashStyle;
+global using MsoParagraphAlignment = Microsoft.Office.Core.MsoParagraphAlignment;
+global using MsoShapeType = Microsoft.Office.Core.MsoShapeType;
+global using MsoSmartArtNodePosition = Microsoft.Office.Core.MsoSmartArtNodePosition;
+global using MsoTextOrientation = Microsoft.Office.Core.MsoTextOrientation;
+global using MsoTextStrike = Microsoft.Office.Core.MsoTextStrike;
+global using MsoTextUnderlineType = Microsoft.Office.Core.MsoTextUnderlineType;
+global using MsoThemeColorSchemeIndex = Microsoft.Office.Core.MsoThemeColorSchemeIndex;
+global using MsoTriState = Microsoft.Office.Core.MsoTriState;
+global using MsoVerticalAnchor = Microsoft.Office.Core.MsoVerticalAnchor;
+global using MsoZOrderCmd = Microsoft.Office.Core.MsoZOrderCmd;
+global using SmartArt = Microsoft.Office.Core.SmartArt;
+global using SmartArtLayout = Microsoft.Office.Core.SmartArtLayout;
+global using SmartArtNode = Microsoft.Office.Core.SmartArtNode;
+global using SmartArtNodes = Microsoft.Office.Core.SmartArtNodes;
+global using TextRange2 = Microsoft.Office.Core.TextRange2;
+global using XlChartType = Microsoft.Office.Core.XlChartType;
