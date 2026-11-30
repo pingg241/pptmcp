@@ -69,7 +69,8 @@ internal sealed partial class ComInvoker(Application app, Func<Presentation> pre
             Invoke(target, last.Name, BindingFlags.PutRefDispProperty, args);
         }
 
-        return Describe(Ppt.Try(() => Walk(root, segments)));
+        // 只读回刚设置的属性：重走整条路径会把路径里的方法（如 Shapes.AddShape(...)、PictureEffects.Insert(...)）再调用一次
+        return Describe(Ppt.Try(() => GetMember(target, last)));
     }
 
     public object Members(string path)
@@ -215,9 +216,40 @@ internal sealed partial class ComInvoker(Application app, Func<Presentation> pre
         JsonValueKind.True => true,
         JsonValueKind.False => false,
         JsonValueKind.Null => Missing.Value,
-        JsonValueKind.Array => element.EnumerateArray().Select(Convert).ToArray(),
+        JsonValueKind.Array => ToPointArray(element) ?? (object)element.EnumerateArray().Select(Convert).ToArray(),
         _ => throw new McpException($"Unsupported argument {element.GetRawText()}; use numbers, strings, booleans, null or arrays."),
     };
+
+    /// <summary>
+    /// 等长数字数组组成的数组（如 [[0,0],[100,0],[50,80]]）转成二维 float 数组，
+    /// 对应 Shapes.AddPolyline / AddCurve 的 SafeArrayOfPoints；其余数组仍按一维对象数组传。
+    /// </summary>
+    private static float[,]? ToPointArray(JsonElement element)
+    {
+        var rows = element.EnumerateArray().ToList();
+        if (rows.Count == 0 || rows.Any(r => r.ValueKind != JsonValueKind.Array))
+        {
+            return null;
+        }
+
+        var width = rows[0].GetArrayLength();
+        if (width == 0 || rows.Any(r => r.GetArrayLength() != width || r.EnumerateArray().Any(c => c.ValueKind != JsonValueKind.Number)))
+        {
+            return null;
+        }
+
+        var points = new float[rows.Count, width];
+        for (var i = 0; i < rows.Count; i++)
+        {
+            var j = 0;
+            foreach (var cell in rows[i].EnumerateArray())
+            {
+                points[i, j++] = cell.GetSingle();
+            }
+        }
+
+        return points;
+    }
 
     private static object? Describe(object? value) => value switch
     {
