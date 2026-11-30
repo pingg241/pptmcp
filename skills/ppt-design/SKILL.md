@@ -50,8 +50,11 @@ description: 用 pptmcp 新建、重做或美化 PowerPoint。根据用途、受
 | 页面尺寸、字符格式、墨迹、公式、组件库、插件对照、只有 UI 的功能 | `references/pro-features.md` |
 | 用户点名某种风格（发布会、玻璃、国潮、瑞士……） | `references/style-recipes.md` |
 | `com_invoke` 写法、读回法、常用枚举、禁区 | `references/com-recipes.md` |
+| 某个技法的完整操作卡：界面路径、参数、图层、实现、常见错误、兼容、验收、来源 | `references/cards-vector.md`（矢量、填充、蒙版）、`cards-effects.md`（光影、材质、三维）、`cards-picture-text.md`（图片、文字、构图）、`cards-motion.md`（平滑、动画、交互、图表、母版、组合） |
+| 读写 .pptx 的 XML、生成端不是 PowerPoint | `references/openxml.md`；测试稿 `scripts/openxml_samples.py` |
+| 某条说法有多可靠、出自哪里 | `references/sources.md` |
 
-这些文件里大量用 `com_invoke`。写之前看一眼 `com-recipes.md`：方法写在路径里，对象用 `"=路径"` 传，三态布尔用 -1 / 0，枚举传数字；**不要给 `AnimationSettings` 赋值**（会毁掉整页动画）。标 [需实测] 的成员第一次用先 `get` 读回或渲染确认。只有 UI 才能做的（缩放定位、素材库、录屏、Cameo、插入字幕等），告诉用户在哪点，不要假装做到了。
+这些文件里大量用 `com_invoke`。写之前看一眼 `com-recipes.md`：方法写在路径里，对象用 `"=路径"` 传，三态布尔用 -1 / 0，枚举传数字；**不要给 `AnimationSettings` 赋值**（会毁掉整页动画）。标 [需实测]、"待实测"、"单源"或"视频单源"的做法第一次用先 `get` 读回或渲染确认（标记含义见 `references/sources.md`）。只有 UI 才能做的（缩放定位、素材库、录屏、Cameo、插入字幕等），告诉用户在哪点，不要假装做到了。
 
 ## 交付要求
 
