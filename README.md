@@ -2,7 +2,7 @@
 
 通过 COM 实时控制本机 PowerPoint 的 MCP 服务器（C# / .NET 8）。模型的每一步操作用户都能在 PowerPoint 窗口里实时看到；`render_slide` 把幻灯片渲染成图片返回给模型，形成"编辑 → 看图 → 修正"的闭环。
 
-常用功能有专门的工具（44 个），其余的 PowerPoint 对象模型可以通过 `com_invoke` 直接访问。
+常用功能有专门的工具（46 个），其余的 PowerPoint 对象模型可以通过 `com_invoke` 直接访问。
 
 ## 环境要求
 
@@ -71,7 +71,7 @@ pi mcp add pptmcp -- E:\pptmcp\publish\PptMcp.exe
 
 ### com_invoke
 
-路径写法同 VBA，例如 `Slides(2).Shapes("标题 1").TextFrame.TextRange.Font.Size`；以 `Application` 开头时从应用对象出发，否则从文稿出发。`action` 为 `get` / `set` / `members`；参数值写 JSON，`"=Slides(1)"` 表示引用另一个对象。
+路径写法同 VBA，例如 `Slides(2).Shapes("标题 1").TextFrame.TextRange.Font.Size`；以 `Application` 开头时从应用对象出发，否则从文稿出发。`action` 为 `get` / `set` / `members`；路径里的方法在 `get` 时被调用（如 `Slides(1).Shapes.AddShape(1, 10, 10, 50, 50)`）。参数值写 JSON：`"=Slides(1)"` 表示引用另一个对象（`"=="` 开头转义为字面的 `=`），`null` 跳过可选参数，数组按数组传（如 `Shapes.Range(["A","B"])`），等长数字数组组成的数组转成二维点数组（如 `Shapes.AddPolyline([[0,0],[120,0],[60,90],[0,0]])`）。写法、读回法和常用枚举见 `skills/ppt-design/references/com-recipes.md`。
 
 出于安全考虑，`Run`、`VBE`、`VBProject`、`Quit`、`FollowHyperlink`、`COMAddIns` 等成员默认被拦截；确实需要时给服务器设置环境变量 `PPTMCP_ALLOW_UNSAFE_COM=1`。
 
@@ -116,7 +116,7 @@ pi mcp add pptmcp -- E:\pptmcp\publish\PptMcp.exe
 
 ## 设计 skill
 
-`skills/ppt-design/` 教模型按用途、受众和内容关系设计幻灯片。主文件区分交付要求、设计判断和工具配方；参考文件保留可直接使用或改造的色板、字体、坐标与工具示例，并说明如何按任务选择。允许自定视觉方向，用同一题材的不同用途示例避免关键词套风格。每页渲染后检查重点、分组和阅读顺序，最后用 `score_design` 定位错误并按场景判断建议，不用统一审美分数约束设计。格式遵循 Agent Skills 规范，pi、Claude Code 等支持 skill 的客户端都能用：
+`skills/ppt-design/` 教模型按用途、受众和内容关系设计幻灯片。主文件区分交付要求、设计判断和工具配方；参考文件保留可直接使用或改造的色板、字体、坐标与工具示例，并说明如何按任务选择。允许自定视觉方向，用同一题材的不同用途示例避免关键词套风格。每页渲染后检查重点、分组和阅读顺序，最后用 `score_design` 定位错误并按场景判断建议，不用统一审美分数约束设计。除了基础的版式、配色、字体、图表、动画参考，还有一组进阶参考：布尔运算与矢量、图片蒙版与毛玻璃、光影三维与文字特效、构图与网格、平滑切换和动画进阶、交互、信息可视化、母版主题、图标、视频音频、交付（无障碍、导出、体积）、专业与隐藏功能（含插件功能的原生对照）、风格配方和 `com_invoke` 配方；`references/techniques.md` 按"想要什么效果"索引全部技法。格式遵循 Agent Skills 规范，pi、Claude Code 等支持 skill 的客户端都能用：
 
 - **pi**：在 `~/.pi/agent/settings.json` 里加 `"skills": ["E:/pptmcp/skills"]`，直接读仓库里的文件，改了 `/reload` 即生效。
 - **Claude Code**：把整个 `skills/ppt-design` 目录复制（或建目录联接）到 `~/.claude/skills/ppt-design`。

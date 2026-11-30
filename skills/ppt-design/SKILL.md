@@ -25,8 +25,33 @@ description: 用 pptmcp 新建、重做或美化 PowerPoint。根据用途、受
    - 图表和文字参考 `references/charts.md`、`references/typography.md`；
    - 需要背景、点缀、图片时，再读 `references/backgrounds.md`、`references/decor.md`、`references/images.md`；
    - 有运动或逐步讲解需求时读 `references/animation.md`，搭这一页时安排动画。
+   - 需要更强的表现力或某个具体效果时，从 `references/techniques.md` 按效果查技法和文件（见下面的"进阶参考"）。
 5. **看图修改**：用 `render_slide` 看实际效果，`check_slide` 查问题；动画用 `preview_animation` 看。按 `references/review.md` 检查重点、阅读顺序和关系。先改最影响理解的一处，再看效果。
 6. **全篇复查**：连看各页，检查重复是否帮助比较、变化是否表达转折。最后用 `score_design` 定位错误和待判断项，处理方式见 `references/scoring.md`。它不裁定风格优劣，也不能代替看图。
+7. **交付**：替代文字、阅读顺序、字体嵌入、导出格式和文件体积按 `references/delivery.md` 收尾。
+
+## 进阶参考
+
+基础稿用上面的文件就够。下面这些在需要某种效果或场景时再读；`references/techniques.md` 是按"想要什么效果"排的总索引。
+
+| 需要 | 读 |
+|---|---|
+| 合并形状、任意曲线、编辑顶点、渐变深挖、控点 | `references/shapes.md` |
+| 图片裁剪、蒙版、人在字前、调色、毛玻璃、样机 | `references/pictures.md` |
+| 阴影层次、发光倒影、材质、三维、文字特效 | `references/effects.md` |
+| 纵深、动势、网格、多图排版、大画布镜头 | `references/composition.md` |
+| 平滑切换进阶、缓动、自定义路径、关键帧、导出视频 | `references/animation.md` 的进阶部分 |
+| 触发器、菜单导航、自定义放映、测验、展台 | `references/interaction.md` |
+| 图表改造、形状按数据画、图示、SmartArt、仪表板 | `references/infographics.md` |
+| 主题色纪律、东亚字体槽、版式、占位符、模板包 | `references/masters.md` |
+| 图标来源、着色、转形状、插画风格 | `references/icons.md` |
+| 视频、音频、背景视频、Cinemagraph | `references/media.md` |
+| 无障碍、导出、体积、字体、兼容 | `references/delivery.md` |
+| 页面尺寸、字符格式、墨迹、公式、组件库、插件对照、只有 UI 的功能 | `references/pro-features.md` |
+| 用户点名某种风格（发布会、玻璃、国潮、瑞士……） | `references/style-recipes.md` |
+| `com_invoke` 写法、读回法、常用枚举、禁区 | `references/com-recipes.md` |
+
+这些文件里大量用 `com_invoke`。写之前看一眼 `com-recipes.md`：方法写在路径里，对象用 `"=路径"` 传，三态布尔用 -1 / 0，枚举传数字；**不要给 `AnimationSettings` 赋值**（会毁掉整页动画）。标 [需实测] 的成员第一次用先 `get` 读回或渲染确认。只有 UI 才能做的（缩放定位、素材库、录屏、Cameo、插入字幕等），告诉用户在哪点，不要假装做到了。
 
 ## 交付要求
 
@@ -99,3 +124,6 @@ description: 用 pptmcp 新建、重做或美化 PowerPoint。根据用途、受
 - 元素可设置 `link` 和 `hoverLink`，支持 `slide:N`、`lastViewed` 等导航；待创建的目标页会在加页、复制或导入后解析。交付前确认所有目标页都已存在。
 - `animation` 或 `animations` 支持 `stagger`、`dx` / `dy`、`scale`、`triggerShapeId`、`moveTo`。参数限制与例子见 `references/animation.md`。
 - `!!Decor ` 同时表示装饰和跨页 Morph 配对。只把不承担必要信息的元素标记为装饰，不能用改名绕过可读性检查。
+- 切换效果除 `morph` 外还有 `morphWords`、`morphChars`（按词、按字符变形），用法见 `references/animation.md`。
+- `add_media` 的 `autoPlay`、`loop` 做进页自动播放和循环；海报帧、淡入淡出、触发播放见 `references/media.md`。
+- `update_shape` 的 `altText` 写替代文字；`save_presentation` 的 `embedFonts` 嵌入字体；`export_presentation` 导出 PDF 或按倍数导出 PNG。其他格式（MP4、GIF、图片版、SVG）见 `references/delivery.md`。
