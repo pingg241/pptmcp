@@ -31,6 +31,7 @@ internal static class ShapeDescriber
             // 表格、图表、组合的 Fill 不代表实际外观（表格会报黑色），不输出
             Fill = hasTable || hasChart || hasSmartArt || type == MsoShapeType.msoGroup ? null : Fills.Describe(shape.Fill),
             Link = ClickActions.Describe(shape),
+            HoverLink = ClickActions.Describe(shape, PpMouseActivation.ppMouseOver),
         };
 
         if (hasSmartArt)

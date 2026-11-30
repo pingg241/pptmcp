@@ -128,6 +128,7 @@ public sealed class SlideTools(PowerPointSession ppt)
                 copy.MoveTo(Math.Clamp(target, 1, p.Slides.Count));
             }
 
+            ClickActions.ResolvePending(p);
             Ppt.ShowSlide(p, copy.SlideIndex);
             return $"Created slide {copy.SlideIndex} as a copy of slide {slide}.";
         }, cancellationToken);

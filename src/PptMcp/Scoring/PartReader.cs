@@ -47,7 +47,7 @@ internal static partial class PartReader
     private static Part ReadOne(Shape shape)
     {
         var kind = KindOf(shape);
-        var hasFill = kind is PartKind.Box or PartKind.Text && Ppt.Try(() => Ppt.IsTrue(shape.Fill.Visible));
+        var hasFill = kind is PartKind.Box or PartKind.Text or PartKind.Furniture && Ppt.Try(() => Ppt.IsTrue(shape.Fill.Visible));
         var fillType = hasFill ? Ppt.Try(() => (MsoFillType?)shape.Fill.Type) : null;
         if (fillType == MsoFillType.msoFillPicture)
         {
@@ -59,7 +59,7 @@ internal static partial class PartReader
         var lineRgb = kind is PartKind.Box or PartKind.Text or PartKind.Line && Ppt.Try(() => Ppt.IsTrue(shape.Line.Visible))
             ? Ppt.Try(() => (int?)shape.Line.ForeColor.RGB)
             : null;
-        var text = kind is PartKind.Text or PartKind.Box && Ppt.HasText(shape) ? ReadText(shape) : null;
+        var text = kind is PartKind.Text or PartKind.Box or PartKind.Furniture && Ppt.HasText(shape) ? ReadText(shape) : null;
 
         return new Part(
             shape.Id,
@@ -103,7 +103,11 @@ internal static partial class PartReader
             MsoShapeType.msoPicture or MsoShapeType.msoLinkedPicture => PartKind.Picture,
             MsoShapeType.msoMedia => PartKind.Media,
             MsoShapeType.msoTextBox => PartKind.Text,
-            MsoShapeType.msoPlaceholder => Ppt.IsTrue(shape.HasTextFrame) ? PartKind.Text : PartKind.Other,
+            MsoShapeType.msoPlaceholder => shape.PlaceholderFormat.Type is
+                PpPlaceholderType.ppPlaceholderSlideNumber or PpPlaceholderType.ppPlaceholderFooter or
+                PpPlaceholderType.ppPlaceholderHeader or PpPlaceholderType.ppPlaceholderDate
+                ? PartKind.Furniture
+                : Ppt.IsTrue(shape.HasTextFrame) ? PartKind.Text : PartKind.Other,
             MsoShapeType.msoAutoShape or MsoShapeType.msoFreeform => PartKind.Box,
             _ => PartKind.Other,
         };

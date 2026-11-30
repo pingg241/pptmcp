@@ -12,6 +12,7 @@ internal enum PartKind
     Table,
     Diagram,
     Media,
+    Furniture, // 页眉、页脚、日期和页码：保留可读性检查，不参与正文统计
     Other,
 }
 

@@ -91,6 +91,7 @@ public sealed class DeckTools(PowerPointSession ppt)
 
             // InsertFromFile 的 Index 是"插在这一页之后"
             var inserted = p.Slides.InsertFromFile(fullPath, at - 1, fromSlide, toSlide ?? -1);
+            ClickActions.ResolvePending(p, force: true);
             Ppt.ShowSlide(p, at);
             return $"Inserted {inserted} slide(s) at positions {at}–{at + inserted - 1}; the presentation now has {p.Slides.Count}.";
         }, cancellationToken);

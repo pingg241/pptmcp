@@ -40,3 +40,11 @@
 - 视觉方向是否仍然适合用途？实际素材不适合最初方向时，可以调整方向。
 - 结尾是否完成这场演示的任务：给结论、促成行动、提供讨论背景或进入问答？
 - 用 `score_design` 复核错误和建议，按 `scoring.md` 处理。它没有审美总分，不要求修掉所有建议。
+
+## 有交互时额外核对
+
+`get_slide` 的动画列表包含主序列与交互序列；`interactiveSequence`、`triggerShapeId` 标记交互来源。删除使用当前返回的全局 `index`，或按 `shapeId` 删除该形状的所有动画。
+
+`preview_animation` 只为主时间线生成关键帧，交互序列列在 `triggers` 中；它不模拟按钮点击或网页、页间链接。交互页面要核对触发器与目标，并实际放映点击检查。Morph 信息在 `morph.morphs`、`morph.fadesOut` 中。
+
+单页渲染用 `{"tool":"render_slide","slide":3}`；单页设计检查用 `{"tool":"score_design","slides":"3"}`。两者的参数不同。

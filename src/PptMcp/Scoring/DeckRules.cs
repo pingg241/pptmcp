@@ -44,7 +44,7 @@ internal static partial class DeckRules
     // 版式名 + 每个内容元素的类型和所在的大致格子
     private static string Signature(SlideFacts f) =>
         f.Layout + "|" + string.Join(",", f.Parts
-            .Where(p => !p.IsTitle && p.Kind != PartKind.Other)
+            .Where(p => !p.IsTitle && p.Kind is not (PartKind.Other or PartKind.Furniture))
             .Select(p => $"{p.Kind}@{(int)(p.Rect.Left / 72)}:{(int)(p.Rect.Top / 90)}")
             .Order());
 
@@ -76,7 +76,7 @@ internal static partial class DeckRules
         marks.When(fonts > 4, $"{fonts} font families: check whether they have distinct roles such as headings, body, code or language");
 
         var hues = slides.SelectMany(SlideRules.HueFamilies).Distinct().Count();
-        marks.When(hues > 2, $"{hues} different vivid hues across the deck: keep category and brand meanings consistent; multiple colors can be appropriate");
+        marks.When(hues > 3, $"{hues} different vivid hues across the deck: keep category and brand meanings consistent; multiple colors can be appropriate");
     }
 
     private static void Variety(IReadOnlyList<SlideFacts> slides, Marks marks)
@@ -117,7 +117,7 @@ internal static partial class DeckRules
 
     private static void TemplateTells(IReadOnlyList<SlideFacts> slides, Marks marks)
     {
-        var texts = slides.SelectMany(f => f.AllParts.Where(p => p.Text != null).Select(p => (Slide: f, Part: p, Text: p.Text!.Text.Trim()))).ToList();
+        var texts = slides.SelectMany(f => f.AllParts.Where(p => p.Text != null && p.Kind != PartKind.Furniture).Select(p => (Slide: f, Part: p, Text: p.Text!.Text.Trim()))).ToList();
         var cjk = texts.Sum(t => CjkPattern().Count(t.Text));
         var chinese = cjk > 0.5 * Math.Max(1, texts.Sum(t => t.Part.Text!.Units));
 

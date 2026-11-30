@@ -15,6 +15,7 @@ internal sealed class ShapeInfo
     public bool? Hidden { get; init; }
     public string? Fill { get; init; }
     public string? Link { get; init; }
+    public string? HoverLink { get; init; }
     public string? Text { get; set; }
     public FontInfo? Font { get; set; }
     public TableInfo? Table { get; set; }

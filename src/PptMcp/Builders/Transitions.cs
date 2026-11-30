@@ -9,7 +9,12 @@ internal static class Transitions
         "switch, flip, gallery, cube, doors, box, rotate, orbit, flyThrough, ferrisWheel, conveyor, pan, fallOver, drape; " +
         "or any PpEntryEffect name such as PushLeft, WipeDown, CoverRight.";
 
-    // Morph 系列是 Office 2016 之后加入的，PIA 15 的枚举里没有名字，只能用数值
+    // 来自 Office 16 MSPPT.OLB 的 PpEntryEffect；PIA 15 不含 Morph。3953 是 OrigamiRight。
+    public const int MorphObjects = 3954;
+    public const int MorphWords = 3955;
+    public const int MorphCharacters = 3956;
+
+    // 映射与 MorphAnalysis 共用常量，避免写入和检查一起误认其他转场。
     private static readonly Dictionary<string, int> Aliases = new(StringComparer.OrdinalIgnoreCase)
     {
         ["none"] = (int)PpEntryEffect.ppEffectNone,
@@ -24,9 +29,9 @@ internal static class Transitions
         ["uncover"] = (int)PpEntryEffect.ppEffectUncoverLeft,
         ["cover"] = (int)PpEntryEffect.ppEffectCoverLeft,
         ["zoom"] = (int)PpEntryEffect.ppEffectZoomIn,
-        ["morph"] = 3953,
-        ["morphWords"] = 3954,
-        ["morphChars"] = 3955,
+        ["morph"] = MorphObjects,
+        ["morphWords"] = MorphWords,
+        ["morphChars"] = MorphCharacters,
         ["dissolve"] = (int)PpEntryEffect.ppEffectDissolve,
         ["curtains"] = (int)PpEntryEffect.ppEffectCurtains,
         ["wind"] = (int)PpEntryEffect.ppEffectWindLeft,

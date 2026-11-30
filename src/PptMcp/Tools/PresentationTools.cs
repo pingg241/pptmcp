@@ -53,6 +53,7 @@ public sealed class PresentationTools(PowerPointSession ppt)
             }
 
             var opened = app.Presentations.Open(fullPath, ReadOnly: Ppt.Tri(readOnly), Untitled: MsoTriState.msoFalse, WithWindow: MsoTriState.msoTrue);
+            if (!readOnly) ClickActions.ResolvePending(opened);
             ppt.SetCurrent(opened);
             return Json.Serialize(Summary(opened));
         }, cancellationToken);
@@ -94,6 +95,7 @@ public sealed class PresentationTools(PowerPointSession ppt)
                 created.PageSetup.SlideHeight = 540f;
             }
 
+            if (fullTemplate != null) ClickActions.ResolvePending(created);
             ppt.SetCurrent(created);
             return Json.Serialize(Summary(created));
         }, cancellationToken);

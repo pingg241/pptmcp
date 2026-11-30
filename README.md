@@ -12,7 +12,7 @@
 
 ## 构建与注册
 
-```bash
+```powershell
 dotnet publish src/PptMcp -c Release -o publish
 
 # 注册到 Claude Code（用户级，任意目录可用）
@@ -24,6 +24,8 @@ pi mcp add pptmcp -- E:\pptmcp\publish\PptMcp.exe
 
 其他 MCP 客户端同理：stdio 传输，命令为 `PptMcp.exe`，无参数。
 
+**注册 MCP 不会安装设计 skill。** 还需按下方「设计 skill」配置 `ppt-design`，模型才能发现并按需加载仓库中的设计指导。
+
 > 服务运行时 exe 被占用，重新 publish 前先在客户端里断开它（Claude Code、pi 里都是 `/mcp`）。
 
 ## 工具
@@ -32,13 +34,13 @@ pi mcp add pptmcp -- E:\pptmcp\publish\PptMcp.exe
 |---|---|
 | 文稿 | `list_presentations` `open_presentation` `create_presentation`（模板 / 宽高比） `save_presentation`（可嵌入字体，并核对实际嵌进去了哪些） `export_presentation`（pdf/png） `close_presentation` `find_replace` `manage_sections` `insert_slides_from_file` `slideshow` |
 | 幻灯片 | `get_deck_outline` `list_layouts` `add_slide` `update_slide`（版式 / 背景 / 切换 / 隐藏 / 页脚 / 页码） `get_slide` `delete_slide` `duplicate_slide` `move_slide` `set_notes` |
-| 整页构建 | `build_slide`：一次调用创建（或 `clear` 后重建）整页，含标题、正文、任意元素、动画、备注、背景、切换，并返回检查结果 |
+| 整页构建 | `build_slide`：一次调用创建（或 `clear` 后重建）整页，含标题、正文、任意元素（支持 `softEdge` 柔化边缘、`shadow`、`rotation`、`adjustments`、`link` 点击跳转、`hoverLink` 悬停跳转、`tableStyle` 极简表格、多步 `animations` 数组）、备注、背景、切换，并返回检查结果 |
 | 形状 | `add_textbox` `add_shape` `add_image` `add_media` `add_table` `update_table` `update_shape` `set_text` `arrange_shapes`（对齐 / 分布 / 组合 / 取消组合） `duplicate_shape` `delete_shape` |
 | 图表 | `add_chart` `update_chart`：柱形 / 条形 / 折线 / 饼图 / 圆环 / 面积 / 散点 / 雷达 / 气泡，新式的瀑布图（`totals` 标出汇总柱）、漏斗图、树状图和旭日图（类别写成 `亚洲 > 中国` 这样的路径）、直方图、箱形图、排列图；组合图、次坐标轴、系列颜色和单点颜色、数据标签及其数字格式、网格线和数值轴的开关、柱间距、坐标轴标题 |
 | SmartArt | `add_smartart` `list_smartart_layouts` |
-| 动画 | `add_animation` `remove_animation`：文字可按段落出现，图表可按系列 / 类别 / 元素逐步出现（`animateBy`）；页面切换（含平滑 morph）在 `update_slide` / `build_slide` 里设置。`preview_animation`：模型看不了动画，用它读"分镜"——逐次点击的文字时间线、Morph 配对、开场时隐藏的内容、问题提示，加上每一步结束时的关键帧图 |
+| 动画 | `add_animation` `remove_animation`：文字可按段落出现，图表可按系列 / 类别 / 元素逐步出现（`animateBy`），支持 `stagger` 微错落级联延迟、`dx`/`dy` 精确磅值位移路径、`scale` 缩放倍率、`triggerShapeId` 页内交互点击触发序列（整个对象或段落；不与图表 category/series 分步组合）、`moveTo` 所在序列内排序；读取与删除使用主序列、交互序列依次排列的全局动画 index；页面切换（含平滑 `morph` / `morphWords` / `morphChars`）在 `update_slide` / `build_slide` 里设置。`preview_animation`：模型看不了动画，用它读"分镜"——逐次点击的文字时间线、Morph 配对、开场时隐藏的内容、问题提示，加上每一步结束时的关键帧图 |
 | 主题 | `get_theme` `set_theme`（内置主题 / .thmx 文件，覆盖主题色和字体；东亚字体连同主题里按简体、繁体、日文、韩文单独指定的字体一起改） |
-| 母版点缀 | `decorate_master`：在母版（每页都有）或某个版式上加点缀（文字、形状、线条、图片）、设背景（含原生图案纹理），版式上可关掉母版的点缀；点缀以 `Decor ` 开头命名，`clear` 只删这些，模板自带的形状不动 |
+| 母版点缀 | `decorate_master`：在母版（每页都有）或某个版式上加点缀（文字、形状、线条、图片）、设背景（含原生图案纹理、多色标线性与径向渐变），版式上可关掉母版的点缀；点缀以 `Decor `（或跨页平滑的 `!!Decor `）开头命名，`clear` 只删这些，模板自带的形状不动 |
 | 视觉 | `render_slide`（返回 PNG） `check_slide`（溢出 / 越界 / 重叠 / 文字压住图表刻度或母版细线 / 文字被叠在上面的图片或色块挡住 / 空占位符 / 小字号；重叠按动画时间线判断，从不同时出现的形状不算。每条带严重程度：warning 必须改，motion 是动画时间线上要放一遍看的问题，info 只是提示） `get_selection`（用户在 PowerPoint 里选中的内容） `score_design`（分三部分：errors 定位溢出、遮挡、低对比、小字等问题；motion 列出需用 preview_animation 核对的动画；deck 和 slides[].items 给出有关形状、色彩、文字、空间与重复布局的观察。每项含 why 和可选 shapes，按用途和渲染结果判断。不输出审美分数、扣分或 A–D 等级；status 为 needs fixes 或 reviewed，仅表示是否检出 errors，不能证明内容正确或审美合格） |
 | 生图 | `generate_images`：调用本机装好并登录的 Codex CLI（OpenAI 的 `codex`）里的生图模型，一次最多 8 张、并行生成，期间报进度。可以按版位比例出图、出透明底的抠图、拿一张现有图片改（淡化成背景、改色、扩幅、抠图）；一句 `style` 加到每张图上，保证成套。没装 codex 时报错并说明怎么装 |
 | 兜底 | `com_invoke`：按路径读写 / 调用任意对象模型成员，或列出某个对象的成员 |
@@ -50,9 +52,9 @@ pi mcp add pptmcp -- E:\pptmcp\publish\PptMcp.exe
 - 不传 `presentation` 时操作"当前文稿"，即最近一次打开、新建或通过 `presentation` 参数指定的那个。
 - 字体参数可写 `Arial|微软雅黑` 分别指定西文和中文字体，只写一个则两者相同。
 - 颜色参数（文字、填充、线条、图表系列和单点、markdown 里的 `{color=…}`）可以写 `#RRGGBB`，也可以写主题色名 `dark1` `light1` `dark2` `light2` `accent1`–`accent6`。主题色名引用主题，之后 `set_theme` 改配色时自动跟着变；`get_slide` 读回时也写成主题色名。
-- 填充参数：颜色（纯色）；`颜色,颜色[,角度]` 双色渐变；`pattern:名称,前景色,背景色` 原生图案纹理（如 `pattern:5Percent,light2,light1`）；图片绝对路径；`none`。
-- 名字以 `Decor ` 开头的形状是点缀：`check_slide` 不查（出血、压在文字下面是有意的），`score_design` 把它算作点缀而不是内容。
-- `build_slide` 的文字元素可以直接设行距（`lineSpacing`）、段后距（`spaceAfter`）、内边距（`margins`，写 `0` 时文字和框边精确对齐）和竖排（`vertical`）；线条和形状边框可以设虚线、点线（`lineDash`），形状填充可以设透明度（`transparency`，用主题色做淡色色面）。
+- 填充参数：颜色（纯色，可带 `@透明度` 如 `dark1@0.4`）；`颜色[@透明度],颜色[@透明度][,颜色...][,角度]` 双色或多色线性渐变（如 `dark1@0.1,dark1@1,0` 平滑透明遮罩）；`radial:中心色[@透明度],边缘色[@透明度]` 径向渐变；`pattern:名称,前景色,背景色` 原生图案纹理（如 `pattern:5Percent,light2,light1`）；图片绝对路径；`none`。
+- 名字以 `Decor ` 或 `!!Decor ` 开头的形状是点缀：`check_slide` 不查（出血、压在文字下面是有意的），`score_design` 把它算作点缀而不是内容；`!!Decor ` 同时触发 PowerPoint 的跨页平滑切换（Morph）强制配对。
+- `build_slide` 的文字元素可以直接设行距（`lineSpacing`）、段后距（`spaceAfter`）、内边距（`margins`，无框文字写 `0` 时与网格线精确对齐，带框卡片写 `16,20,16,20` 留出呼吸内边距）和竖排（`vertical`）；线条和形状边框可以设虚线、点线（`lineDash`），形状填充可以设透明度（`transparency`）和柔化边缘（`softEdge`，营造氛围光晕）；形状支持 `link`（点击跳转，含 `slide:N`、`lastViewed` 返回上一浏览页等）与 `hoverLink`（鼠标悬停跳转）。
 
 ### 文本格式
 
@@ -117,7 +119,24 @@ pi mcp add pptmcp -- E:\pptmcp\publish\PptMcp.exe
 `skills/ppt-design/` 教模型按用途、受众和内容关系设计幻灯片。主文件区分交付要求、设计判断和工具配方；参考文件保留可直接使用或改造的色板、字体、坐标与工具示例，并说明如何按任务选择。允许自定视觉方向，用同一题材的不同用途示例避免关键词套风格。每页渲染后检查重点、分组和阅读顺序，最后用 `score_design` 定位错误并按场景判断建议，不用统一审美分数约束设计。格式遵循 Agent Skills 规范，pi、Claude Code 等支持 skill 的客户端都能用：
 
 - **pi**：在 `~/.pi/agent/settings.json` 里加 `"skills": ["E:/pptmcp/skills"]`，直接读仓库里的文件，改了 `/reload` 即生效。
-- **Claude Code**：把 `skills/ppt-design` 复制（或建目录联接）到 `~/.claude/skills/ppt-design`。
+- **Claude Code**：把整个 `skills/ppt-design` 目录复制（或建目录联接）到 `~/.claude/skills/ppt-design`。
+- **Codex**：把整个 `skills/ppt-design` 目录复制（或建目录联接）到 `~/.agents/skills/ppt-design`。
+
+Windows 下可在仓库根目录运行以下 PowerShell 命令，为使用的客户端建立目录联接。这样 skill 和 `references/` 始终使用仓库中的版本，不需要每次修改后重新复制；目标已存在时无需重复创建。
+
+```powershell
+$skillSource = (Resolve-Path '.\skills\ppt-design').Path
+
+# Claude Code
+New-Item -ItemType Directory -Force -Path "$HOME\.claude\skills" | Out-Null
+New-Item -ItemType Junction -Path "$HOME\.claude\skills\ppt-design" -Target $skillSource
+
+# Codex
+New-Item -ItemType Directory -Force -Path "$HOME\.agents\skills" | Out-Null
+New-Item -ItemType Junction -Path "$HOME\.agents\skills\ppt-design" -Target $skillSource
+```
+
+安装后检查客户端的技能列表是否包含 `ppt-design`；未刷新时新开会话。可以明确要求「使用 ppt-design 制作幻灯片」来触发。MCP 提供 PowerPoint 操作工具，skill 提供设计工作流程，两者需要分别配置。
 
 ## 实现要点
 
@@ -143,7 +162,7 @@ pi mcp add pptmcp -- E:\pptmcp\publish\PptMcp.exe
   - **时间线**：从每个效果的行为（显示、运动路径、缩放、旋转）和计时读出它的真实作用，按单击、与上一动画同时、上一动画之后排出每一步里各动画的起止秒数。
   - **状态模拟**：逐步推演每个形状的可见性、段落、图表构建步和位移缩放旋转，检查出常见错误，例如已可见又入场、已退场又退场、隐藏时做强调、第一段自动播放而后面的段落等单击。
   - **关键帧**：把文稿另存副本、隐藏打开，按各帧状态改副本后导出图片。用户的文稿不动，也不进撤销记录。
-  - **图表构建方式**：`get_slide`、`preview_animation`、`check_slide` 都以副本的幻灯片 XML（`a:bldChart`）为准：COM 读不到它，按系列和按类别的效果个数又可能一样，用户在界面里改过之后形状标签也会过期。是否要关键帧图片不影响读到的事实；只有图表带多步动画时才另存副本。
+  - **图表构建方式**：`get_slide`、`preview_animation`、`check_slide` 都以副本的幻灯片 XML（`a:bldChart`）为准：COM 读不到它，按系列和按类别的效果个数又可能一样，用户在界面里改过之后形状标签也会过期。是否要关键帧图片不影响读到的事实；图表多步动画和交互动画的真实触发方式按需读取副本；同次调用共用一份副本。
   - **Morph**：按 `!!名称`、同名、同类型同文字的顺序配对两页的形状，描述每对的位移、缩放、旋转、填充和文字变化。
 - **对话框**（`Com/ModalDialogs.cs`、`PowerPointSession.cs`）：PowerPoint 开着模态对话框时，COM 调用会一直排队等待。判断依据是主窗口（`PPTFrameClass`）被禁用，并且有一个属于它的可见窗口。
   - **调用前**：发现对话框就直接拒绝，并报出对话框标题。
@@ -158,6 +177,7 @@ pi mcp add pptmcp -- E:\pptmcp\publish\PptMcp.exe
 dotnet build
 dotnet run --project tests/PptMcp.SmokeTest                         # 测 Debug 版
 dotnet run --project tests/PptMcp.SmokeTest -- publish/PptMcp.exe   # 测发布版
+dotnet run --project tests/PptMcp.SmokeTest -- --regressions        # 仅测新增设计能力的回归
 ```
 
 测试会用 MCP 客户端启动服务器，在 PowerPoint 里新建两个文稿，依次调用全部类别的工具并检查输出（约 230 项，每项附耗时），最后不保存关闭；渲染图和导出的 pptx/pdf 放在 `artifacts/`。它不会改动你已经打开的其他文稿，只读取剪贴板来确认用完已恢复，结束时还会确认没有残留的 Excel 进程；测试开始时 PowerPoint 没在运行的话，也确认服务退出后 PowerPoint 跟着退出。`generate_images` 默认只测参数校验；设环境变量 `PPTMCP_SMOKE_CODEX=1` 时会真的调 codex 生成一张小图（约 40 秒，消耗账号额度）。
@@ -169,3 +189,5 @@ dotnet run --project tools/ChartTemplates
 ```
 
 PowerPoint 正在运行时不会执行（它要自己启动一个 PowerPoint，用完退出）。每种图表单独建一份文稿插入、另存副本后取出部件，写到 `src/PptMcp/Resources/chart-templates.zip`，重新编译服务器即生效。换了 Office 版本、想让默认外观跟着新版本走时才需要。
+
+新增能力的回归覆盖：延迟链接更换与取消、分组后保存重开、交互动画读取与删除、段落错峰、参数组合失败不留残留、页脚可读性、跨行 Markdown 转义、表格样式失败和渐变色标。延迟链接用文稿标签记录最早待解析目标，普通加页不扫描所有形状；目标出现时才解析，导入或打开已有文稿时重建待解析状态。

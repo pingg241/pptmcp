@@ -112,7 +112,9 @@ public sealed class ShapeTools(PowerPointSession ppt)
         [Description(ShapePaint.LineDashDescription)] string? lineDash = null,
         [Description("Arrowheads on a line: none | start | end | both")] string? arrowheads = null,
         [Description("Drop shadow on or off.")] bool? shadow = null,
-        [Description("What clicking the shape does in a slide show: a URL, 'slide:N', next, previous, first, last, end, or none.")] string? link = null,
+        [Description("Soft edge blur radius in points (e.g. 20–50 for atmospheric ambient shapes or feathered overlays).")] float? softEdge = null,
+        [Description("What clicking the shape does in a slide show: " + ClickActions.Description)] string? link = null,
+        [Description("What hovering over the shape does in a slide show: " + ClickActions.Description)] string? hoverLink = null,
         [Description("Shape adjustment handles, e.g. corner radius of a rounded rectangle (0–0.5) or arrow head size.")] float[]? adjustments = null,
         [Description("horizontal | vertical")] string? flip = null,
         [Description("Pictures: crop 'left,top,right,bottom' in points.")] string? crop = null,
@@ -178,7 +180,7 @@ public sealed class ShapeTools(PowerPointSession ppt)
                 shape.AlternativeText = altText;
             }
 
-            new ShapePaint(fillColor, transparency, lineColor, lineWidth, lineDash).ApplyTo(shape);
+            new ShapePaint(fillColor, transparency, lineColor, lineWidth, lineDash, shadow, softEdge).ApplyTo(shape);
 
             if (arrowheads != null)
             {
@@ -194,14 +196,14 @@ public sealed class ShapeTools(PowerPointSession ppt)
                 shape.Line.EndArrowheadStyle = end ? MsoArrowheadStyle.msoArrowheadTriangle : MsoArrowheadStyle.msoArrowheadNone;
             }
 
-            if (shadow is { } hasShadow)
-            {
-                shape.Shadow.Visible = Ppt.Tri(hasShadow);
-            }
-
             if (link != null)
             {
-                ClickActions.Set(shape, p, link);
+                ClickActions.Set(shape, p, link, PpMouseActivation.ppMouseClick);
+            }
+
+            if (hoverLink != null)
+            {
+                ClickActions.Set(shape, p, hoverLink, PpMouseActivation.ppMouseOver);
             }
 
             if (adjustments != null)

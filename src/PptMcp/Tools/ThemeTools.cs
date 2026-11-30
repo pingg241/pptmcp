@@ -35,6 +35,8 @@ public sealed class ThemeTools(PowerPointSession ppt)
         [Description("Built-in theme name or absolute path of a .thmx/.potx file.")] string? theme = null,
         [Description("Theme color overrides, #RRGGBB.")] ThemeColorsSpec? colors = null,
         [Description("Theme font overrides.")] ThemeFontsSpec? fonts = null,
+        [Description("Shorthand heading font ('Latin|EastAsian' or single font name).")] string? majorFont = null,
+        [Description("Shorthand body font ('Latin|EastAsian' or single font name).")] string? minorFont = null,
         [Description(Params.Presentation)] string? presentation = null,
         CancellationToken cancellationToken = default) =>
         ppt.RunAsync(presentation, p =>
@@ -42,6 +44,19 @@ public sealed class ThemeTools(PowerPointSession ppt)
             if (theme != null)
             {
                 p.ApplyTheme(ResolveTheme(p.Application, theme));
+            }
+
+            if (majorFont != null || minorFont != null)
+            {
+                var (majLat, majEa) = SplitFontPair(majorFont);
+                var (minLat, minEa) = SplitFontPair(minorFont);
+                fonts = new ThemeFontsSpec
+                {
+                    MajorLatin = fonts?.MajorLatin ?? majLat,
+                    MajorEastAsian = fonts?.MajorEastAsian ?? majEa,
+                    MinorLatin = fonts?.MinorLatin ?? minLat,
+                    MinorEastAsian = fonts?.MinorEastAsian ?? minEa,
+                };
             }
 
             // 一个文稿可能有多个母版（设计），全部更新
@@ -78,6 +93,17 @@ public sealed class ThemeTools(PowerPointSession ppt)
         {
             fonts.Item(language).Name = name;
         }
+    }
+
+    private static (string? Latin, string? EastAsian) SplitFontPair(string? spec)
+    {
+        if (string.IsNullOrWhiteSpace(spec))
+        {
+            return (null, null);
+        }
+
+        var parts = spec.Split('|', 2, StringSplitOptions.TrimEntries);
+        return parts.Length == 2 ? (parts[0], parts[1]) : (parts[0], parts[0]);
     }
 
     private static object Describe(Presentation p)

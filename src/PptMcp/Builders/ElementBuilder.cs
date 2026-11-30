@@ -42,17 +42,69 @@ internal static class ElementBuilder
             shape.Name = e.Name;
         }
 
+        // 背景点缀层（Decor / !!Decor）应处于幻灯片原生标题占位符之下，避免全高侧栏或底纹遮暗页标题
+        if (Decoration.IsName(e.Name))
+        {
+            var placeholders = slide.Shapes.Placeholders;
+            var count = placeholders.Count;
+            for (var i = 1; i <= count; i++)
+            {
+                placeholders[i].ZOrder(MsoZOrderCmd.msoBringToFront);
+            }
+        }
+
+        ApplyGeometry(shape, e);
+
+        if (e.Link != null)
+        {
+            ClickActions.Set(shape, (Presentation)slide.Parent, e.Link, PpMouseActivation.ppMouseClick);
+        }
+
+        if (e.HoverLink != null)
+        {
+            ClickActions.Set(shape, (Presentation)slide.Parent, e.HoverLink, PpMouseActivation.ppMouseOver);
+        }
+
         if (e.Animation != null)
         {
             AnimationBuilder.Add(slide, shape, e.Animation);
+        }
+
+        if (e.Animations != null)
+        {
+            foreach (var anim in e.Animations)
+            {
+                AnimationBuilder.Add(slide, shape, anim);
+            }
         }
 
         return shape;
     }
 
     /// <summary>母版、版式上的点缀：只能是文字、形状、线条、图片，不带动画。</summary>
-    public static Shape AddDecoration(Shapes shapes, ElementSpec e) =>
-        AddBasic(shapes, e) ?? throw new McpException($"Decoration elements can be text, shape, line, arrow or image, not '{e.Type}'.");
+    public static Shape AddDecoration(Shapes shapes, ElementSpec e)
+    {
+        var shape = AddBasic(shapes, e) ?? throw new McpException($"Decoration elements can be text, shape, line, arrow or image, not '{e.Type}'.");
+        ApplyGeometry(shape, e);
+        return shape;
+    }
+
+    private static void ApplyGeometry(Shape shape, ElementSpec e)
+    {
+        if (e.Rotation is { } degrees)
+        {
+            shape.Rotation = degrees;
+        }
+
+        if (e.Adjustments != null)
+        {
+            var available = Ppt.Try(() => shape.Adjustments.Count);
+            for (var i = 0; i < Math.Min(e.Adjustments.Length, available); i++)
+            {
+                shape.Adjustments[i + 1] = e.Adjustments[i];
+            }
+        }
+    }
 
     // 不依赖幻灯片的几类元素，母版和版式上也能放；类型不属于这几类时返回 null
     private static Shape? AddBasic(Shapes shapes, ElementSpec e) => e.Type.ToLowerInvariant() switch
@@ -119,6 +171,7 @@ internal static class ElementBuilder
         var path = Ppt.FullPath(e.Path ?? throw new McpException("An image element needs 'path'."), "Image");
         var shape = shapes.AddPicture(path, MsoTriState.msoFalse, MsoTriState.msoTrue, Required(e.Left, "left", e), Required(e.Top, "top", e));
         Resize(shape, e.Width, e.Height);
+        (ShapePaint.Of(e) with { Fill = null, Transparency = null }).ApplyTo(shape);
         return shape;
     }
 
@@ -155,21 +208,73 @@ internal static class ElementBuilder
             throw new McpException("Table rows must contain at least one cell.");
         }
 
+        _ = ResolveTableStyle(e.TableStyle);
         var shape = slide.Shapes.AddTable(rows.Length, columns,
             Required(e.Left, "left", e), Required(e.Top, "top", e), Required(e.Width, "width", e), e.Height ?? rows.Length * 30f);
         var table = shape.Table;
-        var style = new TextFormatting(e.FontName, e.FontSize, e.Color, Align: e.Align);
-
+        ApplyTableOptions(table, e.TableStyle, e.HeaderRow, e.BandedRows, e.ColumnWidths);
+        var styles = Enumerable.Range(0, columns).Select(c => new TextFormatting(e.FontName, e.FontSize, e.Color,
+            Align: e.ColumnAligns != null && c < e.ColumnAligns.Length ? e.ColumnAligns[c] : e.Align)).ToArray();
         for (var r = 0; r < rows.Length; r++)
         {
             for (var c = 0; c < columns; c++)
             {
-                var cell = table.Cell(r + 1, c + 1).Shape;
-                RichText.Apply(cell, c < rows[r].Length ? rows[r][c] : "", style);
+                RichText.Apply(table.Cell(r + 1, c + 1).Shape, c < rows[r].Length ? rows[r][c] : "", styles[c]);
             }
         }
 
         return shape;
+    }
+
+    private const string MinimalTableStyle = "{0E3FDE45-AF77-4B5C-9715-49D594BDF05E}";
+
+    public static string? ResolveTableStyle(string? style)
+    {
+        if (style == null) return null;
+        if (style.Equals("minimal", StringComparison.OrdinalIgnoreCase) || style.Equals("clean", StringComparison.OrdinalIgnoreCase))
+        {
+            return MinimalTableStyle;
+        }
+
+        return Guid.TryParse(style, out var id) ? id.ToString("B").ToUpperInvariant() :
+            throw new McpException($"Invalid table style '{style}'. Use minimal or a PowerPoint table style GUID.");
+    }
+
+    public static void ApplyTableOptions(Table table, string? tableStyle, bool? headerRow, bool? bandedRows, float[]? columnWidths)
+    {
+        if (tableStyle != null)
+        {
+            var guid = ResolveTableStyle(tableStyle)!;
+            var isMinimal = guid == MinimalTableStyle;
+            table.ApplyStyle(guid, false);
+            if (!string.Equals(table.Style.Id, guid, StringComparison.OrdinalIgnoreCase))
+            {
+                throw new McpException($"PowerPoint did not apply table style '{tableStyle}'.");
+            }
+
+            if (isMinimal && bandedRows == null)
+            {
+                table.HorizBanding = false;
+            }
+        }
+
+        if (headerRow is { } header)
+        {
+            table.FirstRow = header;
+        }
+
+        if (bandedRows is { } banded)
+        {
+            table.HorizBanding = banded;
+        }
+
+        if (columnWidths != null)
+        {
+            for (var c = 0; c < Math.Min(columnWidths.Length, table.Columns.Count); c++)
+            {
+                table.Columns[c + 1].Width = columnWidths[c];
+            }
+        }
     }
 
     /// <summary>给了宽或高之一时等比缩放；都给时拉伸；都不给保持原始大小。</summary>

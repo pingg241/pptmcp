@@ -17,6 +17,7 @@ internal static class SlideBuilder
         CheckPlaceholders(customLayout, title, body);
         var slide = p.Slides.AddSlide(index, customLayout);
         FillPlaceholders(slide, title, body);
+        ClickActions.ResolvePending(p);
         return slide;
     }
 

@@ -11,9 +11,11 @@ public sealed class ElementSpec
         "spans nest, e.g. [10[15]{sup} eV]{size=14 color=dark2}.";
 
     public const string FillDescription =
-        "a color (#RRGGBB or theme color like accent1) for a solid fill; 'color,color[,angle]' two-color gradient; " +
-        "'pattern:Name,fore,back' native pattern texture, e.g. 'pattern:DottedGrid,light2,light1' (also 5Percent, 10Percent, SmallGrid, LargeGrid, DottedDiamond, " +
-        "LightHorizontal, NarrowHorizontal, LightUpwardDiagonal…); absolute image path for a picture fill; or 'none'.";
+        "a color (#RRGGBB or theme color like accent1, optionally with @transparency 0–1 like dark1@0.4) for a solid fill; " +
+        "'color1[@t],color2[@t][,angle]' linear gradient (2+ stops, each with optional transparency, e.g. 'dark1@0.15,dark1@1,0' for a scrim); " +
+        "'radial:color1[@t],color2[@t]' center radial gradient; " +
+        "'pattern:Name,fore,back' native pattern texture, e.g. 'pattern:DottedGrid,light2,light1' (also 5Percent, 10Percent, SmallGrid, LargeGrid, " +
+        "DottedDiamond, LightHorizontal, NarrowHorizontal, LightUpwardDiagonal…); absolute image path for a picture fill; or 'none'.";
 
     [Description("text | shape | line | arrow | image | table | chart | smartart | media")]
     public required string Type { get; init; }
@@ -86,6 +88,24 @@ public sealed class ElementSpec
     [Description("Outline / line dash: " + ShapePaint.LineDashDescription + ", e.g. dot for a menu-style leader, dash for a receipt-style separator.")]
     public string? LineDash { get; init; }
 
+    [Description("Drop shadow on or off.")]
+    public bool? Shadow { get; init; }
+
+    [Description("Soft edge blur radius in points (e.g. 20–50 for atmospheric ambient shapes or feathered overlays).")]
+    public float? SoftEdge { get; init; }
+
+    [Description("Rotation in degrees, clockwise.")]
+    public float? Rotation { get; init; }
+
+    [Description("Shape adjustment handles, e.g. corner radius of a rounded rectangle [0.06] (0–0.5).")]
+    public float[]? Adjustments { get; init; }
+
+    [Description("Click action in a slide show: " + ClickActions.Description)]
+    public string? Link { get; init; }
+
+    [Description("Mouse-over (hover) action in a slide show: " + ClickActions.Description)]
+    public string? HoverLink { get; init; }
+
     [Description("image/media: absolute file path.")]
     public string? Path { get; init; }
 
@@ -97,6 +117,21 @@ public sealed class ElementSpec
 
     [Description("table: cell texts row by row; the first row is the header.")]
     public string[][]? Rows { get; init; }
+
+    [Description("table: width of each column in points.")]
+    public float[]? ColumnWidths { get; init; }
+
+    [Description("table: alignment of each column ('left', 'center', 'right'), e.g. ['left', 'left', 'right'].")]
+    public string[]? ColumnAligns { get; init; }
+
+    [Description("table: 'minimal' (clean 3-line style without banded fill) or a PowerPoint table style GUID.")]
+    public string? TableStyle { get; init; }
+
+    [Description("table: style the first row as a header.")]
+    public bool? HeaderRow { get; init; }
+
+    [Description("table: alternate row shading.")]
+    public bool? BandedRows { get; init; }
 
     [Description("chart: " + Builders.ChartTypes.Description)]
     public string? ChartType { get; init; }
@@ -142,6 +177,9 @@ public sealed class ElementSpec
 
     [Description("Optional animation for this element.")]
     public AnimationSpec? Animation { get; init; }
+
+    [Description("Optional multiple animations for this element (e.g. an entrance followed by an emphasis, exit, or trigger animation).")]
+    public AnimationSpec[]? Animations { get; init; }
 }
 
 public sealed class SeriesSpec
@@ -196,6 +234,24 @@ public sealed class AnimationSpec
 
     [Description(AnimateBackgroundDescription)]
     public bool? AnimateBackground { get; init; }
+
+    [Description("Stagger interval in seconds between consecutive paragraphs or chart steps (plays steps withPrevious at incremental delays instead of requiring separate clicks or waiting for full completion).")]
+    public float? Stagger { get; init; }
+
+    [Description("Motion path horizontal offset in points from the shape's center (positive = right, negative = left).")]
+    public float? Dx { get; init; }
+
+    [Description("Motion path vertical offset in points from the shape's center (positive = down, negative = up).")]
+    public float? Dy { get; init; }
+
+    [Description("Scale factor for GrowShrink emphasis (e.g. 1.15 for 115%, 0.85 for 85%).")]
+    public float? Scale { get; init; }
+
+    [Description("Interactive trigger shape id. Supports all/paragraph; cannot be combined with category/series chart builds.")]
+    public int? TriggerShapeId { get; init; }
+
+    [Description("1-based sequence index to move this animation to (useful when inserting an emphasis/exit step into an existing timeline).")]
+    public int? MoveTo { get; init; }
 
     public const string AnimateByDescription =
         "all (default) | paragraph (text one paragraph at a time) | for charts: series | category | seriesElements | categoryElements " +

@@ -6,7 +6,7 @@
 - **按讲解顺序出现**，听众就不会抢先读完全部内容而不听讲（Kosslyn 等 2012；Mayer 的分段和信号原则）。
 - **变化会被当成有含义**：换一种切换、换一种颜色，听众会以为内容换了性质（Kosslyn 等 2012，"有意义的变化"原则）。
 
-所以先问这一页讲的时候发生了什么，再决定动不动、怎么动。静态就讲得清的页不动。发给人看、不讲的稿子，基本不用动画。
+所以先问这一页讲的时候发生了什么，再决定动不动、怎么动。静态已满足任务时可以不动；品牌节奏、情绪或交互反馈也可以构成运动的理由。独立阅读稿应在静态状态保留必要信息。
 
 ## 按讲解目的选
 
@@ -28,14 +28,14 @@
 
 - **进入**用 `Fade`、`Wipe`、`Appear`，必要时用 `Zoom`、`Float`。
 - **强调**用 `Darken`、`Lighten`、`Transparency`、`GrowShrink`，比换颜色的平滑切换简单。
-- 时长：进入 0.3–0.6 秒，平滑切换 0.6–1.2 秒。慢于 1.5 秒会拖住讲解。
+- 讲解型稿可从进入 0.3–0.6 秒、平滑切换 0.6–1.2 秒起步。按移动距离、讲者节奏和表达目的调整；需要观察过程或营造停顿时可以更慢。
 - `Bounce`、`Spin`、`Swivel`、`Wheel`、`Teeter`、循环和标题飞入都需要明确作用，例如物理运动或品牌情绪；播放检查是否抢过内容。
 - 顺序就是讲解顺序。条形图的第一个类别画在最下面，所以从下往上出现。
 
 ## 切换
 
 - 不确定时可用 `fade` 0.3–0.4 秒或 `none`。章节、叙事和品牌可使用其他切换，让变化有清楚的含义。
-- 只在"同一个东西变了"的两页之间用 `morph`。
+- 两页需要建立对象、文字或场景的连续关系时可用 `morph`；单纯换页也可以直接切换或淡入。
 - **先设全篇的切换，再设 morph**。`update_slide` 的 `slides: "all"` 会把每页都改掉，后设就会把已经设好的 morph 冲掉。也可以在 `build_slide` 里逐页写 `transition`。
 
 ```json
@@ -92,14 +92,38 @@
    - 用 `set_text` 改字号；
    - 用 `build_slide`（带 `slide` 参数，不带 `clear`）加新内容，新内容在切换时淡入。
 
-   第二页要按正常版式排满，不能只是把东西挪走、留下半页空白。
+   第二页要形成有意的构图；可以保留留白，不为填满页面增加无关内容。
 4. 第二页设 `morph`（在全篇切换之后设）。
 5. `preview_animation` 看配对：
-   - 输出里 `morphs` 列出每个形状怎么变，`fadesIn` 是新出现的；
+   - 输出里 `morph.morphs` 列出每个形状怎么变，`morph.fadesIn` 是新出现的；
    - 没配上的形状会淡出淡入，而不是移动。把两页里的名字改成同一个 `!!名字`。
 
 ## 检查
 
 - `preview_animation`：点击次数、每一步出现了什么、顺序和讲解是否一致、关键帧里每一步的画面是否完整（有没有一步只剩半页）。
 - `score_design` 的 `motion` 不计分，只列出值得放一遍看的地方：时间线上的问题、引人注意的效果、点击很多、慢、循环、花哨的切换。效果是有意的、能说出它表现了什么，就保留。
-- 动画不改变最终画面，`render_slide` 照常看静态版面。
+- `render_slide` 显示编辑态静态布局；退出、路径、缩放等动画会改变播放状态。结合 `preview_animation` 检查主时间线关键帧，交互和过渡过程需要实际放映确认。
+
+## 精确参数与交互
+
+下面的 `shapeId` 是 `get_slide` 返回的整数 id，不是形状名。
+
+```json
+{"tool":"add_animation","slide":4,"shapeId":7,"effect":"PathRight","dx":180,"dy":0,"duration":0.5}
+{"tool":"add_animation","slide":4,"shapeId":7,"effect":"GrowShrink","scale":1.12,"duration":0.35}
+```
+
+- `stagger: 0.1` 让段落或图表各步以 0.1 秒间隔开始。需要讲者逐项控制时保留逐次点击；不把所有列表统一改成自动级联。
+- `scale` 是缩放倍率，仅用于 `GrowShrink`；`dx` / `dy` 是相对页面尺寸换算的磅值路径。
+- `moveTo` 是所在序列的 1-based 位置；元素的 `animations` 数组可按顺序添加多个效果。
+- `triggerShapeId` 让特定形状的点击触发动画。支持整个对象或按段落出现；不支持与图表 `category` / `series` 等逐步模式组合。图表可以整体按按钮出现，或在主时间线上按类别分步。
+- `triggerShapeId` 配 `stagger` 可让一次按钮点击触发一组段落。后续效果需要接着播放时，使用相同触发器和 `withPrevious` / `afterPrevious`。
+
+```json
+{"tool":"add_animation","slide":6,"shapeId":5,"effect":"Fade","triggerShapeId":4}
+{"tool":"add_animation","slide":6,"shapeId":5,"effect":"Fade","exit":true,"triggerShapeId":4}
+```
+
+`get_slide` / `add_animation` 返回全局 `index`：主序列在前，其次各交互序列，并带 `interactiveSequence` 和 `triggerShapeId`。`remove_animation` 可以按该 index、形状 id 或整页删除；增删后重新读取索引。
+
+`preview_animation` 的 `triggers` 只列出交互动画，不能代替实际点击播放；主序列才有关键帧图。链接和悬停动作使用 `link` / `hoverLink`，例如 `"slide:3"`、`"lastViewed"`，不是动画参数。隐藏附录是否需要返回按钮由导航设计决定。

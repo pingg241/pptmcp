@@ -47,7 +47,20 @@ description: 用 pptmcp 新建、重做或美化 PowerPoint。根据用途、受
 | 画面没有气质 | 从用户素材、品牌、观看场景或媒介特征提取字形、色彩和构图关系 | 借用的风格妨碍内容时，改掉它；题材名称不决定风格 |
 | 翻页后分不清关系 | 同类页沿用规则，转折处调整密度、尺度、图像或背景 | 成组案例需要横向比较时保持布局；不用给变化设配额 |
 
-圆角、渐变、阴影、对称、多色、深蓝、满版图、大数字都可用。判断依据是它是否改善理解、情绪或品牌表达，以及是否产生可见的问题。没有理由反复套用某种手法时，参考 `references/ai-tells.md` 定位原因。
+圆角、渐变、阴影、发光、卡片、对称、多色、深蓝、满版图、大数字都可用。判断依据是它是否改善理解、情绪或品牌表达，以及是否产生可见的问题。没有理由反复套用某种手法时，参考 `references/ai-tells.md` 定位原因。
+
+## 常见的默认组合
+
+下面这些组合本身没有错，但在 AI 做的稿子里出现得太多，观众一眼就会把它们读成"模板"：
+
+- 深蓝或近黑的渐变底，配霓虹色、发光、光晕；
+- 一屏等大的圆角卡片，卡片左边或顶上一条彩色细条；
+- 每页一个巨大的数字；
+- 每个标题下面一条分隔线，页眉、页脚再各一条；
+- 米色纸面 + 宋体标题 + 一个锈红或朱红强调色 + 标题旁的小色条 + 右上角页眉小字，被当成"有质感"的通用答案；
+- 从头到尾同一个骨架：顶部标题，下面左文右图或三栏卡片。
+
+内容、品牌、素材或用户要求它们时，照用。没有这些理由时，不要把它们当起手式；用到其中一项，在方向卡的"依据与取舍"里写一句它对这份稿的作用。连着做几份稿时，每份都从这份的素材和用途重新起步，不沿用上一份的组合。
 
 ## pptmcp 配方
 
@@ -70,9 +83,19 @@ description: 用 pptmcp 新建、重做或美化 PowerPoint。根据用途、受
    "series": [{"name": "占比", "values": [1, 1, 9, 89], "color": "accent4", "pointColors": [null, null, null, "accent1"]}],
    "legend": "none", "dataLabels": true, "labelFormat": "0\"%\"", "gridlines": false, "valueAxis": false, "gapWidth": 60, "chartTitle": "", "fontSize": 16},
   {"type": "text", "left": 636, "top": 150, "width": 264, "height": 120, "text": "按粒子数计。\n电子和重核加起来不到 2%，却是判断加速源性质的关键线索。",
-   "fontSize": 16, "color": "dark2", "margins": "0", "lineSpacing": 1.35, "spaceAfter": 10}]}
+   "fontSize": 18, "color": "dark2", "margins": "0", "lineSpacing": 1.35, "spaceAfter": 10}]}
 ```
+
+说明文字投影用 18pt；阅读稿可以降到 16pt。
 
 - 标题字体的文字框写 `"fontName": "+mj-lt|+mj-ea"`。正文默认就是主题的正文字体，不用写。这样字体都跟着主题走。
 - 线条写 `"lineDash": "dash"` 是虚线，`"dot"` 是点线；文字写 `"vertical": true` 是竖排。
 - `render_slide` 的渲染图默认 1 像素 = 1 磅，图上量到的坐标可以直接用来核对位置、量留白。
+
+## 可选能力
+
+- `fillColor` 和 `background` 支持多色线性渐变，每个颜色可带透明度（`@` 后面是透明度，0 不透明、1 全透明），如 `"dark1@0.15,dark1@1,0"`；径向渐变用 `"radial:accent1@0.5,light1@1"`；原生图案用 `"pattern:5Percent,light2,light1"`。纯色、硬边衬底、渐变或柔边都可用，按可读性和视觉效果选择，见 `references/backgrounds.md`。
+- 元素可设置 `shadow`、`softEdge`、`rotation`、`adjustments`；表格可设置 `tableStyle: "minimal"`、`columnWidths`、`columnAligns`。按需使用，不要求每份稿出现。
+- 元素可设置 `link` 和 `hoverLink`，支持 `slide:N`、`lastViewed` 等导航；待创建的目标页会在加页、复制或导入后解析。交付前确认所有目标页都已存在。
+- `animation` 或 `animations` 支持 `stagger`、`dx` / `dy`、`scale`、`triggerShapeId`、`moveTo`。参数限制与例子见 `references/animation.md`。
+- `!!Decor ` 同时表示装饰和跨页 Morph 配对。只把不承担必要信息的元素标记为装饰，不能用改名绕过可读性检查。

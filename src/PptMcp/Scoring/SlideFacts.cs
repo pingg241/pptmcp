@@ -59,7 +59,9 @@ internal sealed class SlideFacts
 
     public IEnumerable<Part> AllParts => Parts.Concat(Decor);
 
-    public IEnumerable<Part> Texts => Parts.Where(p => p.Text != null);
+    public IEnumerable<Part> ReadableTexts => Parts.Where(p => p.Text != null);
+
+    public IEnumerable<Part> Texts => ReadableTexts.Where(p => p.Kind != PartKind.Furniture);
 
     public Part? Title => Parts.FirstOrDefault(p => p.IsTitle && p.Text != null);
 
@@ -82,11 +84,11 @@ internal sealed class SlideFacts
     public IEnumerable<Part> Numbers(float minSize) => Texts.Where(p => p.Text!.MaxSize >= minSize && IsNumber(p.Text.Text));
 
     /// <summary>
-    /// 背景上有成片的东西：页面换了底色或底纹，或者有大块的色面、照片、大号淡字（页上的点缀、母版和版式上的形状都算）。
-    /// 母版上通篇一样的纸纹不算：它让页面有质感，但每页还是同一张素纸。
+    /// 背景上有成片的东西：页面或母版有纹理/渐变/背景图、页面换了底色，或者有大块的色面、照片、大号淡字（页上的点缀、母版和版式上的形状都算）。
     /// </summary>
     public bool HasBackgroundLayer =>
         OwnBackground ||
+        TexturedBackground ||
         MasterParts.Concat(Decor).Concat(Parts.Where(p => p.Kind == PartKind.Box && p.Text == null))
             .Any(p => p.FillRgb != null && p.Area >= LayerShare * Area) ||
         HasLargePicture || MasterParts.Any(p => p.Kind == PartKind.Picture && p.Area >= PictureShare * Area) ||
@@ -117,7 +119,7 @@ internal sealed class SlideFacts
                 return null;
             }
 
-            if (layer.Kind is PartKind.Box or PartKind.Text && layer.FillRgb is { } fill)
+            if (layer.Kind is PartKind.Box or PartKind.Text or PartKind.Furniture && layer.FillRgb is { } fill)
             {
                 color = ColorTone.Blend(fill, color, layer.Opacity);
             }

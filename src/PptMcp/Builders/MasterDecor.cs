@@ -40,7 +40,7 @@ internal static class MasterDecor
     {
         var shape = ElementBuilder.AddDecoration(target.Shapes, e);
         var name = e.Name ?? number.ToString(System.Globalization.CultureInfo.InvariantCulture);
-        shape.Name = name.StartsWith(Decoration.Prefix, StringComparison.Ordinal) ? name : Decoration.Prefix + name;
+        shape.Name = Decoration.IsName(name) ? name : Decoration.Prefix + name;
         shape.ZOrder(MsoZOrderCmd.msoSendToBack);
     }
 

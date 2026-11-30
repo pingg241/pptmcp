@@ -34,7 +34,8 @@ internal sealed partial record MarkdownDocument(string Text, List<MarkdownDocume
     /// <summary>解析轻量 markdown；格式标记不成对时按字面文字处理。</summary>
     public static MarkdownDocument Parse(string markdown)
     {
-        var lines = markdown.Replace("\r\n", "\n").Replace('\r', '\n').TrimEnd('\n').Split('\n');
+        var normalized = ExpandMultilineSpans(markdown.Replace("\r\n", "\n").Replace('\r', '\n').TrimEnd('\n'));
+        var lines = normalized.Split('\n');
         var text = new StringBuilder();
         var paragraphs = new List<Paragraph>();
         var runs = new List<Run>();
@@ -248,6 +249,65 @@ internal sealed partial record MarkdownDocument(string Text, List<MarkdownDocume
 
     private static bool Opens(string content, int after, string marker) =>
         after < content.Length && !char.IsWhiteSpace(content[after]) && content.IndexOf(marker, after, StringComparison.Ordinal) > after;
+
+    /// <summary>
+    /// 当模型写出跨行的 [第一行\n第二行]{size=16 color=dark2} 时，将其自动展开为每行独立的 [第一行]{...}\n[第二行]{...}，
+    /// 避免按 \n 切分段落后中括号配对断裂导致字面输出 {size=16 color=dark2}。
+    /// </summary>
+    private static string ExpandMultilineSpans(string s)
+    {
+        if (!s.Contains('\n') || !s.Contains('['))
+        {
+            return s;
+        }
+
+        var sb = new StringBuilder(s.Length + 32);
+        var i = 0;
+        while (i < s.Length)
+        {
+            // Preserve escaping until ParseInline handles it; an escaped '[' cannot open a span.
+            if (s[i] == '\\' && i + 1 < s.Length && Escapable.Contains(s[i + 1]))
+            {
+                sb.Append(s[i]).Append(s[i + 1]);
+                i += 2;
+                continue;
+            }
+
+            if (s[i] == '[' && FindClosing(s, i, '[', ']') is var close && close > i &&
+                close + 1 < s.Length && s[close + 1] is ('(' or '{') &&
+                FindClosing(s, close + 1, s[close + 1], s[close + 1] == '(' ? ')' : '}') is var argEnd && argEnd > close + 1)
+            {
+                var inner = s[(i + 1)..close];
+                var suffix = s[(close + 1)..(argEnd + 1)];
+                if (inner.Contains('\n'))
+                {
+                    var expandedInner = ExpandMultilineSpans(inner);
+                    var subLines = expandedInner.Split('\n');
+                    for (var k = 0; k < subLines.Length; k++)
+                    {
+                        if (k > 0)
+                        {
+                            sb.Append('\n');
+                        }
+
+                        var sub = subLines[k];
+                        if (sub.Length > 0)
+                        {
+                            sb.Append('[').Append(sub).Append(']').Append(suffix);
+                        }
+                    }
+
+                    i = argEnd + 1;
+                    continue;
+                }
+            }
+
+            sb.Append(s[i]);
+            i++;
+        }
+
+        return sb.ToString();
+    }
 
     [GeneratedRegex(@"^\d+[.)]\s+")]
     private static partial Regex NumberedPrefix();

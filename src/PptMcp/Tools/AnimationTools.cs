@@ -21,6 +21,12 @@ public sealed class AnimationTools(PowerPointSession ppt)
         [Description("Make it an exit animation.")] bool exit = false,
         [Description(AnimationSpec.AnimateByDescription)] string? animateBy = null,
         [Description(AnimationSpec.AnimateBackgroundDescription)] bool? animateBackground = null,
+        [Description("Stagger interval in seconds between consecutive paragraphs or chart steps.")] float? stagger = null,
+        [Description("Motion path horizontal offset in points from the shape's center.")] float? dx = null,
+        [Description("Motion path vertical offset in points from the shape's center.")] float? dy = null,
+        [Description("Scale factor for GrowShrink emphasis (e.g. 1.15 for 115%).")] float? scale = null,
+        [Description("Interactive trigger shape id. Supports whole-shape and paragraph animation; category/series chart builds are not supported.")] int? triggerShapeId = null,
+        [Description("1-based sequence index to move this animation to.")] int? moveTo = null,
         [Description(Params.Presentation)] string? presentation = null,
         CancellationToken cancellationToken = default) =>
         ppt.RunAsync(presentation, p =>
@@ -29,7 +35,8 @@ public sealed class AnimationTools(PowerPointSession ppt)
             AnimationBuilder.Add(target, Ppt.GetShape(target, shapeId), new AnimationSpec
             {
                 Effect = effect, Trigger = trigger, Direction = direction, Duration = duration, Delay = delay, Exit = exit,
-                AnimateBy = animateBy, AnimateBackground = animateBackground,
+                AnimateBy = animateBy, AnimateBackground = animateBackground, Stagger = stagger, Dx = dx, Dy = dy, Scale = scale,
+                TriggerShapeId = triggerShapeId, MoveTo = moveTo,
             });
             using var charts = new ChartXmlReader(p, target);
             return Json.Serialize(AnimationBuilder.Describe(target, charts));
@@ -38,7 +45,8 @@ public sealed class AnimationTools(PowerPointSession ppt)
     [McpServerTool(Name = "preview_animation", ReadOnly = true)]
     [Description("See how a slide plays, since you cannot watch animations: the transition (for Morph: which shapes pair with the previous slide and how each changes), " +
         "what is hidden when the slide opens, a click-by-click timeline of every animation in plain words with start/end seconds, trigger animations, warnings, " +
-        "and keyframe images of the slide after each step. Keyframes come from a hidden copy, so the presentation is not touched. " +
+        "and keyframe images of the main timeline after each step. Interactive sequences are listed as trigger summaries, not simulated keyframes; test button and hover actions in a slide show. " +
+        "Keyframes come from a hidden copy, so the presentation is not touched. " +
         "Use it after adding animations or a Morph transition; render_slide only shows the final static layout.")]
     public async Task<CallToolResult> PreviewAnimation(
         [Description(Params.Slide)] int slide,
@@ -106,10 +114,10 @@ public sealed class AnimationTools(PowerPointSession ppt)
     }
 
     [McpServerTool(Name = "remove_animation", Destructive = true)]
-    [Description("Remove animations: one by its index from get_slide, all animations of a shape, or (with neither) every animation on the slide.")]
+    [Description("Remove main or interactive animations: one by its global index from get_slide, all animations of a shape, or (with neither) every animation on the slide.")]
     public Task<string> RemoveAnimation(
         [Description(Params.Slide)] int slide,
-        [Description("Animation index from get_slide.")] int? index = null,
+        [Description("Global animation index from get_slide (main sequence first, then interactive sequences).")] int? index = null,
         [Description("Remove all animations of this shape.")] int? shapeId = null,
         [Description(Params.Presentation)] string? presentation = null,
         CancellationToken cancellationToken = default) =>

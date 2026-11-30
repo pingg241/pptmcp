@@ -1,4 +1,5 @@
 using System.Drawing;
+using static PptMcp.Builders.Transitions;
 
 namespace PptMcp.Builders;
 
@@ -8,9 +9,6 @@ namespace PptMcp.Builders;
 /// </summary>
 internal static class MorphAnalysis
 {
-    private const int MorphObjects = 3953;
-    private const int MorphWords = 3954;
-    private const int MorphCharacters = 3955;
     private const int MaxSnippet = 30;
 
     public static bool IsMorph(SlideShowTransition transition) =>

@@ -8,11 +8,12 @@ using static Outputs;
 
 // 端到端冒烟测试：像 MCP 客户端那样启动 PptMcp.exe，逐个调用工具并检查输出。
 // 会在 PowerPoint 里新建演示文稿，结束时不保存关闭；渲染图、导出文件和测试素材写到仓库的 artifacts/ 目录。
-// 用法：dotnet run --project tests/PptMcp.SmokeTest [PptMcp.exe 路径]
+// 用法：dotnet run --project tests/PptMcp.SmokeTest [PptMcp.exe 路径] [--regressions]
 
 var root = FindRepoRoot();
-var serverExe = args.Length > 0
-    ? Path.GetFullPath(args[0])
+var serverPath = args.FirstOrDefault(a => a != "--regressions");
+var serverExe = serverPath != null
+    ? Path.GetFullPath(serverPath)
     : Path.Combine(root, "src", "PptMcp", "bin", "Debug", "net8.0-windows", "PptMcp.exe");
 var outDir = Path.Combine(root, "artifacts");
 Directory.CreateDirectory(outDir);
@@ -80,6 +81,14 @@ void Check(bool condition, string what)
     }
 
     Console.WriteLine($"{(condition ? "ok  " : "FAIL")} {what}\n");
+}
+
+// 单独运行新增能力的回归，无需执行完整冒烟套件。
+if (args.Contains("--regressions"))
+{
+    await FeatureRegressions.Run(Call, Check, outDir);
+    Console.WriteLine(failures == 0 ? "ALL REGRESSIONS PASSED" : $"{failures} FAILURE(S)");
+    return failures == 0 ? 0 : 1;
 }
 
 // ───────── 基础：新建、版式、占位符、备注 ─────────
@@ -763,6 +772,8 @@ await Call("insert_slides_from_file", new() { ["path"] = Path.Combine(outDir, "s
 await Call("close_presentation", new() { ["save"] = false, ["presentation"] = "第二个文稿" }, expect: "Closed");
 // 显式指定文稿：用户若同时开着别的文稿，不指定时可能落到用户的活动窗口上
 await Call("close_presentation", new() { ["save"] = false, ["presentation"] = "smoke.pptx" }, expect: "Closed smoke.pptx");
+
+await FeatureRegressions.Run(Call, Check, outDir);
 
 // 图表数据编辑会拉起后台 Excel，结束后不应残留（进程数不比开始时多）
 // 后台 Excel 由 PowerPoint 管理，文稿关闭后会自行退出，给它一点时间

@@ -17,15 +17,20 @@ public sealed class TableTools(PowerPointSession ppt)
         float width,
         [Description("Total height; default 30 pt per row.")] float? height = null,
         [Description("Font size for all cells.")] float? fontSize = null,
+        [Description("Table style: 'minimal' (clean 3-line style without banded fill) or a PowerPoint table style GUID.")] string? tableStyle = null,
+        [Description("Style the first row as a header.")] bool? headerRow = null,
+        [Description("Alternate row shading.")] bool? bandedRows = null,
+        [Description("Width of each column in points.")] float[]? columnWidths = null,
         [Description(Params.Presentation)] string? presentation = null,
         CancellationToken cancellationToken = default) =>
         ShapeResult.AddElement(ppt, presentation, slide, new ElementSpec
         {
             Type = "table", Rows = rows, Left = left, Top = top, Width = width, Height = height, FontSize = fontSize,
+            TableStyle = tableStyle, HeaderRow = headerRow, BandedRows = bandedRows, ColumnWidths = columnWidths,
         }, cancellationToken);
 
     [McpServerTool(Name = "update_table")]
-    [Description("Edit a table: column widths, cell texts/colors in batch, merge cells, add or delete rows/columns, header and banded-row styling.")]
+    [Description("Edit a table: column widths, cell texts/colors in batch, merge cells, add or delete rows/columns, table style, header and banded-row styling.")]
     public Task<string> UpdateTable(
         [Description(Params.Slide)] int slide,
         [Description("Shape id of the table.")] int shapeId,
@@ -36,6 +41,7 @@ public sealed class TableTools(PowerPointSession ppt)
         [Description("Append this many columns at the right.")] int? addColumns = null,
         [Description("1-based row to delete.")] int? deleteRow = null,
         [Description("1-based column to delete.")] int? deleteColumn = null,
+        [Description("Table style: 'minimal' (clean 3-line style without banded fill) or a PowerPoint table style GUID.")] string? tableStyle = null,
         [Description("Style the first row as a header.")] bool? headerRow = null,
         [Description("Alternate row shading.")] bool? bandedRows = null,
         [Description(Params.Presentation)] string? presentation = null,
@@ -49,6 +55,7 @@ public sealed class TableTools(PowerPointSession ppt)
                 throw new McpException($"Shape {shapeId} is not a table.");
             }
 
+            _ = ElementBuilder.ResolveTableStyle(tableStyle);
             var table = shape.Table;
             for (var i = 0; i < (addRows ?? 0); i++)
             {
@@ -70,23 +77,7 @@ public sealed class TableTools(PowerPointSession ppt)
                 table.Columns[column].Delete();
             }
 
-            if (columnWidths != null)
-            {
-                for (var c = 0; c < Math.Min(columnWidths.Length, table.Columns.Count); c++)
-                {
-                    table.Columns[c + 1].Width = columnWidths[c];
-                }
-            }
-
-            if (headerRow is { } header)
-            {
-                table.FirstRow = header;
-            }
-
-            if (bandedRows is { } banded)
-            {
-                table.HorizBanding = banded;
-            }
+            ElementBuilder.ApplyTableOptions(table, tableStyle, headerRow, bandedRows, columnWidths);
 
             foreach (var spec in cells ?? [])
             {

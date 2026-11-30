@@ -1,13 +1,21 @@
 namespace PptMcp.Builders;
 
-/// <summary>形状的填充、填充透明度和轮廓线；为 null 的项保持不变。build_slide 等的元素和 update_shape 共用。</summary>
-internal sealed record ShapePaint(string? Fill = null, float? Transparency = null, string? LineColor = null, float? LineWidth = null, string? LineDash = null)
+/// <summary>形状的填充、填充透明度、轮廓线、阴影与柔化边缘；为 null 的项保持不变。build_slide 等的元素和 update_shape 共用。</summary>
+internal sealed record ShapePaint(
+    string? Fill = null,
+    float? Transparency = null,
+    string? LineColor = null,
+    float? LineWidth = null,
+    string? LineDash = null,
+    bool? Shadow = null,
+    float? SoftEdge = null)
 {
     public const string LineDashDescription = "solid | dash | dot | dashDot | longDash";
 
     public const string TransparencyDescription = "Fill transparency 0 (opaque) – 1 (invisible)";
 
-    public static ShapePaint Of(ElementSpec e) => new(e.FillColor, e.Transparency, e.LineColor, e.LineWidth, e.LineDash);
+    public static ShapePaint Of(ElementSpec e) =>
+        new(e.FillColor, e.Transparency, e.LineColor, e.LineWidth, e.LineDash, e.Shadow, e.SoftEdge);
 
     public void ApplyTo(Shape shape)
     {
@@ -43,6 +51,16 @@ internal sealed record ShapePaint(string? Fill = null, float? Transparency = nul
         if (LineDash != null)
         {
             shape.Line.DashStyle = DashStyle(LineDash);
+        }
+
+        if (Shadow is { } hasShadow)
+        {
+            shape.Shadow.Visible = Ppt.Tri(hasShadow);
+        }
+
+        if (SoftEdge is { } radius)
+        {
+            shape.SoftEdge.Radius = Math.Max(0f, radius);
         }
     }
 

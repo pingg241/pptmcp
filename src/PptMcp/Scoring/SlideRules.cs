@@ -69,13 +69,13 @@ internal static class SlideRules
         }
 
         // 对比度按文字底下实际垫着的颜色算：深色色面上的浅色字是对的，浅色色面上的灰字可能就太淡了
-        foreach (var p in f.Texts.Where(p => f.Backdrop(p) is { } backdrop &&
+        foreach (var p in f.ReadableTexts.Where(p => f.Backdrop(p) is { } backdrop &&
             p.Text!.Runs.Any(r => r.Rgb is { } rgb && r.Units >= 3 && ColorTone.Contrast(rgb, backdrop) < 3)))
         {
             marks.Error($"low-contrast text in '{p.Name}' (below 3:1 against what is behind it): use dark1 / dark2 on light grounds, light1 on dark ones", [p.Id]);
         }
 
-        var small = f.Texts.Where(p => p.Text!.MinSize < 12).ToList();
+        var small = f.ReadableTexts.Where(p => p.Text!.MinSize < 12).ToList();
         if (small.Count > 0)
         {
             marks.Error($"{small.Min(p => p.Text!.MinSize):0.#} pt text is too small to read when projected (12 pt minimum, 16–18+ for body)", small.Select(p => p.Id));
@@ -87,7 +87,7 @@ internal static class SlideRules
     {
         var all = f.AllParts.ToList();
         var cards = all.Where(p => p.Rounded && p.Area >= CardArea).ToList();
-        if (cards.Count >= 2)
+        if (cards.Count >= 3)
         {
             marks.Note(
                 $"{cards.Count} rounded-corner boxes: check whether the containers group related items and fit their content; spacing and alignment are alternatives",
@@ -95,7 +95,7 @@ internal static class SlideRules
         }
 
         var pills = all.Where(p => p.Rounded && p.Area < CardArea).ToList();
-        if (pills.Count >= 3)
+        if (pills.Count >= 4)
         {
             marks.Note($"{pills.Count} rounded tags/pills: check whether the containers help identify categories or states", pills.Select(p => p.Id));
         }
@@ -113,7 +113,7 @@ internal static class SlideRules
         }
 
         var bars = all.Where(bar => IsSideBar(bar, all)).ToList();
-        marks.When(bars.Count > 0, "colored bar on the left edge of a card or text block: check whether it provides a useful category, state or brand cue", bars.Select(p => p.Id));
+        marks.When(bars.Count >= 2, "colored bar on the left edge of a card or text block: check whether it provides a useful category, state or brand cue", bars.Select(p => p.Id));
 
         var effects = all.Where(p => p.Effects > 0).ToList();
         marks.When((effects.Sum(p => p.Effects)) > 0, "shadow / glow / soft edge / reflection / bevel: check whether the effects express depth or style without competing with the subject", effects.Select(p => p.Id));
@@ -135,7 +135,7 @@ internal static class SlideRules
     private static void Colors(SlideFacts f, Marks marks)
     {
         var families = HueFamilies(f);
-        if (families.Count > 2)
+        if (families.Count > 3)
         {
             marks.Note(
                 $"{families.Count} different vivid hues on one slide: check that colors have stable roles in categories, hierarchy or brand expression");
@@ -237,7 +237,7 @@ internal static class SlideRules
     private static void Space(SlideFacts f, Marks marks)
     {
         var content = f.Parts
-            .Where(p => !p.IsTitle && p.Kind != PartKind.Other && p.Area < 0.6f * f.Area && p.Rect.Top < f.Height - 40)
+            .Where(p => !p.IsTitle && p.Kind is not (PartKind.Other or PartKind.Furniture) && p.Area < 0.6f * f.Area && p.Rect.Top < f.Height - 40)
             .ToList();
         if (!f.IsStatement && content.Count > 0)
         {
@@ -272,7 +272,7 @@ internal static class SlideRules
         marks.When(halfEmpty.Count > 0, "text fills only the top of its box, the bottom half is empty: size the box to the content",
             halfEmpty.Select(p => p.Id));
 
-        var crowded = f.Parts.Where(p => p.Kind != PartKind.Other && CrowdsEdge(p, f)).ToList();
+        var crowded = f.Parts.Where(p => p.Kind is not (PartKind.Other or PartKind.Furniture) && CrowdsEdge(p, f)).ToList();
         marks.When(crowded.Count > 0, "element closer than 24 pt to the slide edge without bleeding off it: keep the 60 pt margin or let it bleed",
             crowded.Select(p => p.Id));
     }
@@ -348,7 +348,7 @@ internal static class SlideRules
     {
         var paper = f.BackgroundRgb ?? 0xFFFFFF;
         var faint = f.MasterParts.Concat(f.AllParts)
-            .Where(p => p.Kind == PartKind.Box && p.Text == null && p.Area >= FieldShare * f.Area && p.Area < 0.9f * f.Area &&
+            .Where(p => p.Kind == PartKind.Box && p.Text == null && p.Effects == 0 && p.Area >= FieldShare * f.Area && p.Area < 0.9f * f.Area &&
                 f.SeenFill(p) is { } seen && ColorTone.Contrast(seen, paper) < FaintField)
             .ToList();
         var content = f.Parts.Where(p => p.Kind is PartKind.Text or PartKind.Chart or PartKind.Table or PartKind.Picture or PartKind.Diagram).ToList();

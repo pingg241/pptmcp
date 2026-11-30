@@ -4,12 +4,14 @@ using MsoPatternType = Microsoft.Office.Core.MsoPatternType;
 namespace PptMcp;
 
 /// <summary>
-/// 填充的写法：纯色（#RRGGBB 或主题色名，见 <see cref="ColorValue"/>）、渐变 "颜色,颜色[,角度]"、
+/// 填充的写法：纯色（#RRGGBB 或主题色名，见 <see cref="ColorValue"/>，可带 @透明度 如 dark1@0.4）、
+/// 线性渐变 "颜色[@透明度],颜色[@透明度][,角度]"、径向渐变 "radial:颜色[@透明度],颜色[@透明度]"、
 /// 原生图案 "pattern:名称,前景色,背景色"、图片路径或 "none"。形状填充和幻灯片背景共用。
 /// </summary>
 internal static class Fills
 {
     private const string PatternPrefix = "pattern:";
+    private const string RadialPrefix = "radial:";
 
     public static bool IsNone(string? value) => string.Equals(value, "none", StringComparison.OrdinalIgnoreCase);
 
@@ -22,35 +24,107 @@ internal static class Fills
         }
 
         fill.Visible = MsoTriState.msoTrue;
-        if (value.Trim().StartsWith(PatternPrefix, StringComparison.OrdinalIgnoreCase))
+        var trimmed = value.Trim();
+        if (trimmed.StartsWith(PatternPrefix, StringComparison.OrdinalIgnoreCase))
         {
-            ApplyPattern(fill, value.Trim()[PatternPrefix.Length..]);
+            ApplyPattern(fill, trimmed[PatternPrefix.Length..]);
             return;
         }
 
-        var parts = value.Split(',', StringSplitOptions.TrimEntries | StringSplitOptions.RemoveEmptyEntries);
-        if (parts.Length == 0 || !ColorValue.IsColor(parts[0]))
+        var radial = trimmed.StartsWith(RadialPrefix, StringComparison.OrdinalIgnoreCase);
+        var body = radial ? trimmed[RadialPrefix.Length..].Trim() : trimmed;
+        var parts = body.Split(',', StringSplitOptions.TrimEntries | StringSplitOptions.RemoveEmptyEntries);
+        if (parts.Length == 0 || !IsStop(parts[0]))
         {
+            if (radial)
+            {
+                throw new McpException($"Invalid radial gradient '{value}'. Use 'radial:color1[@transparency],color2[@transparency]'.");
+            }
+
             fill.UserPicture(Ppt.FullPath(value, "Image"));
             return;
         }
 
-        if (parts.Length == 1)
+        if (parts.Length == 1 && !radial)
         {
+            var (color, transparency) = ParseStop(parts[0]);
             fill.Solid();
-            ColorValue.Parse(parts[0]).ApplyTo(fill.ForeColor);
+            color.ApplyTo(fill.ForeColor);
+            if (transparency is { } t)
+            {
+                fill.Transparency = t;
+            }
+
             return;
         }
 
-        fill.TwoColorGradient(MsoGradientStyle.msoGradientHorizontal, 1);
-        ColorValue.Parse(parts[0]).ApplyTo(fill.ForeColor);
-        ColorValue.Parse(parts[1]).ApplyTo(fill.BackColor);
-        if (parts.Length > 2)
+        float? angle = null;
+        var stopCount = parts.Length;
+        if (!radial && parts.Length >= 3 && !IsStop(parts[^1]))
         {
-            fill.GradientAngle = float.TryParse(parts[2], CultureInfo.InvariantCulture, out var angle)
-                ? angle
-                : throw new McpException($"Invalid gradient angle '{parts[2]}'.");
+            angle = float.TryParse(parts[^1], CultureInfo.InvariantCulture, out var parsedAngle)
+                ? parsedAngle
+                : throw new McpException($"Invalid gradient angle '{parts[^1]}'.");
+            stopCount--;
         }
+
+        if (stopCount < 2)
+        {
+            throw new McpException($"Gradient '{value}' needs at least two colors.");
+        }
+
+        var stops = parts.Take(stopCount).Select(ParseStop).ToArray();
+        fill.TwoColorGradient(radial ? MsoGradientStyle.msoGradientFromCenter : MsoGradientStyle.msoGradientHorizontal, 1);
+        stops[0].Color.ApplyTo(fill.ForeColor);
+        stops[^1].Color.ApplyTo(fill.BackColor);
+        if (angle is { } deg)
+        {
+            fill.GradientAngle = deg;
+        }
+
+        if (stops.Any(s => s.Transparency != null) || stops.Length > 2)
+        {
+            var gs = fill.GradientStops;
+            stops[0].Color.ApplyTo(gs[1].Color);
+            gs[1].Position = 0f;
+            gs[1].Transparency = stops[0].Transparency ?? 0f;
+
+            stops[^1].Color.ApplyTo(gs[2].Color);
+            gs[2].Position = 1f;
+            gs[2].Transparency = stops[^1].Transparency ?? 0f;
+
+            for (var i = 1; i < stops.Length - 1; i++)
+            {
+                var pos = (float)i / (stops.Length - 1);
+                gs.Insert(0, pos, stops[i].Transparency ?? 0f, i + 1);
+                stops[i].Color.ApplyTo(gs[i + 1].Color);
+                gs[i + 1].Transparency = stops[i].Transparency ?? 0f;
+            }
+        }
+    }
+
+    private static bool IsStop(string token)
+    {
+        var at = token.IndexOf('@');
+        return ColorValue.IsColor(at >= 0 ? token[..at] : token);
+    }
+
+    private static (ColorValue Color, float? Transparency) ParseStop(string token)
+    {
+        var at = token.IndexOf('@');
+        if (at < 0)
+        {
+            return (ColorValue.Parse(token), null);
+        }
+
+        var color = ColorValue.Parse(token[..at]);
+        var text = token[(at + 1)..].Trim();
+        if (!float.TryParse(text, CultureInfo.InvariantCulture, out var transparency) || transparency is < 0f or > 1f)
+        {
+            throw new McpException($"Invalid stop transparency '{text}' in '{token}'. Use a number between 0 (opaque) and 1 (transparent).");
+        }
+
+        return (color, transparency);
     }
 
     // "DottedGrid,light2,light1"：图案名是 MsoPatternType 去掉 msoPattern 前缀；颜色缺省为 dark1 / light1

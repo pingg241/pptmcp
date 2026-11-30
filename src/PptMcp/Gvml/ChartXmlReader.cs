@@ -3,7 +3,7 @@ using System.Xml.Linq;
 namespace PptMcp.Gvml;
 
 /// <summary>
-/// 按需从文稿副本读出幻灯片 XML 里 COM 读不到的内容：新式图表的数据、图表的逐步动画方式。
+/// 按需从文稿副本读出幻灯片 XML 里 COM 读不到的内容：新式图表的数据、图表的逐步动画方式、交互序列的实际触发方式。
 /// 第一次用到时把文稿另存一份副本，同一次工具调用里共用，用完删除；不跨调用缓存，免得用户在界面里改过之后读到旧的。
 /// </summary>
 internal sealed class ChartXmlReader(Presentation presentation, Slide slide) : IDisposable
@@ -21,6 +21,7 @@ internal sealed class ChartXmlReader(Presentation presentation, Slide slide) : I
     private string? _slidePath;
     private XDocument? _slide;
     private Dictionary<int, (string Mode, bool Background)>? _builds;
+    private List<List<MsoAnimTriggerType>>? _interactiveTriggers;
 
     public SourcePackage Source => Open()._source!;
 
@@ -56,6 +57,32 @@ internal sealed class ChartXmlReader(Presentation presentation, Slide slide) : I
 
             return _builds;
         }
+    }
+
+    /// <summary>
+    /// COM 把交互序列里的 WithPrevious / AfterPrevious 也读成 OnShapeClick；以保存的 nodeType 为准。
+    /// 按非空交互序列、序列内效果顺序排列。与图表和预览共用同一次副本，不额外保存。
+    /// </summary>
+    public MsoAnimTriggerType? InteractiveTrigger(int sequence, int effect)
+    {
+        if (_interactiveTriggers == null)
+        {
+            Open();
+            _interactiveTriggers = _slide!.Descendants(OpenXml.P + "cTn")
+                .Where(n => (string?)n.Attribute("nodeType") == "interactiveSeq")
+                .Select(n => n.Descendants(OpenXml.P + "cTn")
+                    .Where(e => e.Attribute("presetClass") != null)
+                    .Select(e => (string?)e.Attribute("nodeType") switch
+                    {
+                        "withEffect" => MsoAnimTriggerType.msoAnimTriggerWithPrevious,
+                        "afterEffect" => MsoAnimTriggerType.msoAnimTriggerAfterPrevious,
+                        _ => MsoAnimTriggerType.msoAnimTriggerOnShapeClick,
+                    }).ToList())
+                .Where(e => e.Count > 0).ToList();
+        }
+
+        return sequence >= 1 && sequence <= _interactiveTriggers.Count && effect >= 1 && effect <= _interactiveTriggers[sequence - 1].Count
+            ? _interactiveTriggers[sequence - 1][effect - 1] : null;
     }
 
     /// <summary>顶层形状 <paramref name="shapeId"/> 的图表部件路径和 XML；不是图表或在组合里时为 null。</summary>
