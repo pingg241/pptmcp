@@ -44,8 +44,8 @@ PowerPoint 没有"点一下开、再点一下关"。两种做法：
 
 视频播到某个位置时自动出字幕、标注，不用讲者点：
 
-1. 加书签：`Shapes("video").MediaFormat.MediaBookmarks.Add(3000, "feature1")`（位置推测是毫秒，需实测；同一位置不能重复）。
-2. 加触发效果：`TimeLine.InteractiveSequences.Add()`，再 `InteractiveSequences(1).AddTriggerEffect("=Slides(2).Shapes(\"callout\")", 10, 5, "=Slides(2).Shapes(\"video\")", "feature1")`（5 = 媒体书签触发）。也可以加普通交互效果后设 `Timing.TriggerBookmark`。这条路径需实测。
+1. 加书签：`Shapes("video").MediaFormat.MediaBookmarks.Add(3000, "feature1")`（毫秒，实测；同一位置不能重复）。
+2. 加触发效果，一次调用里新建交互序列并加效果：`TimeLine.InteractiveSequences.Add().AddTriggerEffect("=Slides(2).Shapes(\"callout\")", 10, 5, "=Slides(2).Shapes(\"video\")", "feature1")`（5 = 媒体书签触发，最后一个参数是书签名）。实测，验收方法见 `media.md`。分两次调用时 `InteractiveSequences(1)` 不一定是刚建的那个。
 3. 标注配"下次单击后隐藏"或退出效果，就是自动字幕。
 
 ## 导航结构
@@ -87,7 +87,7 @@ PowerPoint 没有"点一下开、再点一下关"。两种做法：
 {"tool": "com_invoke", "path": "Slides(3).Shapes(\"btnA\").ActionSettings(1).ShowAndReturn", "action": "set", "value": -1}
 ```
 
-参数是 SlideID（`Slides(k).SlideID`），不是页码；数组能否被接受为整数数组需实测。同一份文件还能用自定义放映给不同听众（完整版、20 分钟版、客户版），各自导出 PDF。
+参数是 SlideID（`Slides(k).SlideID`，`get_slide` 返回的 `id`），不是页码。四步都实测过：`com_invoke` 把全是整数的 JSON 数组按 Long 数组传，`NamedSlideShows("详情A").Count` 读回页数；旧版 pptmcp 传的是 VARIANT 数组，会报 "expected 1D array of Integers, or Longs"，升级服务端。`SlideShowName` 要在放映建好之后再设，否则报"找不到"。同一份文件还能用自定义放映给不同听众（完整版、20 分钟版、客户版），各自导出 PDF。
 
 ### 缩放定位（Zoom）
 
@@ -97,7 +97,7 @@ PowerPoint 没有"点一下开、再点一下关"。两种做法：
 - 用上面的"菜单 + 平滑切换"模拟；
 - 用户插入后，再帮着设计：开"缩放背景"让缩略图融进背景像漂浮的卡片；"更改图像"换成定制封面（传送门）；目标页隐藏。
 
-需要 M365 / 2019+；2016 只当普通链接播放，网页版不支持。改了目标页要在缩略图上右键更新。节可以用 `SectionProperties.AddBeforeSlide(5, "第二部分")` 或 `manage_sections` 建。
+需要 M365 / 2019+；2016 只当普通链接播放，网页版不支持。改了目标页要在缩略图上右键更新。节可以用 `SectionProperties.AddBeforeSlide(5, "第二部分")`（实测返回新节的序号）或 `manage_sections` 建。
 
 ## 测验和分支
 
@@ -119,6 +119,8 @@ PowerPoint 没有"点一下开、再点一下关"。两种做法：
 {"tool": "com_invoke", "path": "SlideShowSettings.LoopUntilStopped", "action": "set", "value": -1}
 {"tool": "com_invoke", "path": "SlideShowSettings.AdvanceMode", "action": "set", "value": 2}
 ```
+
+三项设置和下面的 `AdvanceOnClick = 0` 实测能写入并读回；放映时的行为（单击不翻页、循环）要请用户放映一遍确认，代理开放映会占满屏幕。
 
 - 每一页都要有出口按钮，否则卡死。
 - 吸引页：几页自动连播的 Morph（`animation.md`）循环播放，加一个"点此开始"按钮进入交互区。

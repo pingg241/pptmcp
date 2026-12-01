@@ -53,7 +53,7 @@
 </mc:AlternateContent>
 ```
 
-  放在 `p:clrMapOvr` 之后。时长用 `p14:dur`（S29；单位按常见文件是毫秒，规范页没写明，推断；`p14` 是 `http://schemas.microsoft.com/office/powerpoint/2010/main`）。LibreOffice 能打开，PowerPoint 播放待实测。
+  放在 `p:clrMapOvr` 之后。时长用 `p14:dur`（S29；毫秒，实测：`SlideShowTransition.Duration = 1.5` 存成 `p14:dur="1500"`；`p14` 是 `http://schemas.microsoft.com/office/powerpoint/2010/main`）。PowerPoint 打开测试稿后读回 `EntryEffect` = 3954（平滑·对象）；LibreOffice 能打开，不播。
 - **常见错误**：中间夹一页非平滑，链条断开；同名对象重复；图表期待变形；大图太多卡顿（S41）。
 - **组合**：M02–M08、M17。
 - **兼容**：见上。
@@ -145,7 +145,7 @@
 - **效果与原理**：可点击的缩略图，点进去带缩放动画，看完回到原处；非线性讲解的原生做法。
 - **UI 路径**（S10）：插入 › 缩放定位 › 摘要缩放定位 / 节缩放定位 / 幻灯片缩放定位。缩放选项卡：返回到缩放定位、缩放切换（及持续时间）、缩放定位背景、更改图像、编辑摘要、保留未使用的节。
 - **兼容**（S10）：Microsoft 365 Windows 1607+、PowerPoint 2019+、Mac 16.19+；PowerPoint 2016 当普通超链接播放；网页版不能创建；移动端只能播放。
-- **类型**：原生，但**没有对象模型和 Open XML 生成接口可用**（规范之外的 `p:sldZm` 结构未核实）。
+- **类型**：原生，但**没有对象模型和 Open XML 生成接口可用**（本机核对：`Shapes` 的方法里没有插入缩放定位的；规范之外的 `p:sldZm` 结构未核实）。
 - **实现**：请用户在界面里插入；或用 M17 模拟。插入后可以帮着调：开"缩放定位背景"、换封面图、隐藏目标页。
 - **常见错误**：改了目标页没在缩略图上刷新；以为 2016 能用。
 - **来源与验证**：S10（官方文档）。
@@ -186,9 +186,10 @@
 
 - **做法**：播放视频 › 到某时刻 › 播放 › 添加书签 › 给标注加动画 › 触发 › 通过书签（S11）。
 - **类型**：原生。
-- **实现**：pptmcp `MediaFormat.MediaBookmarks.Add(位置, 名字)` + `AddTriggerEffect(..., 5, ..., 书签名)`（S22 页面没说明书签参数格式，需实测）。
-- **常见错误**：同一位置重复书签。
-- **来源与验证**：S11、S22（官方）；参数待实测。
+- **实现**：pptmcp `MediaFormat.MediaBookmarks.Add(毫秒, 名字)` + `AddTriggerEffect("=要出现的形状", 效果, 5, "=视频", "书签名")`：第 5 个参数就是书签名字符串（本机实测）。
+- **常见错误**：同一位置重复书签；把触发类型写成 4，变成了"单击视频"。
+- **验收**：`get_slide` 里这条动画 `"trigger": "OnMediaBookmark"` 且 `bookmark` 是书签名；放映里看到点时自动出现。
+- **来源与验证**：S11、S22（官方）；对象模型写法本机实测，有冒烟回归。
 - **详解**：`interaction.md`"视频书签触发"。
 
 ### M14 探照灯字
@@ -233,8 +234,9 @@
 
 - **UI 路径**（S13）：幻灯片放映 › 自定义幻灯片放映 › 新建；按钮 › 插入 › 动作 › 自定义放映，勾"放映后返回"。
 - **类型**：原生，所有版本都能用。
-- **实现**：pptmcp `NamedSlideShows.Add(名字, [SlideID...])`、`ActionSettings(1).Action = 10`、`ShowAndReturn = -1`（`interaction.md`）。
-- **来源与验证**：S13（官方）。
+- **实现**：pptmcp `NamedSlideShows.Add(名字, [SlideID...])`、`ActionSettings(1).Action = 10`、`SlideShowName = 名字`、`ShowAndReturn = -1`（`interaction.md`）。
+- **验收**：`get SlideShowSettings.NamedSlideShows("名字").Count` 等于页数；按钮的三项读回 10、名字、-1；放映里点按钮看完自动回来。
+- **来源与验证**：S13（官方）；pptmcp 四步本机实测（需要带整数数组修复的服务端，旧版报 "expected 1D array of Integers, or Longs"），有冒烟回归。
 - **详解**：`interaction.md`"自定义放映"。
 
 ### M19 背景视频 + 合并形状前景

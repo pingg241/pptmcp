@@ -168,7 +168,7 @@ Morph 的缓动固定，只能调时长：局部强调 0.6–0.9 秒，镜头推
 
 两个**任意多边形**之间 Morph 会对顶点插值；预设形状之间不会。
 
-1. 把预设形状变成任意多边形：和一个藏在它内部的小形状做联合（`MergeShapes(1)`，见 `shapes.md`），结果是新形状，**重新命名 `!!名字`**。
+1. 把预设形状变成任意多边形：和一个藏在它内部的小形状做联合（`MergeShapes(1, "=预设形状")`，见 `shapes.md`），结果是新形状，**重新命名 `!!名字`**。
 2. 复制页，在第二页只移动顶点、不增删顶点（`Nodes.SetPosition(i, x, y)`），得到目标形状。顶点数、起点和方向一致，变形最干净；顶点类型（平滑、角部）不同时曲线会抖。
 3. 第二页设 `morph`。
 
@@ -224,7 +224,7 @@ Morph 的缓动固定，只能调时长：局部强调 0.6–0.9 秒，镜头推
 |---|---|
 | `SmoothStart` / `SmoothEnd` | -1 开、0 关；都关 = 匀速，用于巡航、循环、跑马灯 |
 | `Accelerate` / `Decelerate` | 0–1，占时长的比例 |
-| `BounceEnd` + `BounceEndIntensity` | 终点回弹；强度先在界面里设一次再读回 |
+| `BounceEnd` + `BounceEndIntensity` | 终点回弹；打开后强度默认 0.38（实测读回） |
 
 入场 `Decelerate 0.6–0.9`（快进慢停，"落定"）；离场 `Accelerate 0.6–0.9`；落地加小强度 `BounceEnd`。
 
@@ -285,10 +285,16 @@ Morph 的缓动固定，只能调时长：局部强调 0.6–0.9 秒，镜头推
 ```json
 {"tool": "com_invoke", "path": "Slides(2).TimeLine.MainSequence.AddEffect(\"=Slides(2).Shapes(\\\"glow\\\")\", 0, 0, 2)"}
 {"tool": "com_invoke", "path": "Slides(2).TimeLine.MainSequence(1).Behaviors.Add(5)"}
-{"tool": "com_invoke", "path": "Slides(2).TimeLine.MainSequence(1).Behaviors(1).PropertyEffect.Property", "action": "set", "value": 5}
+{"tool": "com_invoke", "path": "Slides(2).TimeLine.MainSequence(1).Behaviors(2).PropertyEffect.Property", "action": "set", "value": 5}
+{"tool": "com_invoke", "path": "Slides(2).TimeLine.MainSequence(1).Behaviors(2).PropertyEffect.Points.Add().Time", "action": "set", "value": 0.5}
+{"tool": "com_invoke", "path": "Slides(2).TimeLine.MainSequence(1).Behaviors(2).PropertyEffect.Points(1).Value", "action": "set", "value": "0.2"}
 ```
 
-然后 `PropertyEffect.Points.Add()` 若干次，逐个设 `Points(i).Time`（0–1，占时长的比例，需实测）和 `Value`。属性编号：X 1、Y 2、宽 3、高 4、不透明度 5、旋转 6、颜色 7、填充色 1005、填充不透明度 1006、线条色 1009。`AddEffect` 可能自带行为，先读 `Behaviors.Count` 找到新加的那个。只要两态时用 `PropertyEffect.From` / `To`。自定义行为在界面里不能编辑。
+- **新行为是 `Behaviors(2)`**：`AddEffect(…, 0, …)` 自带一个"设置"行为（`Type` 8），`Behaviors.Add(5)` 加的排在它后面。对 `Behaviors(1)` 取 `PropertyEffect` 报"Invalid request"（实测）。先读 `Behaviors.Count`，取最后一个。
+- `PropertyEffect.Points.Add()` 若干次，逐个设 `Points(i).Time`（0–1，占时长的比例；实测保存成 `tm="50000"`）和 `Value`。
+- **`Value` 写成字符串**（`"0.2"`）：写 JSON 数字时读回正常，但保存进文件的是 `<p:boolVal val="0"/>`，关键帧全部失效；写字符串保存成 `<p:strVal val="0.2"/>`，和 PowerPoint 自己写的一样（实测保存的 XML；放映效果请在放映里确认）。
+- 只要两态时用 `PropertyEffect.From` / `To`，写数字就行（实测保存成 `from="1" to="0.3"`）。
+- 属性编号：X 1、Y 2、宽 3、高 4、不透明度 5、旋转 6、颜色 7、填充色 1005、填充不透明度 1006、线条色 1009。自定义行为在界面里不能编辑，`preview_animation` 只报"Custom"，不描述关键帧。
 
 ### 文字
 
@@ -298,7 +304,7 @@ Morph 的缓动固定，只能调时长：局部强调 0.6–0.9 秒，镜头推
 
 ### 画线
 
-- 直线、折线用 `Wipe`（22）沿线的方向擦出；`EffectParameters.Direction` 1 上、2 右、3 下、4 左（"自左侧"是从左往右擦）。斜线和曲线会按外框整块擦出，带箭头的线箭头会整体先出或后出。
+- 直线、折线用 `Wipe`（22）沿线的方向擦出；`EffectParameters.Direction` 1 上、2 右、3 下、4 左（"自左侧"是从左往右擦；新加的擦除读回是 3，即默认"自底部"）。斜线和曲线会按外框整块擦出，带箭头的线箭头会整体先出或后出。
 - 圆和弧用 `Wheel`（21）。复杂曲线拆成几段，用"上一动画之后"串起来；或者在实色背景上盖一个同色形状，用路径把它移开，"露出"曲线。
 - 画线 + 路径 = 小车沿刚画出的路线行驶（两者 `withPrevious`、同样时长）。
 
@@ -329,7 +335,7 @@ Morph 的缓动固定，只能调时长：局部强调 0.6–0.9 秒，镜头推
 
 PDF 会丢掉全部动画和切换；要给没有 PowerPoint 的人看，导出视频或 GIF：
 
-- `SaveCopyAs(路径, 39)` MP4、`40` 动画 GIF、`37` WMV（是否接受这些格式需实测；`SaveAs` 会把当前文档切换成新格式）。
+- `SaveCopyAs(路径, 39)` MP4、`40` 动画 GIF（都实测）。视频导出是异步的，调用马上返回，轮询 `CreateVideoStatus` 到 3 再做下一件事；上一个没完成时再导出，第二个不出文件（实测）。`37`（WMV）在 Microsoft 365 上实测写出的是 MP4 容器（文件头 `ftyp mp42`），扩展名却是 .wmv，不要用。`SaveAs` 会把当前文档切换成新格式，用 `SaveCopyAs`。
 - `CreateVideo(路径, true, 3, 1080, 30, 85)`：用排练计时、无计时的页停 3 秒、1080p、30 帧、质量 85。它在后台运行，轮询 `CreateVideoStatus` 直到 3（完成）或 4（失败），导出期间 PowerPoint 很忙。
 - 触发器、超链接不会进视频。导出前排练计时：`SlideShowSettings.AdvanceMode = 3` 后 `Run()` 会打开放映，属于可见操作，交给用户。
 - 详细的导出设置见 `delivery.md`。

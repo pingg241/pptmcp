@@ -54,7 +54,7 @@ description: 用 pptmcp 新建、重做或美化 PowerPoint。根据用途、受
 | 读写 .pptx 的 XML、生成端不是 PowerPoint | `references/openxml.md`；测试稿 `scripts/openxml_samples.py` |
 | 某条说法有多可靠、出自哪里 | `references/sources.md` |
 
-这些文件里大量用 `com_invoke`。写之前看一眼 `com-recipes.md`：方法写在路径里，对象用 `"=路径"` 传，三态布尔用 -1 / 0，枚举传数字；**不要给 `AnimationSettings` 赋值**（会毁掉整页动画）。标 [需实测]、"待实测"、"单源"或"视频单源"的做法第一次用先 `get` 读回或渲染确认（标记含义见 `references/sources.md`）。只有 UI 才能做的（缩放定位、素材库、录屏、Cameo、插入字幕等），告诉用户在哪点，不要假装做到了。
+这些文件里大量用 `com_invoke`。写之前看一眼 `com-recipes.md`：方法写在路径里，对象用 `"=路径"` 传，三态布尔用 -1 / 0，枚举传数字；**不要给 `AnimationSettings` 赋值**（会毁掉整页动画）。写着"实测"的调用在 PowerPoint（Microsoft 365）上跑过；标 [需实测]、"单源"或"视频单源"的做法第一次用先 `get` 读回或渲染确认（标记含义和实测范围见 `references/sources.md`）。只有 UI 才能做的（缩放定位、素材库、录屏、Cameo、插入字幕等），告诉用户在哪点，不要假装做到了。
 
 ## 交付要求
 
@@ -129,4 +129,4 @@ description: 用 pptmcp 新建、重做或美化 PowerPoint。根据用途、受
 - `!!Decor ` 同时表示装饰和跨页 Morph 配对。只把不承担必要信息的元素标记为装饰，不能用改名绕过可读性检查。
 - 切换效果除 `morph` 外还有 `morphWords`、`morphChars`（按词、按字符变形），用法见 `references/animation.md`。
 - `add_media` 的 `autoPlay`、`loop` 做进页自动播放和循环；海报帧、淡入淡出、触发播放见 `references/media.md`。
-- `update_shape` 的 `altText` 写替代文字；`save_presentation` 的 `embedFonts` 嵌入字体；`export_presentation` 导出 PDF 或按倍数导出 PNG。其他格式（MP4、GIF、图片版、SVG）见 `references/delivery.md`。
+- `update_shape` 的 `altText` 写替代文字；`save_presentation` 的 `embedFonts` 嵌入字体；`export_presentation` 导出 PDF（`content` 选幻灯片、备注页、讲义或大纲，`includeHidden` 带上隐藏页）或按倍数导出 PNG。其他格式（MP4、GIF、图片版、SVG）见 `references/delivery.md`。

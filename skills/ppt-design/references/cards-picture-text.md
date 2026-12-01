@@ -57,7 +57,7 @@
 - **UI 路径**：图片格式 › 删除背景 › 标记要保留的区域 / 标记要删除的区域 › 保留更改（S69）。
 - **参数和规则**：背景单纯、主体轮廓清楚时效果好；头发、透明物体边缘会毛。BrightCarbon 的滑动变焦还用了"编辑对象 › 擦除"处理背景层（S42，新版 Microsoft 365）。
 - **类型**：原生。
-- **实现**：对象模型有 `PictureEffects.Insert(1)`（1 = BackgroundRemoval，S21），但没法指定保留区域，结果不可控（`pictures.md`）。可靠的路径：在 PowerPoint 里手动做；或用 `generate_images` 处理出透明 PNG（`images.md`）。Open XML 是 `a14:backgroundRemoval` 元素（S30 列了名字，属性未列，待实测）。
+- **实现**：对象模型有 `PictureEffects.Insert(1)`（1 = BackgroundRemoval，S21），但没法指定保留区域，结果不可控（`pictures.md`）。可靠的路径：在 PowerPoint 里手动做；或用 `generate_images` 处理出透明 PNG（`images.md`）。Open XML 是 `a14:backgroundRemoval` 元素；PowerPoint 存出的是 `<a14:backgroundRemoval t="10000" b="90000" l="10000" r="90000"/>`（实测，保留框的四边，1/1000 %）。
 - **常见错误**：直接用自动结果，边缘带背景色残留；抠图后图片仍带着原尺寸的透明区，对齐出偏差。
 - **组合**：P04、E10、M05。
 - **兼容**：桌面版；网页版部分版本有（未核实）。
@@ -103,11 +103,11 @@
 - **效果与原理**：多张来源不同的照片去色后叠同一品牌色，变成一套。
 - **做法**：图片 › 颜色 › 饱和度 0（或灰度）› 上面盖品牌色矩形、透明 30–50%；或"重新着色"选主题色变体。
 - **类型**：组合模拟。
-- **实现**：pptmcp `PictureFormat.ColorType = 2`（灰度）或 `Fill.PictureEffects.Insert(24)`（饱和度，S21）参数设 0；盖层 `fillColor: "accent1@0.6"`。Open XML（LO 渲染）：`a:blip` 下 `<a:grayscl/>` 或 `<a:duotone><a:srgbClr val="1F2937"/><a:srgbClr val="F59E0B"/></a:duotone>`。
+- **实现**：pptmcp `PictureFormat.ColorType = 2`（灰度）或 `Fill.PictureEffects.Insert(24).EffectParameters("Saturation").Value = 0`（饱和度，S21；参数只能按名字取）；盖层 `fillColor: "accent1@0.6"`。Open XML（LO 渲染）：`a:blip` 下 `<a:grayscl/>` 或 `<a:duotone><a:srgbClr val="1F2937"/><a:srgbClr val="F59E0B"/></a:duotone>`。
 - **常见错误**：饱和度用了 25（那是锐化 / 柔化，S21）。
 - **组合**：`styles.md` 品牌风格。
 - **验收**：一组图并排看色调一致。
-- **来源与验证**：S21（官方）；LO 渲染。
+- **来源与验证**：S21（官方）；LO 渲染；pptmcp 两种做法本机实测。
 - **详解**：`pictures.md` 第 5 节。
 
 ### P07 艺术效果和校正
@@ -117,13 +117,13 @@
 - **编号**（`MsoPictureEffectType`，S21）：0 无、1 删除背景、2 虚化、3 亮度对比度、4 水泥、5 十字图案蚀刻、6 粉笔素描、7 色温、8 剪图、9 胶片颗粒、10 玻璃、11 发光散射、12 发光边缘、13 浅色屏幕、14 线条图、15 标记、16 马赛克气泡、17 画图刷、18 画图笔划、19 蜡笔平滑、20 铅笔灰度、21 铅笔素描、22 影印、23 塑封、24 饱和度、25 锐化/柔化、26 纹理化、27 水彩海绵。
 - **类型**：原生。
 - **实现**：
-  - pptmcp：`Fill.PictureEffects.Insert(类型, 位置)` 返回 `PictureEffect`；参数 `EffectParameters(n).Value`，参数名先 `get ...EffectParameters(1).Name`（S21 页面没列参数表）。
-  - Open XML（S30，待实测）：效果存在 `a:blip/a:extLst/a:ext[@uri="{BEBA8EAE-BF5A-486c-A8C5-ECC9F3942E4B}"]/a14:imgProps/a14:imgLayer/a14:imgEffect` 里，每个 `imgEffect` 一个子元素，如 `<a14:artisticLineDrawing trans="75000" pencilSize="15"/>`、`<a14:saturation sat="200000"/>`、`<a14:brightnessContrast bright="20000" contrast="-20000"/>`、`<a14:colorTemperature colorTemp="7200"/>`、`<a14:sharpenSoften amount="25000"/>`。`imgLayer` 的 `r:embed` 指向原图，`a:blip` 的 `r:embed` 指向 PowerPoint 算好的结果图（S30）。所以手写 XML 时还要自己提供结果图，否则只有 PowerPoint 重算时才看得到。
+  - pptmcp：`Fill.PictureEffects.Insert(类型, 位置)` 返回 `PictureEffect`；参数按名字 `EffectParameters("Radius").Value`。数字索引 `EffectParameters(1)` 一律报错（本机实测），27 种效果的参数名、默认值和范围见 `pictures.md` 第 5 节。
+  - Open XML（S30；和 PowerPoint 存出的文件核对过）：效果存在 `a:blip/a:extLst/a:ext[@uri="{BEBA8EAE-BF5A-486C-A8C5-ECC9F3942E4B}"]/a14:imgProps/a14:imgLayer/a14:imgEffect` 里，每个 `imgEffect` 一个子元素，如 `<a14:artisticBlur radius="40"/>`（实测，属性名是 COM 参数名的小写）、`<a14:artisticLineDrawing trans="75000" pencilSize="15"/>`、`<a14:saturation sat="200000"/>`、`<a14:brightnessContrast bright="20000" contrast="-20000"/>`、`<a14:colorTemperature colorTemp="7200"/>`、`<a14:sharpenSoften amount="25000"/>`。`imgLayer` 的 `r:embed` 指向原图，`a:blip` 的 `r:embed` 指向 PowerPoint 算好的结果图（S30）。所以手写 XML 时还要自己提供结果图，否则只有 PowerPoint 重算时才看得到。
 - **常见错误**：照旧表用错编号（旧表把饱和度写成 25，已更正）；效果太多显得过时。
 - **组合**：E06 虚化、P06。
 - **兼容**：桌面版都有。
 - **验收**：渲染看；高分辨率图上同样参数更弱。
-- **来源与验证**：S21、S30（官方文档）。
+- **来源与验证**：S21、S30（官方文档）；对象模型调用和参数名本机实测；Open XML 结构和 PowerPoint 存出的文件核对过。
 - **详解**：`pictures.md` 第 5 节。
 
 ### P08 文字填图、渐变字、描边字
@@ -132,7 +132,7 @@
 - **UI 路径**：形状格式 › 文本填充（图片 / 渐变 / 无填充）、文本轮廓；或设置形状格式 › 文本选项。
 - **参数和规则**：图片填充、镂空描边只给 60pt 以上的粗字；渐变字多字共用一条渐变，要每字单独渐变就拆单字文本框。
 - **类型**：原生。
-- **实现**：pptmcp `TextFrame2.TextRange.Font.Fill.UserPicture(路径)`、`.Fill.TwoColorGradient(1,1)` 后改 `GradientStops`、`.Fill.Visible = 0` + `.Line`；Open XML：`a:rPr` 下 `a:gradFill`（LO 渲染）、`a:blipFill`、`a:noFill` + `a:ln`（后两者 LO 不渲染，待实测）。
+- **实现**：pptmcp `TextFrame2.TextRange.Font.Fill.UserPicture(路径)`、`.Fill.TwoColorGradient(1,1)` 后改 `GradientStops`、`.Fill.Visible = 0` + `.Line`；Open XML：`a:rPr` 下 `a:gradFill`（LO 渲染）、`a:blipFill`、`a:noFill` + `a:ln`（后两者 PowerPoint 实测，LO 不渲染）。
 - **常见错误**：正文用了渐变；图片填充的字背景太花读不出。
 - **组合**：V02（转成形状再做更复杂的）、E09 金属字。
 - **验收**：渲染看字仍清楚；`check_slide` 对比度。
@@ -144,7 +144,7 @@
 - **效果与原理**：艺术字的"转换"让文字沿弧线、波浪、梯形排布。
 - **UI 路径**：形状格式 › 文本效果 › 转换 › 跟随路径 / 弯曲。拖黄色控点调弧度。
 - **类型**：原生。
-- **实现**：pptmcp `TextFrame2.WarpFormat`（编号先在 UI 设好再读回，`com-recipes.md`）；Open XML（LO 渲染）`a:bodyPr` 里 `<a:prstTxWarp prst="textArchUp"><a:avLst/></a:prstTxWarp>`。
+- **实现**：pptmcp `TextFrame2.WarpFormat`（编号先在 UI 设好再读回，`com-recipes.md`）；Open XML（PowerPoint 实测、LO 渲染）`a:bodyPr` 的**第一个**子元素写 `<a:prstTxWarp prst="textArchUp"><a:avLst/></a:prstTxWarp>`；放在 `a:spAutoFit` 后面 PowerPoint 不报错但文字不弯。
 - **常见错误**：长句变形后读不出；徽章式环形字用了太多字。
 - **组合**：徽章、印章（`style-recipes.md`）。
 - **验收**：渲染看弧度。

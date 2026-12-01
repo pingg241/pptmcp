@@ -14,14 +14,14 @@
 
 ## 播放设置
 
-`MediaFormat` 上的属性都能直接 `set`：
+`MediaFormat` 上的属性都能直接 `set`（下表全部实测，Microsoft 365，2026-12）：
 
 | 需要 | 成员 | 说明 |
 |---|---|---|
-| 剪裁 | `StartPoint`、`EndPoint` | 毫秒 [需实测单位]；起点必须早于终点 |
+| 剪裁 | `StartPoint`、`EndPoint` | 毫秒（6 秒的片子 `Length` = 6068，`EndPoint` 默认等于它）；起点必须早于终点 |
 | 淡入淡出 | `FadeInDuration`、`FadeOutDuration` | 毫秒；循环接缝用 500–1000 |
 | 静音 | `Muted` | -1；背景视频一律静音 |
-| 音量 | `Volume` | 0–1 [需实测] |
+| 音量 | `Volume` | 0–1，默认 0.8 |
 | 海报帧 | `SetDisplayPicture(3500)`、`SetDisplayPictureFromFile("D:\\m\\poster.png")` | 没播放时、缩略图、PDF 里显示的那一帧 |
 | 书签 | `MediaBookmarks.Add(12500, "point2")` | 名字唯一，最多 512 个 |
 | 压缩 | `ResampleFromProfile(2)` | 见 `delivery.md` |
@@ -40,7 +40,8 @@
 播放、暂停、停止是三个动画效果：MediaPlay 83、MediaPause 84、MediaStop 85。
 
 - **进页自动播放**：`add_media` 的 `autoPlay`；已有的视频用 `add_animation`，`effect: "MediaPlay"`、`trigger: "withPrevious"`、`moveTo: 1`。
-- **点按钮播放 / 暂停**（自制品牌播放器）：`add_animation` 的 `effect: "MediaPlay"` 或 `"MediaPause"`，`triggerShapeId` 设为按钮的 id [需实测：工具对媒体效果的校验]。或者直接用对象模型，`"=路径"` 传形状：
+- **插入后自带一个触发器**：PowerPoint 给视频加了"单击视频本身 = 播放 / 暂停"（`get_slide` 里是 `MediaPause`、`triggerShapeId` 是视频自己）。这是正常的，别当成多余动画删掉。
+- **点按钮播放 / 暂停**（自制品牌播放器）：`add_animation` 的 `effect: "MediaPlay"` 或 `"MediaPause"`，`triggerShapeId` 设为按钮的 id（实测：两个效果进同一个按钮的交互序列，按第 1、2 次单击执行）。或者直接用对象模型，`"=路径"` 传形状：
 
 ```json
 {"tool": "com_invoke", "path": "Slides(3).TimeLine.InteractiveSequences.Add().AddTriggerEffect(\"=Slides(3).Shapes(\\\"demo\\\")\", 83, 4, \"=Slides(3).Shapes(\\\"btnPlay\\\")\")"}
@@ -53,7 +54,7 @@
 {"tool": "com_invoke", "path": "Slides(3).TimeLine.InteractiveSequences.Add().AddTriggerEffect(\"=Slides(3).Shapes(\\\"Point 2\\\")\", 10, 5, \"=Slides(3).Shapes(\\\"demo\\\")\", \"point2\")"}
 ```
 
-书签触发是 [需实测]：第一次用 `preview_animation` 或放映确认。
+实测：触发类型读回是 5，`Timing.TriggerBookmark` 是书签名，保存的 XML 是 `evt="onMediaBookmark"`。`get_slide` 里这条动画是 `"trigger": "OnMediaBookmark", "bookmark": "point2"`，`preview_animation` 列在 `whenBookmark` 下；显示成单击视频就是没设对。放映时是否按时触发要在放映里看（`preview_animation` 不播放视频）。
 
 - 触发器和书签在导出的视频里不生效；展台模式（`interaction.md`）下要隐藏原生控件时，请用户在"幻灯片放映 > 设置"里取消"显示媒体控件"。
 
@@ -61,7 +62,7 @@
 
 PowerPoint 不能把视频设成幻灯片背景，只能放一个铺满页面、置于最底层的视频。
 
-1. `add_media`，`left: 0, top: 0, width: 960, height: 540`，`autoPlay: true`、`loop: true`；比例不对时放大到盖满，再裁掉溢出部分（`PictureFormat.Crop*` 对视频 [需实测]，不行就接受出血到页外）。
+1. `add_media`，`left: 0, top: 0, width: 960, height: 540`，`autoPlay: true`、`loop: true`；比例不对时放大到盖满，再裁掉溢出部分（`PictureFormat.Crop*` 对视频可用，实测 320 宽的视频 `CropLeft = 60` 后左边右移 30、宽度变 290：裁剪量按视频原始尺寸计）。
 2. 名字 `bgVideo`，`ZOrder(1)` 送到最底；`MediaFormat.Muted` -1；淡入淡出 800；设海报帧。
 3. 上面盖一层遮罩保证文字对比度：全屏矩形黑色、透明度 0.4–0.6，或一端透明的线性渐变（`backgrounds.md` 的照片遮罩）。
 4. 视频下面垫深色底（页面背景设深色）：淡入淡出是对黑场做的，下面露白会闪。
@@ -78,7 +79,7 @@ PowerPoint 不能把视频设成幻灯片背景，只能放一个铺满页面、
 - **三维旋转 + 映像**：放在桌面上的屏幕、产品视频的倒影。
 - **柔化边缘 + 深色背景**：视频边缘溶进黑场。
 - **放进设备样机**：样机 PNG 在上，视频在屏幕区域下面（`pictures.md` 的样机）。
-- **圆形 / 圆角**：`AutoShapeType` 设 9 或 5 [对视频需实测]，失败就请用户在"视频格式 > 视频形状"里换。讲者头像、视频拼贴墙。
+- **圆形 / 圆角**：`AutoShapeType` 设 9 或 5（对视频实测可写入并读回，渲染出椭圆边）；失败就请用户在"视频格式 > 视频形状"里换。讲者头像、视频拼贴墙。
 - **任意异形**（品牌轮廓、地图）：只有一条原生路线——版式里的媒体占位符（类型 10）换形状后编辑顶点，插进去的视频继承这个形状。占位符和编辑顶点都要在 UI 里做好（`masters.md`），agent 之后用这个版式加页。
 
 **视频不能当填充**，形状和文字都不行，"合并形状"也不作用于视频。
@@ -89,7 +90,7 @@ PowerPoint 不能把视频设成幻灯片背景，只能放一个铺满页面、
 
 1. 超粗字体写大字（200pt 以上，字越粗透出越多）。
 2. 全屏矩形，填充设为幻灯片背景（`Fill.Background()`），遮罩板和页面背景自动一致、看不出接缝。
-3. 先矩形后文字 `MergeShapes(4)`（剪除，`shapes.md`），得到挖字的遮罩板。文字变成形状不能再改，原文字复制一份放页外，并给遮罩板写替代文字。
+3. 先矩形后文字 `MergeShapes(4, "=遮罩矩形")`（剪除，`shapes.md`），得到挖字的遮罩板。文字变成形状不能再改，原文字复制一份放页外，并给遮罩板写替代文字。
 4. 视频放底层，自动、循环、静音。
 
 **视频大字开场**：第 2 页复制第 1 页，把遮罩板放大到 2000%、对准一个字母的空腔，平滑切换 1.5 秒，镜头"穿过"字进入全屏视频。遮罩板外沿要远超页面，放大后才不露边；视频会从头播，素材开头不要有明显动作。
@@ -122,7 +123,7 @@ PowerPoint 不能把视频设成幻灯片背景，只能放一个铺满页面、
 
 ## 录屏、录制、Cameo、字幕
 
-都只有 UI，告诉用户在哪：
+都只有 UI，告诉用户在哪（实测核对过：`Shapes` 没有插入缩放定位、Cameo 的方法，`MediaFormat` 没有字幕成员）：
 
 - **屏幕录制**（插入 > 屏幕录制）：软件演示；先关掉录音。agent 可以插入外部录好的视频，剪头尾、设海报帧、套样机。
 - **录制**（录制 > 从头开始）：按页录旁白、墨迹、激光笔和摄像头，再导出视频（`delivery.md`）。

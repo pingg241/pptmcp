@@ -99,7 +99,7 @@
 - **参数和规则**：画完马上进编辑顶点（V03）修整；手绘抖动感来自涂鸦的点很多，想要抖但不脏，画完删掉一半顶点。
 - **图层**：新对象在最上。
 - **实现**：
-  - pptmcp：界面式手画没法调用，用 V05 坐标画法。`Shapes.BuildFreeform(编辑类型, x, y)` + `AddNodes` + `ConvertToShape()` 是 VBA 的分步画法（成员存在于官方对象模型，pptmcp 里调用链需实测）。
+  - pptmcp：界面式手画没法调用，用 V05 坐标画法（`AddPolyline` 传二维点阵，实测可用）。VBA 的分步画法 `Shapes.BuildFreeform(编辑类型, x, y)` + `AddNodes` + `ConvertToShape()` 在 `com_invoke` 里走不通：每次调用都重新求值路径，拿不住同一个 FreeformBuilder；`BuildFreeform(0, 600, 100).ConvertToShape()` 实测报"指定的输入数组包含无效顶点编号"。
   - Open XML：`a:custGeom`。
 - **常见错误**：闭合点没对准起点，留一个小缺口；涂鸦点太多导致平滑切换卡顿。
 - **组合**：剪纸（`cards-effects.md` E10）、图片穿插补片（`cards-picture-text.md` P04）、水坑（E14）。
@@ -171,7 +171,7 @@
   - 线性角度：90° 是从上到下（UI 的"线性向下"）。
 - **图层**：不变。
 - **实现**：
-  - pptmcp：`fillColor` 渐变语法（`"accent1@0,accent1@1,90"`）覆盖常见情况；更多光圈用 `Fill.GradientStops.Insert(RGB, 位置, 透明度, 序号)`，位置用 0–1（S23 示例；页面文字说"百分比"，有冲突，插入后读回）。
+  - pptmcp：`fillColor` 渐变语法（`"accent1@0,accent1@1,90"`）覆盖常见情况；更多光圈用 `Fill.GradientStops.Insert(RGB, 位置, 透明度, 序号)`，位置用 0–1（实测：`Insert(255, 0.25)` 读回 `Position` 0.25；页面文字说"百分比"是错的）。不给序号时新光圈排在最后（`GradientStops(3)`），不按位置重排，按序号改光圈前先逐个读 `Position`。
   - VBA：`.Fill.OneColorGradient msoGradientHorizontal, 1, 1` 后 `.Fill.GradientStops.Insert RGB(255,0,0), 0.25`（S23 示例）。
   - Open XML（LO 渲染）：`a:gradFill/a:gsLst/a:gs pos="0..100000"`，然后 `a:lin ang="5400000" scaled="0"` 或 `a:path path="circle|rect|shape"` + `a:fillToRect`。透明用颜色子元素 `<a:alpha val="40000"/>`（40% 不透明）。
 - **常见错误**：光圈超过 10 个；Insert 的位置写成 25 而不是 0.25；以为 `a:alpha` 是透明度（它是不透明度）；渐变"与形状一起旋转"没关，旋转后方向不对。
@@ -252,7 +252,7 @@
 - **常见错误**：图案没法设透明度（V10）；纹理不是无缝图，平铺出接缝；纹理随形状旋转（关掉"与形状一起旋转"）。
 - **兼容**：各版本一致。
 - **验收**：100% 和投影尺寸下都看；接缝不可见。
-- **来源与验证**：S05（图案无透明度，官方）；S62（单源）；LO 渲染（平铺正常，`alphaModFix` 的淡化在 LO 里不明显，PowerPoint 待实测）。
+- **来源与验证**：S05（图案无透明度，官方）；S62（单源）；PowerPoint 实测平铺和淡化都对（LO 里淡化不明显）。
 - **详解**：`shapes.md` 第 4 节、`backgrounds.md`。
 
 ### V12 幻灯片背景填充（伪镂空）

@@ -10,7 +10,7 @@
 - 写死的 RGB 不跟主题走，深色背景时也不会自动反色。查硬编码：读形状的 `Fill.ForeColor.ObjectThemeColor`，0 就是写死的颜色。
 - 图片、EMF 和没转成形状的 SVG 里的颜色不跟主题。
 - 用 `com_invoke` 给形状上主题色时，前四个用 13–16（13 文字 1、14 背景 1、15 文字 2、16 背景 2），强调色 5–10；用 1–4 时颜色选择器不会高亮对应色块。
-- 主题色的深浅一档（卡片底、分隔线、次要文字）用色阶，仍然引用主题槽：先设 `ObjectThemeColor`，再设 `Brightness`（0.8 ≈ 淡色 80%，-0.25 ≈ 深色 25%）。顺序反了会被重置；用 RGB 设色会清掉主题引用。`Brightness` 和 `TintAndShade` 哪个对应界面色块需实测（官方页有误），渲染后和界面对比。
+- 主题色的深浅一档（卡片底、分隔线、次要文字）用色阶，仍然引用主题槽：先设 `ObjectThemeColor`，再设 `Brightness`（0.8 ≈ 淡色 80%，-0.25 ≈ 深色 25%）。顺序反了会被重置；用 RGB 设色会清掉主题引用。对应界面色块的是 `Brightness`（实测：accent1 #4472C4 设 0.8 得 #DAE3F3、设 -0.25 得 #2F5597，和颜色选择器的"淡色 80%""深色 25%"一致；`TintAndShade` 0.8 得 #F8FAFD，不是界面色块）。先设 `Brightness` 再改 `ObjectThemeColor`，`Brightness` 读回 0（实测）。
 
 ```json
 {"tool": "com_invoke", "path": "Slides(3).Shapes(\"Card\").Fill.ForeColor.ObjectThemeColor", "action": "set", "value": 5}
@@ -23,9 +23,9 @@
 
 ## 背景样式和自动反色
 
-设计 → 背景样式的 12 格 = {浅 1、浅 2、深 2、深 1} × {纯色、浅渐变、强渐变}。选深色背景时，PowerPoint 把文字 1 映射成浅 1：引用主题色的文字自动变浅，同一套主题能同时出深色章节页和浅色内容页。
+设计 → 背景样式的 12 格 = 4 列 {浅 1、浅 2、深 2、深 1} × 3 行（主题的三种背景填充；默认 Office 主题是纯色、略深一档的纯色、渐变）。选深色背景时，PowerPoint 把文字 1 映射成浅 1：引用主题色的文字自动变浅，同一套主题能同时出深色章节页和浅色内容页。
 
-- `Slides(n).BackgroundStyle` 或 `SlideMaster.CustomLayouts(k).BackgroundStyle` 设 1–12（需实测编号顺序；在界面设一次读回最稳）。
+- `Slides(n).BackgroundStyle` 或 `SlideMaster.CustomLayouts(k).BackgroundStyle` 设 1–12，按行编号：1–4 第一行（实测默认主题为白、#E7E6E6、#44546A、黑），5–8 第二行，9–12 第三行（渐变）。读回 `Background.Fill.ForeColor.RGB` 可核对。
 - 只对引用主题色的文字和形状有效；图表文字在部分版本不反色，渲染检查。
 - 深浅两套差异更大时（不同点缀、不同版心），用两个设计：`Designs.Load(路径)` 把 .potx / .thmx 载入成新母版；`Designs(2).Preserved = -1` 防止没有页使用时保存被删。每个设计的主题色要分别改。
 
@@ -33,10 +33,10 @@
 
 版式是可复用的构图。好的版式名（"02 结论 + 三卡片""03 左图右文"）让人和代理按名字取用，不靠序号（序号会随增删变化，不同语言的 Office 版式名也不同）。
 
-- 列出：`list_layouts`。新建：`SlideMaster.CustomLayouts.Add(7)`，改名 `CustomLayouts(7).Name`，复制 `CustomLayouts(2).Duplicate()`（需实测）。
+- 列出：`list_layouts`。新建：`SlideMaster.CustomLayouts.Add(7)`（参数是插入位置，返回新版式），改名 `CustomLayouts(7).Name`；复制 `CustomLayouts(2).Duplicate()`，副本名字是"1_原名"（都实测过）。
 - 版式上的点缀：`decorate_master` 带 `layout`；封面、章节页、全图页要"干净纸面"时，在那个版式上隐藏母版点缀（`decorate_master` 的显示开关，或 `CustomLayouts(k).DisplayMasterShapes = 0`）。隐藏的只是母版形状，母版背景还在。
 - **占位符**：`Shapes.AddPlaceholder` 只能恢复版式上曾经有、后来删掉的占位符，不能新建图片占位符（类型 18）。要图片版式时，从自带的"图片与标题"版式复制占位符到目标版式（需实测是否仍是占位符），或者在页面上用图片填充的普通形状代替。
-- **异形图片占位符**：先选占位符、再选一个自绘形状（六边形、文字轮廓、地图块），合并形状 → 相交，结果仍是图片占位符但几何是任意轮廓，放进去的图自动裁成这个形状。对象模型 `MergeShapes(3, "=占位符路径")`；合并后是否仍是占位符需实测。
+- **异形图片占位符**：先选占位符、再选一个自绘形状（六边形、文字轮廓、地图块），合并形状 → 相交，结果仍是图片占位符但几何是任意轮廓，放进去的图自动裁成这个形状。对象模型实测可行：版式上加六边形，`SlideMaster.CustomLayouts(9).Shapes.Range([2, 7]).MergeShapes(3, "=SlideMaster.CustomLayouts(9).Shapes(2)")`（2 是图片占位符，7 是六边形），结果仍是占位符（`Type` 14，改名"任意多边形: 形状 n"），范围是两者的交集；用这个版式的新页，图片占位符是类型 18，填图后按六边形裁切。
 - **提示文字**：版式占位符里的文字就是"单击此处添加"的提示，改成"一句话结论（20 字以内）""数据来源：……"，等于把写作规范写进模板。空占位符放映和导出时不显示。
 - **母版参考线**：`SlideMaster.Guides.Add(2, 60)`（1 横、2 竖，单位磅），每页可见、普通视图里锁定，把版心和栏线固定进模板（`composition.md`）。参考线不导出、不打印，只帮人工编辑。
 

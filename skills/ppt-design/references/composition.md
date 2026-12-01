@@ -72,7 +72,7 @@
 {"tool": "com_invoke", "path": "SlideMaster.Guides.Add(1, 140)"}
 ```
 
-1 = 水平、2 = 竖直，位置是磅。也可以加到单个版式（`SlideMaster.CustomLayouts(2).Guides.Add`）或单页（`Guides.Add`）。参考线不出现在放映和导出里；删掉后不能撤销；没有颜色属性。
+1 = 水平、2 = 竖直，位置是磅。也可以加到单个版式（`SlideMaster.CustomLayouts(2).Guides.Add`）或整份文稿（路径直接写 `Guides.Add`，所有页可见；三处的 `Add` 都实测过）。参考线不出现在放映和导出里；删掉后不能撤销；没有颜色属性。
 
 ### 基线网格
 

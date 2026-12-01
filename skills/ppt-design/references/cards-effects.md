@@ -57,7 +57,7 @@
 | 撕纸 | 白色涂鸦轮廓（V04，锯齿边）+ 内部：上方，放在照片上像撕开的纸 |
 | 压印字（凸版） | 浅灰字放在比它略深的底上 + 内部：左上角 |
 
-- **实现**：pptmcp `Shadow.Style = 1`（内）或 `Shadow.Type` 套预设：30–38 是内部九种，按 UI 顺序 30 左上、31 上、32 右上、33 左、34 居中、35 右、36 左下、37 下、38 右下（`effects.md` 写了 31 上、34 居中，其余按顺序推断，设完读回）。Open XML `<a:innerShdw blurRad dist dir>`（LO 不渲染，待实测）。
+- **实现**：pptmcp `Shadow.Style = 1`（内）或 `Shadow.Type` 套预设：30–38 是内部九种，按 UI 顺序 30 左上、31 上、32 右上、33 左、34 居中、35 右、36 左下、37 下、38 右下（本机实测：逐个设 30–38 读回 `OffsetX/OffsetY`，方向正是这个顺序，`Style` 读回 1 = 内部）。Open XML `<a:innerShdw blurRad dist dir>`（PowerPoint 实测，LO 不画）。
 - **常见错误**：内阴影和外阴影同时开，物体既凹又浮；文字上的内阴影太强，糊掉。
 - **组合**：E08 新拟态按下态；E10 撕纸。
 - **兼容**：各版本一致。
@@ -86,11 +86,11 @@
 - **用在**：产品、设备样机、深色底上的标题。
 - **类型**：原生。
 - **UI 路径**：效果 › 映像：预设（紧密、半、全 × 0/4/8pt 偏移），透明度、大小、距离、模糊。
-- **实现**：pptmcp `Reflection.Type` 1–9 再改其他属性（单位先读回）；Open XML `<a:reflection blurRad stA endA endPos dist dir sy="-100000" algn="bl" rotWithShape="0"/>`（LO 不渲染，待实测）。
+- **实现**：pptmcp `Reflection.Type` 1–9 再改其他属性（单位见 `effects.md`，本机实测）；Open XML `<a:reflection blurRad stA endA endPos dist dir sy="-100000" algn="bl" rotWithShape="0"/>`（PowerPoint 实测，LO 不画）。
 - **常见错误**：和"悬浮"阴影一起用（又在地上又在空中）；多行正文加倒影。
 - **兼容**：各版本一致。
 - **验收**：PowerPoint 里看。
-- **来源与验证**：`effects.md`；Open XML 待实测。
+- **来源与验证**：`effects.md`；Open XML 在 PowerPoint 里实测（`openxml.md` 第 4 页）。
 - **详解**：`effects.md` 第 2 节。
 
 ### E05 光泽高光（玻璃球、按钮）
@@ -124,12 +124,12 @@
 | B 背景填充 | 模糊版设为幻灯片背景，清晰版作为全屏图片放最底层，卡片填"幻灯片背景填充"（V12）› 盖乳白 | 卡片随便移动、配平滑也对齐；要多准备一张模糊图 |
 | C 分层法（S62） | 卡片：新闻纸纹理填充 85% 透明；描边白色渐变（0% 透明 @0 → 100% 透明 @60%）；内部一条 70% 透明的白条；后面放径向渐变"深度圆盘"带柔和阴影（透明 70%、大小 100%、模糊 50、角度 45°、距离 3pt）；圆盘组 › 复制 › 粘贴为图片 › 艺术效果"虚化" › 裁到约 70% 再放大 5%（原文简略） | 不需要照片背景；步骤多 |
 
-- **实现**：pptmcp A 法见 `pictures.md` 第 6 节；虚化是 `Fill.PictureEffects.Insert(2)`（S21：2 = Blur），参数名先读回。Open XML：模糊是 `a14:imgProps` 里的 `a14:artisticBlur`（S30 给出元素名，属性名未列，待实测）；`a:blur` 效果 LO 不渲染。
+- **实现**：pptmcp A 法见 `pictures.md` 第 6 节；虚化是 `Fill.PictureEffects.Insert(2).EffectParameters("Radius").Value`（S21：2 = Blur；0–100，本机实测）。Open XML：模糊是 `a14:imgProps` 里的 `a14:artisticBlur radius="40"`（PowerPoint 存出的文件实测）；形状效果里的 `a:blur` PowerPoint 实测能画，LO 不渲染。
 - **常见错误**：背景太平，做出来只是灰卡片；多块玻璃叠放时后面那块没算进背景；一页放太多导致卡顿；忘了乳白层，看起来是模糊照片而不是玻璃。
 - **组合**：E07、V06 统一圆角、E01 阴影。
 - **兼容**：艺术效果桌面版都有；网页版显示已有效果。
 - **验收**：渲染看玻璃里的画面和外面接得上；文字对比度够。
-- **来源与验证**：S62、S66（多源描述玻璃拟态，参数单源）；S21（官方枚举）；方法 B LO 渲染了背景填充部分。
+- **来源与验证**：S62、S66（多源描述玻璃拟态，参数单源）；S21（官方枚举）；方法 B LO 渲染了背景填充部分。本机实测：A 法的 Crop 偏移方向和虚化参数；B 法的幻灯片背景图片 + `Fill.Background()`。
 - **详解**：`pictures.md` 第 6 节、`style-recipes.md`。
 
 ### E07 液态玻璃
@@ -138,7 +138,7 @@
 - **类型**：组合模拟。
 - **UI 路径**（S61）：卡片填"幻灯片背景填充"（V12）› 背景用略模糊的图 › 渐变描边（左上亮、右下透明）› 可加内阴影当厚度。
 - **参数和规则**：模糊 10–20；玻璃里的画面放大 3–8% 模拟折射（A 法时 `PictureWidth/Height` 乘 1.05）。
-- **实现**：同 E06。渐变描边没有对象模型，pptmcp 里用 `shapes.md` 的"渐变边框"（大小两个圆角矩形剪除出一圈环，再给环填渐变）；Open XML 描边渐变 `a:ln/a:gradFill`（LO 渲染出了描边，但透明度渐变没画出来，PowerPoint 待实测）。
+- **实现**：同 E06。渐变描边没有对象模型，pptmcp 里用 `shapes.md` 的"渐变边框"（大小两个圆角矩形剪除出一圈环，再给环填渐变）；Open XML 描边渐变 `a:ln/a:gradFill`（PowerPoint 实测描边渐隐正确；LO 只画出描边，透明度渐变没画）。
 - **常见错误**：模糊太重，和普通毛玻璃没区别。
 - **兼容**：同 E06。
 - **验收**：PowerPoint 里看边缘的明暗变化。
@@ -174,7 +174,7 @@
 | 线条 | 线条渐变 4 或 7 个光圈 | 0° | 线要 4pt 以上才看得出 |
 
   PresenterMedia（S64）也用六个明暗交替光圈。金色：#8A6E2F / #F4E2A1 / #B8913A 交替；银色：#6B7280 / #F3F4F6 / #9CA3AF 交替（配色是示例，非来源给定）。
-- **实现**：pptmcp `GradientStops` + `ThreeD.BevelTopType` + `PresetMaterial = 15`（柔和金属）。线条渐变没有对象模型（`techniques.md`），pptmcp 里用细长矩形代替线条，或请用户在界面里设。Open XML `gradFill`（线条是 `a:ln/a:gradFill`）+ `a:sp3d`（三维部分待实测）。
+- **实现**：pptmcp `GradientStops` + `ThreeD.BevelTopType` + `PresetMaterial = 15`（柔和金属）。线条渐变没有对象模型（`techniques.md`），pptmcp 里用细长矩形代替线条，或请用户在界面里设。Open XML `gradFill`（线条是 `a:ln/a:gradFill`）+ `a:sp3d`（三维部分 PowerPoint 实测，`openxml.md` 第 11 页）。
 - **常见错误**：光圈太少，像普通渐变；所有字同一角度又同一位置，显假；用金属材质却没有三维，材质不起作用。
 - **组合**：E11 棱台；硬币徽章（`effects.md`）。
 - **兼容**：各版本一致。
@@ -210,7 +210,7 @@
   - 材料：亚光、暖色亚光、塑料、金属 / 暗边缘、柔边缘、平面、线框 / 粉、半透明粉、透明（S06）。
   - 照明：三点、平衡、柔和、强烈、泛光、对比 / 早晨、日出、日落 / 寒冷、冰冻 / 平面、两点、发光、明亮的房间（S06）。
   - 材质只在有三维时才明显。
-- **实现**：pptmcp `ThreeD.BevelTopType / BevelTopInset / BevelTopDepth / Depth / PresetMaterial / PresetLighting / LightAngle / ContourWidth`，数值表见 `effects.md`；`ThreeD` 对象说明见 S25。Open XML `a:scene3d` + `a:sp3d`（LO 不渲染，待实测）：
+- **实现**：pptmcp `ThreeD.BevelTopType / BevelTopInset / BevelTopDepth / Depth / PresetMaterial / PresetLighting / LightAngle / ContourWidth`，数值表见 `effects.md`；`ThreeD` 对象说明见 S25。Open XML `a:scene3d` + `a:sp3d`（PowerPoint 实测，LO 不渲染）：
 
 ```xml
 <a:scene3d><a:camera prst="orthographicFront"/><a:lightRig rig="threePt" dir="t"/></a:scene3d>
@@ -231,7 +231,7 @@
 - **类型**：原生。
 - **UI 路径**：效果 › 三维旋转：预设（平行 / 透视 / 倾斜），X/Y/Z 旋转，透视（0–120，只对透视预设有效），保持文字平面，距底边高度（S06）。
 - **参数和规则**：一页只用一种相机；透视 30–45 比较自然。
-- **实现**：pptmcp `ThreeD.SetPresetCamera(n)`、`RotationX/Y/Z`、`FieldOfView`、`Z`；相机编号段见 `effects.md`。Open XML `<a:camera prst="perspectiveRelaxed" fov="2700000"><a:rot lat="0" lon="0" rev="0"/></a:camera>`，角度单位 1/60000 度（待实测）。
+- **实现**：pptmcp `ThreeD.SetPresetCamera(n)`、`RotationX/Y/Z`、`FieldOfView`、`Z`；相机编号段见 `effects.md`。Open XML `<a:camera prst="perspectiveRelaxed" fov="2700000"><a:rot lat="0" lon="0" rev="0"/></a:camera>`，角度单位 1/60000 度。实测一组对应关系：`RotationX = 30`、`RotationY = 45`、`RotationZ = 10` 存成 `lat="2700000" lon="19800000" rev="21000000"`，即 lat = Y，lon = 360° − X，rev = 360° − Z。
 - **常见错误**：旋转后对齐工具对齐的是旋转前的框；对象模型的 `RotationX/Y` 范围和 UI 不同，写完读回；文字跟着转反了（"保持文字平面"）。
 - **组合**：M01 平滑切换翻转、E13。
 - **兼容**：桌面版一致。
@@ -244,9 +244,9 @@
 - **效果与原理**：等距相机是平行投影，三轴等比，物体可以无缝拼接成场景。
 - **用在**：技术栈、流程平台、城市 / 工厂插画、分层架构。
 - **类型**：原生。
-- **做法**：正方形 + 等距相机（`effects.md` 20 号）+ 深度等于边长 = 立方体；圆 + 深度 = 圆柱。所有块同一相机、同一光源（平面 24 + 亚光 1 是扁平风）；侧面颜色设为正面压暗 20%。叠层用 `Z` 而不是手算位移（需实测）。
+- **做法**：正方形 + 等距相机（`effects.md` 20 号）+ 深度等于边长 = 立方体；圆 + 深度 = 圆柱。所有块同一相机、同一光源（平面 24 + 亚光 1 是扁平风）；侧面颜色设为正面压暗 20%。叠层用 `Z` 而不是手算位移（`effects.md`，实测）。
 - **参数和规则**：手画等距线时，倾角按 30°（S65 摘要写约 33°）。
-- **实现**：pptmcp 见上；Open XML `a:camera prst="isometricOffAxis2Left"` 等（LibreOffice 不渲染三维，待实测）。
+- **实现**：pptmcp 见上；Open XML `a:camera prst="isometricOffAxis2Left"` 等（PowerPoint 实测，`openxml.md` 第 11 页；LibreOffice 不渲染三维）。
 - **常见错误**：混用等距和透视；块的深度单位不一致，拼不上。
 - **组合**：E11、M01（抽出一层）。
 - **兼容**：桌面版一致。
@@ -274,10 +274,10 @@
 - **类型**：依赖素材（模型文件）。
 - **UI 路径**：插入 › 3D 模型 › 此设备 / 库存或联机来源；3D 模型选项卡：视图库、平移与缩放（S07）。
 - **参数和规则**：3D 动画（到达、离开、转盘、摇摆、跳转和转弯）需要 Microsoft 365 订阅（当前频道 1712+，半年企业频道 1803+）（S07）。通过邮件发出的模型会变成图片（S07）。
-- **实现**：pptmcp `Shapes.Add3DModel(...)`、`Model3D.RotationX/Y/Z`；3D 动画对象模型加不了，用平滑切换代替（`effects.md` 第 6 节）。
+- **实现**：pptmcp `Shapes.Add3DModel(反斜杠路径, 0, -1, 左, 上, -1, -1)`、`Model3D.RotationX/Y/Z`；插入时的进度框会让调用报"dialog"，等几秒再读 `Shapes.Count`（`effects.md` 第 6 节）。3D 动画对象模型加不了，用平滑切换代替。
 - **常见错误**：新插入的模型和上一页的不配对，要复制幻灯片再改视角；模型太大卡顿。
 - **组合**：M01、M06。
 - **兼容**：见上；旧版本显示静态图。
 - **验收**：放映里看转动流畅。
-- **来源与验证**：S07（官方文档）。
+- **来源与验证**：S07（官方文档）；插入、旋转、`ResetModel` 本机实测（GLB 立方体）。
 - **详解**：`effects.md` 第 6 节、`pro-features.md`。

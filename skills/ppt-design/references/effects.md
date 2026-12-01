@@ -17,7 +17,7 @@
 - `Visible = -1` 打开；`Style`：1 内阴影、2 外阴影。只设 `Visible` 会得到硬阴影（模糊 0），一定要接着设模糊和偏移。
 - 没有 UI 里的"角度"和"距离"，只有 `OffsetX`、`OffsetY`（磅，Y 正值向下）：OffsetX = 距离·cos θ，OffsetY = 距离·sin θ，θ = 90° 是正下方。
 - `Blur`（磅）、`Size`（0–200，100 = 等大；小于 100 阴影缩进去，只在底部露出）、`Transparency`、`ForeColor.RGB`、`RotateWithShape`（0 = 形状旋转时阴影方向不变）。
-- `Type` 套预设：21–29 柔和外阴影（21 右下、22 底、25 居中）、30–38 内阴影（31 上、34 居中）、39–43 透视阴影（41 底部，像站在地上）。透视阴影的斜切参数只能通过这些预设拿到。
+- `Type` 套预设：21–29 柔和外阴影（21 右下、22 底、25 居中）、30–38 内阴影（30 左上、31 上、32 右上、33 左、34 居中、35 右、36 左下、37 下、38 右下，按读回的偏移方向实测）、39–43 透视阴影（41 底部，像站在地上）。透视阴影的斜切参数只能通过这些预设拿到。
 
 ### 海拔档位（浅底）
 
@@ -59,12 +59,12 @@
 | 效果 | 对象模型 | 用法 | 别这样用 |
 |---|---|---|---|
 | 发光 | `Glow.Radius`、`Glow.Color.RGB`、`Glow.Transparency`（文字：`Font.Glow`），半径 0 去掉 | 深色底上的强调、霓虹；白色、透明 0、3–6pt 就是贴纸式软白边 | 浅色底上（脏边） |
-| 柔化边缘 | `softEdge` 参数，或 `SoftEdge.Radius`（磅，约 100 封顶） | 光斑、光束端部、图片融入底色、聚光灯洞口 | 半径超过短边一半时形状消失 |
+| 柔化边缘 | `softEdge` 参数，或 `SoftEdge.Radius`（磅，0–100；超过 100 直接报"超出范围"，实测） | 光斑、光束端部、图片融入底色、聚光灯洞口 | 半径超过短边一半时形状消失 |
 | 倒影 | `Reflection.Type` 1–9（紧密、半、全 × 0/4/8pt 偏移），再改 `Blur`、`Offset`、`Size`、`Transparency` | 产品、设备、深色底上的标题，暗示光滑地面 | 和"悬浮"阴影一起用（互相矛盾）；多行正文 |
 | 棱台 | `ThreeD.BevelTopType`：3 圆、6 角度、7 柔圆、5 十字、10 凹槽；`BevelTopInset`（宽）、`BevelTopDepth`（高） | 按钮、徽章、硬币、浮雕字 | 现代极简页大面积使用 |
 | 三维轮廓 | `ThreeD.ContourWidth`（≤144）、`ContourColor.RGB` | 立体字外的一圈白边（跟着倒角走） | |
 
-倒影的 Size、Transparency 单位文档没写清，先 `get` 读回默认值再按同样的单位写。
+倒影的单位（实测，`Type = 2` 的默认值）：`Size` 55 是百分比（倒影高度占原形状的 55%）、`Transparency` 0.5 是 0–1、`Blur` 0.5 和 `Offset` 0 是磅。
 
 ## 3. 用形状造光
 
@@ -141,17 +141,18 @@ PowerPoint 没有图层混合模式（滤色、正片叠底）。所有的"光"�
 
 ### 设置顺序
 
-先 `SetPresetCamera`（或 `Visible = -1`）→ `Depth`（-600 到 9600 磅）、棱台 → 材质、光源、`LightAngle` → 旋转、`FieldOfView`、`Z`（离地高度）→ 侧面颜色（`ExtrusionColorType = 2` 再设 `ExtrusionColor.RGB`）→ 三维轮廓。每步 `get` 读回，最后 `render_slide`。
+先 `SetPresetCamera`（或 `Visible = -1`）→ `Depth`（-600 到 9600 磅）、棱台 → 材质、光源、`LightAngle` → 旋转、`FieldOfView`、`Z`（离地高度）→ 侧面颜色（直接设 `ExtrusionColor.RGB`，`ExtrusionColorType` 自动变成 2；先设类型会被改回 1，实测）→ 三维轮廓。每步 `get` 读回，最后 `render_slide`。
 
 - 合并出来的多段不连续路径（文字拆分的结果）常常拒绝三维格式。
 - 三维旋转后的形状，`Left/Top` 仍是旋转前的平面框，对齐工具对齐的是这个框而不是看到的形体。
-- 对象模型的 `RotationX/Y` 文档写 -90 到 90，新引擎 UI 可 0–360：写完读回确认。
-- `ThreeD.ProjectText`：形状旋转时文字是否跟着转（UI"保持文本平面"的反义，需实测）。
+- 对象模型的 `RotationX/Y` 文档写 -90 到 90，实测可以写 0–360，读回时换算成等价角度（写 300 读到 -60）。
+- `FieldOfView` 只对透视相机有效：等距相机上写 100 读回仍是 45（实测）。
+- `ThreeD.ProjectText`：形状旋转时文字是否跟着转（UI"保持文本平面"的反义，默认 -1；视觉效果未核对）。
 
 ### 用法
 
 - **等距方块和信息图**：正方形 + 相机 20 + 深度等于边长 = 立方体；圆 + 深度 = 圆柱；右箭头 + 相机 26 + 深度 10 = 立体箭头。侧面颜色设为正面色压暗 20%，光源平面（24）+ 亚光（1）就是扁平等距风。
-- **用 Z 叠层**（需实测）：几个相同的正方形放在同一位置，同一等距相机、深度 12，`Z` 依次为 0、40、80……在屏幕上就是竖直对齐的"千层蛋糕"，不用手算位移。下一页把某层 `Z` 加大，平滑切换就是"抽出这一层"。
+- **用 Z 叠层**（实测：等距相机 20 下 `Z` 160 的薄板浮在同位置方块上方）：几个相同的正方形放在同一位置，同一等距相机、深度 12，`Z` 依次为 0、40、80……在屏幕上就是竖直对齐的"千层蛋糕"，不用手算位移。下一页把某层 `Z` 加大，平滑切换就是"抽出这一层"。
 - **硬币和徽章**：圆 + 深度 10 + 上下角度棱台（宽 4、高 2）+ 柔和金属（15）+ 明亮的房间（27）+ 金色渐变。叠币：复制并逐枚加 `Z`。
 - **截图样机**：截图套 56（右侧对比）或 26（等距），深度 4–8 当机身厚度，加阴影或倒影。下一页改回 19 正对，平滑切换就是"截图转正放大"。
 - **三维饼**：每个扇区一个 `pie` 形状（`shapes.md` 第 6 节），统一深度 30、相机 51，强调的那块 `Z = 20`。只适合 4–5 块讲故事的占比；透视扭曲面积，精确比较用图表（`charts.md`）。
@@ -164,19 +165,21 @@ PowerPoint 没有图层混合模式（滤色、正片叠底）。所有的"光"�
 ## 6. 3D 模型
 
 ```json
-{"tool": "com_invoke", "path": "Slides(4).Shapes.Add3DModel(\"E:/deck/models/phone.glb\", 0, -1, 120, 80, -1, -1).Name", "action": "set", "value": "!!phone"}
+{"tool": "com_invoke", "path": "Slides(4).Shapes.Add3DModel(\"E:\\\\deck\\\\models\\\\phone.glb\", 0, -1, 120, 80, -1, -1)"}
 ```
 
+- 实测：路径必须用反斜杠，写 `E:/deck/...` 报"未找到指定文件"。插入时 PowerPoint 会弹"正在插入 3D 模型"的进度框，`com_invoke` 会报"PowerPoint is showing a dialog ('插入')"。这不是失败：等 5–10 秒，`get Slides(4).Shapes.Count` 确认多了一个形状（`Type` 30），再按序号改名（`!!phone`）。别在进度框还在时连发调用。
+
 - 格式首选 GLB；也支持 FBX、OBJ、3MF、PLY、STL（后两种没有材质）。动画只支持 GLB、FBX。中端电脑建议 4 万个三角面以内、纹理 2048² 以内、文件 50MB 以内。
-- 视角：`Model3D.RotationX/Y/Z`（绝对角度）、`IncrementRotationY(30)`、`CameraPositionX/Y/Z`、`LookAtPointX/Y/Z`、`FieldOfView`、`AutoFit`、`ResetModel()`。
+- 视角：`Model3D.RotationX/Y/Z`（绝对角度）、`IncrementRotationY(30)`、`CameraPositionX/Y/Z`、`LookAtPointX/Y/Z`、`FieldOfView`、`AutoFit`、`ResetModel(-1)`（实测：`ResetModel` 要一个参数）。
 - **转台叙事**：复制幻灯片（必须复制，新插入的模型不会和旧的配对），下一页改 `RotationY`（每页加 60–120°）、放大、移位，切换用平滑。每页旁边讲一个卖点。
 - 3D 动画（到达、转盘、摇摆、跳转、离开）在动画效果枚举里没有，对象模型加不了：要么用平滑切换代替，要么在 UI 里加好。
-- 需要导出 PDF 或给旧版 Office 的人看时，模型会变成静态图。可以 `Shape.Export(路径, 2, …)` 把选好的视角导出 PNG 替换（`com-recipes.md`）。
+- 需要导出 PDF 或给旧版 Office 的人看时，模型会变成静态图。可以 `Shape.Export(路径, 2)` 把选好的视角导出 PNG 替换（约 96 dpi，要更清楚见 `pictures.md` 第 7 节的"拍平"）。
 - `generate_images` 只出平面图，出不了 GLB。没有模型文件就别承诺 3D 模型。
 
 ## 7. 文字特效
 
-文字特效都在 `TextFrame2.TextRange.Font` 上（部分字符用 `.Characters(起始, 长度)`）：`Font.Fill` 是填充，`Font.Line` 是文字轮廓，另有 `Font.Shadow`、`Font.Glow`、`Font.Reflection`；文字自己的三维在 `TextFrame2.ThreeD`（和形状的 `Shape.ThreeD` 是两套，需实测）。
+文字特效都在 `TextFrame2.TextRange.Font` 上（部分字符用 `.Characters(起始, 长度)`）：`Font.Fill` 是填充，`Font.Line` 是文字轮廓，另有 `Font.Shadow`、`Font.Glow`、`Font.Reflection`；文字自己的三维在 `TextFrame2.ThreeD`（和形状的 `Shape.ThreeD` 是两套，读回值不同；立体字用 `TextFrame2.ThreeD`，实测深度、棱台、相机 62 都生效）。
 
 只给标题、大数字、封面字用。正文和 24pt 以下的字一律不加特效。
 
@@ -222,7 +225,7 @@ PowerPoint 没有图层混合模式（滤色、正片叠底）。所有的"光"�
 | 书法主题字 | 拆分笔画 + 一笔换成图片或图形 + 逐笔擦除动画 |
 | 杂志式穿插封面 | 满版照片 + 巨型字 + 抠图在上 + 轮廓阴影 |
 
-一个形状调好全部效果后，`Shapes("源").PickUp()` 再 `Shapes("目标").Apply()` 就能把效果整套刷到别的形状上（需实测），保证全篇一致。
+一个形状调好全部效果后，`Shapes("源").PickUp()` 再 `Shapes("目标").Apply()` 就能把效果整套刷到别的形状上，保证全篇一致。实测：它和格式刷一样连填充、线条一起刷（目标的颜色会变成源的），只想要效果时刷完再把颜色改回来。
 
 ## 检查
 

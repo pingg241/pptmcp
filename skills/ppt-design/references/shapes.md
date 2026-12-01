@@ -22,7 +22,7 @@
 {"tool": "com_invoke", "path": "Slides(3).Shapes.Range([\"底板\",\"标题字\"]).MergeShapes(4, \"=Slides(3).Shapes(\\\"底板\\\")\")"}
 ```
 
-- **主形状**：第二个参数是主形状（结果的格式跟它走，剪除时从它里面减）。数组第一项也放主形状，两处一致最稳。
+- **主形状**：第二个参数是主形状（结果的格式跟它走，剪除时从它里面减）。数组第一项也放主形状，两处一致最稳。**经 `com_invoke` 调用时第二个参数不能省**：只写 `MergeShapes(1)` 会报类型不匹配（实测）。
 - **合并后名字丢失**：结果在最上层，自动命名成 "Freeform N"。合并前 `get Slides(n).Shapes.Count` 记为 c，N 个形状合成 1 个后新形状的索引是 c − N + 1，立刻改名：`{"tool": "com_invoke", "path": "Slides(3).Shapes(7).Name", "action": "set", "value": "Logo"}`。拆分的碎片数事先未知，按合并前后的 Count 差算。
 - **只认真正的文本框**：占位符、带文字的普通形状参与运算时可能被当成矩形。标题要转矢量，先用 `build_slide` 的 text 元素另建一个文本框。
 - **不可逆**：合并后字不能再改、控点（圆角、箭头比例）冻结。先 `duplicate_shape` 备份一份，挪到页外（left 1000）或隐藏。
@@ -48,7 +48,7 @@
 
 ### 直接按坐标画
 
-`AddPolyline` 按点画折线，首尾相同就闭合并可填充；`AddCurve` 画贝塞尔曲线，点数 3n+1（起点，之后每段两个控制点加一个终点）。点阵写成数组的数组：
+`AddPolyline` 按点画折线，首尾相同就闭合并可填充（实测：首尾同点的 4 个点得到 3 个顶点，闭合点不另算）；`AddCurve` 画贝塞尔曲线，点数 3n+1（起点，之后每段两个控制点加一个终点）。点阵写成数组的数组：
 
 ```json
 {"tool": "com_invoke", "path": "Slides(2).Shapes.AddPolyline([[60,540],[60,300],[420,180],[960,260],[960,540],[60,540]]).Name", "action": "set", "value": "Decor wave"}
@@ -61,9 +61,9 @@
 ### 编辑顶点
 
 - 顶点类型：角部（两柄独立）、平滑（两柄共线等长）、直线（共线不等长）。UI 里右键 › 编辑顶点；Ctrl+点线段加点，Ctrl+点顶点删点。
-- 对象模型（只对 freeform 有效）：`Shapes("F").Nodes.Count`、`Nodes(i).Points`（读坐标）、`Nodes.SetPosition(i, x, y)`、`Nodes.Insert(i, 线段类型, 编辑类型, x, y)`、`Nodes.SetEditingType(i, 类型)`、`Nodes.SetSegmentType(i, 类型)`、`Nodes.Delete(i)`。编辑类型：0 自动、1 角部、2 平滑、3 对称；线段类型：0 直线、1 曲线。坐标是页面上的磅值。
-- **自选图形变 freeform**（推断，需实测）：自选图形没有 Nodes。复制一份放回原位，两者联合（1），外形不变，得到 freeform 后再逐点 `SetPosition`。圆角、箭头比例会被冻结。
-- 曲线段的控制点也计入 Nodes，先 `get Nodes.Count` 再逐个读 `Points`。
+- 对象模型（只对 freeform 有效，下面的方法都已实测）：`Shapes("F").Nodes.Count`、`Nodes(i).Points`（读坐标）、`Nodes.SetPosition(i, x, y)`、`Nodes.Insert(i, 线段类型, 编辑类型, x, y)`、`Nodes.SetEditingType(i, 类型)`、`Nodes.SetSegmentType(i, 类型)`、`Nodes.Delete(i)`。编辑类型：0 自动、1 角部、2 平滑、3 对称；线段类型：0 直线、1 曲线。坐标是页面上的磅值。
+- **自选图形变 freeform**（实测）：自选图形没有 Nodes。复制一份放回原位，两者联合（`MergeShapes(1, "=原形状")`），外形不变，得到 freeform（圆角矩形得到 17 个顶点）后再逐点 `SetPosition`。圆角、箭头比例会被冻结。
+- 曲线段的控制点也计入 Nodes，先 `get Nodes.Count` 再逐个读 `Points`。实测：三角形折线的顶点 `EditingType` 读回 0；对第 2 点 `SetEditingType(2, 1)` 后 `Nodes.Count` 读回 6（闭合三角形原本 3 个顶点，多出的是控制点），读控制点的 `EditingType` 报 E_FAIL。编辑类型的数值按官方枚举写，除 0 外没有逐个读回。
 - 开放路径、删除线段只有 UI，没有对象模型。要"半个框""不闭合的圆"，用 `AddPolyline` 不闭合（首尾不同）画，或用 `frame`、`halfFrame`、`arc` 形状。
 
 ### 图标（SVG）转形状
@@ -71,7 +71,7 @@
 插入的 SVG 只能整体单色。要分部件上色、加渐变或参与运算，得先转成形状：
 
 - UI：图形格式 › 转换为形状（Microsoft 365 / 2019+）。
-- 对象模型没有直接方法。可行路线：`Slides(n).Shapes("Graphic 5").Select()` 后 `Application.CommandBars.ExecuteMso("SVGEdit")`（需要窗口正显示这一页，需实测）；或复制后粘贴为 EMF（`Shapes.PasteSpecial(2)`）再 `Ungroup()` 两次。后者会**覆盖用户的剪贴板**，只在用户同意时用；EMF 拆出的部件可能不能编辑顶点，还会多出透明矩形，要删掉。
+- 对象模型没有直接方法，`Ungroup()` 对 SVG 报错。实测可行：`Slides(n).Shapes("Graphic 5").Select()` 后 `Application.CommandBars.ExecuteMso("SVGEdit")`，图形被替换成各自保留原色的原生形状（这一页要正显示在窗口里，转完重新 `get_slide` 取 id，见 `icons.md`）。另一条路是复制后粘贴为 EMF（`Shapes.PasteSpecial(2)`）再 `Ungroup()` 两次，会**覆盖用户的剪贴板**，只在用户同意时用；EMF 两次取消组合实测拆出一个透明外框矩形（删掉）、填充多边形和单独的轮廓多边形。
 - 图表转 EMF 再拆，能得到按数据精确切好的圆环弧段（"精确数据环"），同样涉及剪贴板。
 
 ## 3. 渐变深挖
@@ -152,11 +152,11 @@ PowerPoint 没有网格渐变。几个高饱和的圆或不规则形状叠在一
 
 | 形状 | shapeType | 控点 | 用途 |
 |---|---|---|---|
-| 空心弧 | `blockArc` | 起始角、结束角（度）、环厚（0–0.5） | 进度环：底下垫同尺寸浅色 `donut`，弧从 12 点钟方向开始；角度方向和满环边界需实测 |
+| 空心弧 | `blockArc` | 起始角、结束角（度）、环厚（0–0.5，默认 0.25） | 进度环：底下垫同尺寸浅色 `donut`。角度 0 在 3 点钟、顺时针为正，弧从第 1 项顺时针画到第 2 项（实测）：进度 p 就是 `Adjustments(1)` = -90、`Adjustments(2)` = -90 + 360p |
 | 扇形 | `pie` | 两个角度 | 单值饼、雷达扫描、半圆装饰 |
 | 弦形 | `chord` | 两个角度 | 圆形图片削底、月相 |
 | 弧线 | `arc` | 两个角度（只有描边） | 细线进度环、仪表刻度弧 |
-| 圆角矩形 | `roundedRectangle` | 圆角 = 比例（最大 0.5 是胶囊） | 不同尺寸卡片要同一圆角半径时，按 `目标半径 ÷ 短边` 分别算（需实测是否按短边） |
+| 圆角矩形 | `roundedRectangle` | 圆角 = 比例（最大 0.5 是胶囊） | 不同尺寸卡片要同一圆角半径时，按 `目标半径 ÷ 短边` 分别算（按短边：`openxml.md` 第 7 页在 PowerPoint 里实测，300×200 上 0.12 和 600×100 上 0.24 圆角一样大） |
 | 单 / 双圆角、切角 | `round1Rectangle`、`round2SameRectangle`、`snip1Rectangle`、`snip2DiagRectangle` | 角大小 | 标签页、对角圆的叶形卡、科技风切角 |
 | 相框 / 半框 / 角 | `frame`、`halfFrame`、`corner` | 边宽 | 图片上的内描边框（不外扩）、引号式角标、十字定位角 |
 | 斜条 | `diagonalStripe` | 宽度 | 一步得到封面斜切色带 |

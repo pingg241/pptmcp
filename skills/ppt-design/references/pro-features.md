@@ -24,7 +24,7 @@ PowerPoint 里有很多藏在对话框、右键菜单、快速访问工具栏里
 {"tool": "com_invoke", "path": "PageSetup.SlideHeight", "action": "set", "value": 960}
 ```
 
-- **建稿前定好尺寸**：事后改会缩放所有对象（对象模型没有"最大化 / 确保合适"选项），文字可能溢出。
+- **建稿前定好尺寸**：事后改会缩放所有对象（实测：宽 960 改成 720，形状按 0.75 等比缩小并纵向居中；对象模型没有"最大化 / 确保合适"选项），字号不跟着变，文字可能溢出。
 - 一份文件只能有一种尺寸和方向，**不能横竖混排**。要混排就拆成两个文件，用超链接打开另一个。
 - 竖版、方图之外的版式规则（版心、字号）按画布短边等比换算，见 `composition.md`。
 - 竖版做完用 `Slides(n).Export(路径, "PNG", 1080, 1920)` 按精确像素导出（`delivery.md`）。
@@ -36,14 +36,14 @@ PowerPoint 里有很多藏在对话框、右键菜单、快速访问工具栏里
 ### 网格和参考线
 
 - 母版参考线：`SlideMaster.Guides.Add(2, 48)`（1 水平、2 垂直，位置磅）。母版上的参考线在普通视图里不能拖动，是全稿共享的版心，见 `masters.md`。
-- 网格吸附：`SnapToGrid` 设 -1，`GridDistance` 设网格单位（如 12）。agent 按坐标放置不受影响，但用户之后手动拖动会被吸到网格上，网格设成版心单位能帮忙而不是添乱 [GridDistance 需实测]。
+- 网格吸附：`SnapToGrid` 设 -1，`GridDistance` 设网格单位（如 12）。agent 按坐标放置不受影响，但用户之后手动拖动会被吸到网格上，网格设成版心单位能帮忙而不是添乱（两项实测能写入并读回，单位是磅；吸附效果只在手动拖动时出现）。
 - 智能参考线开关没有对象模型入口。
 
 ## 选择、命名、锁定
 
 - **给每个关键形状起语义名**（`update_shape` 的 `name`）。`com_invoke` 路径、动画、平滑切换（`!!` 前缀强制配对）都靠名字。
 - 隐藏：`Visible` 设 0，用来放备用版本或页外草稿；交付前清掉（`delivery.md`）。
-- 锁定：`Shapes("Logo").Locked` 设 -1，防止用户编辑正文时误拖背景、装饰、Logo。只在 Windows Microsoft 365 上有效，其他版本报 438 错误；占位符锁不了。锁住的形状改位置前先设 0 [需实测]。
+- 锁定：界面里右键 › 锁定，防止用户编辑正文时误拖背景、装饰、Logo；占位符锁不了。对象模型的 `Shapes("Logo").Locked` 在本机 Microsoft 365（16.0 build 20625）上写入报 E_NOTIMPL（实测），旧版本报 438：别依赖它，需要锁定时请用户在界面里点。
 - 用户说"这个""选中的那个"时用 `get_selection` 拿到 id。
 
 ## 对齐、分布、复制格式
@@ -55,7 +55,7 @@ PowerPoint 里有很多藏在对话框、右键菜单、快速访问工具栏里
 - **复制格式**（格式刷、Ctrl+Shift+C/V）：`Shapes("样本").PickUp()`，再 `Shapes("目标").Apply()`，填充、线条、阴影、三维、文字格式一起带过去。跨页、跨稿都行（两次调用之间格式存在 PowerPoint 里）。
 - **复制动画**：`PickupAnimation()` + `ApplyAnimation()`，见 `animation.md`。
 - **设为默认形状**：`Shapes("卡片样本").SetShapesDefaultProperties()`，之后 `AddShape` 新建的形状就是这个样式。会影响用户以后手画的形状，交付时说一声。见 `masters.md`。
-- **更改形状**：`Shapes("Card").AutoShapeType` 设新类型（5 圆角矩形、9 椭圆、10 六边形），保留尺寸、填充、文字和动画。线条、任意多边形、连接符不能换。对图片设 9 能裁成椭圆 [需实测]。
+- **更改形状**：`Shapes("Card").AutoShapeType` 设新类型（5 圆角矩形、9 椭圆、10 六边形），保留尺寸、填充、文字和动画。（实测：带文字和淡入动画的矩形设 9，文字、填充、动画都在，名字变成"Oval n"。）线条、任意多边形、连接符不能换。对视频设 9 实测可行（`media.md`）。
 
 ```json
 {"tool": "com_invoke", "path": "Slides(2).Shapes(\"Ref\").PickUp()"}
@@ -71,10 +71,10 @@ PowerPoint 里有很多藏在对话框、右键菜单、快速访问工具栏里
 | 小型大写 | `Smallcaps` -1 | 英文眉标（kicker），比全大写优雅；对汉字无效 |
 | 全大写 | `Allcaps` -1 | 英文标签 + 字距加宽 1–3 |
 | 双删除线 | `DoubleStrikeThrough` -1 | "原价 ¥999"划价 |
-| 基线偏移 | `BaselineOffset` 0.3 | 抬高货币符号、单位、"%"、脚注号；-1 到 1 的比例 [需实测] |
+| 基线偏移 | `BaselineOffset` 0.3 | 抬高货币符号、单位、"%"、脚注号；比例，实测 0.3 可写入，2 报"指定的值超出了范围" |
 | 字符等高 | `Equalize` -1 | 装饰效果，少用 |
 | 下划线颜色 | `UnderlineStyle`、`UnderlineColor.RGB` | 下划线和文字不同色，做粗彩色下划线 |
-| 荧光笔底色 | `Highlight.RGB` | 马克笔式划重点，随文字换行；写入和清除 [需实测] |
+| 荧光笔底色 | `Highlight.RGB` | 马克笔式划重点，随文字换行；写入实测可用（渲染出黄底），对象模型里没找到清除的方法（`Highlight` 没有 `Visible`），要去掉就重写这段文字 |
 | 字距 / 字偶距 | `Spacing`、`Kerning` | 见 `typography.md` |
 
 **KPI 大数字**：96pt 的"98" + 48pt 的"%"设 `BaselineOffset` 0.3，单位顶部和数字对齐；下面一行 Smallcaps + 加宽字距的英文说明。
@@ -96,7 +96,7 @@ PowerPoint 的公式（Alt+=，支持 LaTeX 和 UnicodeMath 输入）是矢量�
 ## 墨迹
 
 - 墨迹对象（`Type` 22）保存每一笔的顺序。**重播**动画能按笔顺把字"写"出来（签名、板书、手绘圈注），普通擦除做不到；但这个动画**没有公开的枚举值**。
-- agent 版手写：用户手写一次，`Shapes("Ink 3").InkXML` 读出 XML，之后 `Shapes.AddInkShapeFromXML(xml, 左, 上)` 在任意页复用。重播动画可以先在 UI 给一个墨迹加好，读出 `TimeLine.MainSequence(1).EffectType` 再 `AddEffect` 套用，或用 `PickupAnimation`/`ApplyAnimation` [需实测]。
+- agent 版手写：用户手写一次，`Shapes("Ink 3").InkXML` 读出 XML，之后 `Shapes.AddInkShapeFromXML(xml, 左, 上)` 在任意页复用。重播动画可以先在 UI 给一个墨迹加好，读出 `TimeLine.MainSequence(1).EffectType` 再 `AddEffect` 套用，或用 `PickupAnimation`/`ApplyAnimation`（动画刷：实测能把一个形状的效果和时长加到另一个形状上，排在序列末尾；对墨迹重播没测）。
 - 墨迹转形状、转文字、转公式只有 UI；agent 直接画形状就行。
 - 墨迹 + 重播 + `SaveCopyAs(…, 40)` = 手写签名动图。
 
@@ -113,8 +113,8 @@ PowerPoint 的公式（Alt+=，支持 LaTeX 和 UnicodeMath 输入）是矢量�
 
 ## 嵌入对象和 3D 模型
 
-- **嵌入 Excel / Word**：`Shapes.AddOLEObject(左, 上, 宽, 高, null, "D:\\data\\q3.xlsx", false, null, null, null, true)`（最后一个参数 true 是链接），双击可以原位编辑，链接模式可刷新 `LinkFormat.Update()`。显示样式不好看：数据页用原生图表，嵌入的 Excel 放隐藏页当数据源或附件。文件变大，链接路径换机器会断。
-- **3D 模型**：`Shapes.Add3DModel("D:\\m\\car.glb", false, true, 左, 上, 宽, 高)`，角度用 `Model3D.RotationX / RotationY / RotationZ`。相邻两页不同角度 + 平滑切换 = 产品转台；+ 自动连播 + MP4 = 产品短片。面数大会卡，旧版和 Mac 显示为静态图 [需实测]。
+- **嵌入 Excel / Word**：`Shapes.AddOLEObject(左, 上, 宽, 高, null, "D:\\data\\q3.xlsx", false, null, null, null, true)`（最后一个参数 true 是链接），双击可以原位编辑，链接模式可刷新 `LinkFormat.Update()`。显示样式不好看：数据页用原生图表，嵌入的 Excel 放隐藏页当数据源或附件。文件变大，链接路径换机器会断：刷新、查断链、修复、交付前断开的完整步骤见 `delivery.md`"链接的数据"。
+- **3D 模型**：`Shapes.Add3DModel("D:\\m\\car.glb", 0, -1, 左, 上, -1, -1)`（反斜杠路径；插入时的进度框见 `effects.md` 第 6 节），角度用 `Model3D.RotationX / RotationY / RotationZ`。相邻两页不同角度 + 平滑切换 = 产品转台；+ 自动连播 + MP4 = 产品短片。面数大会卡，旧版和 Mac 显示为静态图 [需实测]。
 
 ## 放映与讲者
 
@@ -155,7 +155,7 @@ agent 改不了（文件 > 选项），在合适时提一句：
 
 | 想做的 | 对象模型 |
 |---|---|
-| 合并形状 | `Shapes.Range([...]).MergeShapes(1–5)`（`shapes.md`） |
+| 合并形状 | `Shapes.Range([...]).MergeShapes(1–5, "=主形状")`（`shapes.md`） |
 | 格式刷 | `PickUp` / `Apply` |
 | 动画刷 | `PickupAnimation` / `ApplyAnimation` |
 | 重用幻灯片 | `insert_slides_from_file` |

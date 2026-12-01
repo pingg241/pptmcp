@@ -4,7 +4,7 @@
 
 先确定这张图在这页干什么：给证据、给情绪、还是只当底纹。当证据的图少动手（裁好、调好明暗即可）；当氛围的图才值得叠蒙版、模糊、调色。一页上的图片处理手法不超过两种。
 
-`com_invoke` 的通用写法见 `com-recipes.md`。标"需实测"的对位公式，第一次用时 `render_slide` 看一眼，方向反了就把符号翻过来。
+`com_invoke` 的通用写法见 `com-recipes.md`。本页标"实测"的调用在 PowerPoint（Microsoft 365，2026-12）上跑过：裁剪为形状、Crop 对象和偏移方向、`CropBottom` 的单位、复位、颜色模式、艺术效果参数、图片填充、文字填图、表格背景图、单色抠除、形状和整页导出、幻灯片背景填充。对位类效果第一次用时仍要 `render_slide` 看一眼。
 
 ## 1. 裁剪
 
@@ -33,14 +33,14 @@
 | 填满（Fill，裁掉多余） | s = max(w/Wi, h/Hi)，PictureWidth = Wi·s，PictureHeight = Hi·s，偏移 0 |
 | 适应（Fit，留边） | s = min(w/Wi, h/Hi)；空出的地方显示图片对象自己的 `Fill`，设成底色就是"画框底色" |
 | 按比例裁（16:9、1:1、3:4） | 先设窗口宽高，再按"填满"算图片尺寸 |
-| 主体落在三分线 | 调 `PictureOffsetY`（或 X），让主体移到窗口的 1/3 处，符号需实测 |
+| 主体落在三分线 | 调 `PictureOffsetY`（或 X），让主体移到窗口的 1/3 处。正值让图片在窗口里向右（X）、向下（Y）移（实测） |
 | 推近 | 窗口不变，图片宽高同乘 k（配平滑切换就是推镜头） |
 
 一次写全窗口 4 项和图片 4 项，别只改一半。
 
 ### 两个陷阱
 
-- `CropLeft/Right/Top/Bottom` 按**原始尺寸**计：原图 100pt 高、显示 200pt，`CropBottom = 50` 实际裁掉 100pt。要按显示尺寸裁 d，写 d × 原始高 / 当前高。用 Crop 对象更省事。
+- `CropLeft/Right/Top/Bottom` 按**原始尺寸**计（实测：原图 1440pt 高、显示 200pt，`CropBottom = 50` 只裁掉约 7pt）：原图 100pt 高、显示 200pt，`CropBottom = 50` 实际裁掉 100pt。要按显示尺寸裁 d，写 d × 原始高 / 当前高。用 Crop 对象更省事。
 - 裁掉的部分还留在文件里（"压缩图片 › 删除裁剪区域"只有 UI）。用了超大原图的稿子，交付前按 `review.md` 看文件大小。
 
 ### 其他裁剪手法
@@ -104,17 +104,28 @@ PowerPoint 的"删除背景"没有对象模型。抠图走 `generate_images`（�
 |---|---|
 | 灰度、黑白、冲蚀 | `PictureFormat.ColorType`：2 灰度、3 黑白、4 冲蚀（褪色当水印）、1 恢复 |
 | 亮度、对比度（旧版） | `PictureFormat.Brightness`、`Contrast`，0–1，0.5 是原值 |
-| 新版校正 | `Fill.PictureEffects.Insert(类型)`：3 亮度对比度（两个参数都是 -1 到 1）、24 饱和度（参数 1.5 = 150%，0 = 去色）、7 色温、25 锐化/柔化 |
+| 新版校正 | `Fill.PictureEffects.Insert(类型)`：3 亮度对比度、24 饱和度、7 色温、25 锐化/柔化；参数名和范围见下表 |
 | 双色调 | 灰度（或饱和度 0）+ 品牌色矩形，透明 0.3–0.5；或深色 + 亮色两层 |
 | 单色抠除 | `PictureFormat.TransparentBackground = -1`，`TransparencyColor` 设要去掉的颜色（只对纯色底的位图有用），并设 `Fill.Visible = 0` |
 
 ```json
-{"tool": "com_invoke", "path": "Slides(4).Shapes(\"Team 1\").Fill.PictureEffects.Insert(24).EffectParameters(1).Value", "action": "set", "value": 0}
+{"tool": "com_invoke", "path": "Slides(4).Shapes(\"Team 1\").Fill.PictureEffects.Insert(24).EffectParameters(\"Saturation\").Value", "action": "set", "value": 0}
 ```
 
-一组图（团队照、案例图）先统一：同样的裁剪比例、同样的饱和度和明暗，再谈效果。来源不一的照片，统一成灰度加品牌色是最稳的办法。
+`EffectParameters` **只能按名字取**，`EffectParameters(1)` 一律报"索引超出"。`Insert` 写在 set 路径里只执行一次，返回的就是新效果；之后改参数用 `PictureEffects(序号)`，序号按插入顺序。下表在 PowerPoint（Microsoft 365，2026-12）上逐个插入读出，括号里是默认值：
 
-效果链的参数名先读再写：`get Slides(n).Shapes("X").Fill.PictureEffects(1).EffectParameters(1).Name`。色温等参数的单位需实测。
+| 类型 | 参数名（默认值） | 实测范围 |
+|---|---|---|
+| 2 虚化 | `Radius`（10） | 0–100，超出截到 100 |
+| 3 亮度对比度 | `Brightness`（0）、`Contrast`（0） | -1 到 1 |
+| 7 色温 | `ColorTemperature`（6500） | 开尔文，4700 偏暖、8000 以上偏冷 |
+| 24 饱和度 | `Saturation`（1） | 1 = 100%，1.5 = 150%，0 = 去色 |
+| 25 锐化 / 柔化 | `SharpenSoften`（0） | -1 柔化到 1 锐化，超出截断 |
+| 9 胶片颗粒 | `Transparency`（0）、`Grain Size`（40） | 名字里有空格 |
+| 1 删除背景 | `MarqueeLeft/Top/Right/Bottom`（0.1 / 0.1 / 0.9 / 0.9）、`ForegroundMarks`、`BackgroundMarks` | 标记是二维数组 |
+| 其他艺术效果 | 都有 `Transparency`，另一个参数：4 `Crack Spacing`、5 / 16 / 21 `Pressure`、8 `Number Of Shades`、10 / 19 / 26 `Scaling`、11 / 18 `Intensity`、12 / 23 `Smoothness`、13 `Grid Size`、14 / 20 `Pencil Size`、15 `Size`、17 / 27 `Brush Size`、22 `Detail` | 先 `get` 读默认值再改 |
+
+一组图（团队照、案例图）先统一：同样的裁剪比例、同样的饱和度和明暗，再谈效果。来源不一的照片，统一成灰度加品牌色是最稳的办法。
 
 ### 艺术效果当风格
 
@@ -151,9 +162,9 @@ PowerPoint 的"删除背景"没有对象模型。抠图走 `generate_images`（�
 ```
 
 1. 复制背景（`duplicate_shape` 默认放在原位，shapeId 用 `get_slide` 查），改名 `Glass`。
-2. 用 Crop 对象把复制品的窗口裁到面板：`Crop.ShapeLeft = L`、`ShapeTop = T`、`ShapeWidth = W`、`ShapeHeight = H`；`PictureWidth/Height` 保持背景的显示尺寸；偏移 `PictureOffsetX = (BG 中心 x) − (面板中心 x)`，Y 同理（符号需实测）。最省事的检查：渲染后玻璃里的画面和外面的背景接得上。
+2. 用 Crop 对象把复制品的窗口裁到面板：`Crop.ShapeLeft = L`、`ShapeTop = T`、`ShapeWidth = W`、`ShapeHeight = H`；`PictureWidth/Height` 保持背景的显示尺寸；偏移 `PictureOffsetX = (BG 中心 x) − (面板中心 x)`，Y 同理（正值 = 图片在窗口里右移 / 下移，实测）。最省事的检查：渲染后玻璃里的画面和外面的背景接得上。
 3. 圆角：`AutoShapeType = 5`，`Adjustments(1) = 0.08–0.12`。
-4. 模糊：`Fill.PictureEffects.Insert(2)`，`EffectParameters(1).Value` 设 30–60。
+4. 模糊：`Fill.PictureEffects.Insert(2).EffectParameters("Radius").Value` 设 30–60（上限 100）。
 5. 盖一层：同位置圆角矩形，白色，透明 0.75–0.85；描边白色 1pt，透明 0.5–0.6（或 `shapes.md` 的渐变边框：左上亮、右下透明）。
 6. 阴影：外阴影，模糊 20–40，Y 偏移 6–10，透明 0.8（`effects.md`）。
 7. 文字放最上，深色背景上用白字。
@@ -171,15 +182,15 @@ PowerPoint 的"删除背景"没有对象模型。抠图走 `generate_images`（�
 - **拆成格子**：图片 + 一组细长矩形当刀，拆分（5，图片做主形状），得到无缝的图片格子，可以各自错位、加动画。
 - **同图切条错位**：同一张图复制 N 份，每份用 Crop 对象裁成一条（窗口不同、图片几何相同），然后上下错位；下一页对齐，平滑切换时碎片聚合成整图。
 - **照片墙**：先定网格（`layout.md`），每格用 Crop 对象"填满"，统一间距、圆角和调色。主图占 2×2，其余 1×1；不要每张随机旋转、加相框。
-- **表格当网格**：`Table.Background.Fill.UserPicture` 能让整张图铺在表格后面（需实测），单元格边框成了图片上的分隔线。
-- **拍平**：效果叠多了，或需要把形状组当图片处理时，用 `Shape.Export(路径, 2, 宽, 高, 1)` 导出 PNG 再 `add_image`，不用"复制 › 选择性粘贴为图片"（会占用户剪贴板）。拍平不可逆，原件挪到页外或删掉前先确认。
+- **表格当网格**：`Table.Background.Fill.UserPicture(路径)` 把整张图拉伸铺在表格后面（实测）。表格样式的单元格底色会把它盖住，先用 `tableStyle: "minimal"` 或"无样式、无网格"`{2D5ABB26-0587-4C30-8999-92F81FD0307C}`，再按需要给单元格加边框，边框就是图片上的分隔线。图片比例和表格比例不同会变形。
+- **拍平**：效果叠多了，或需要把形状组当图片处理时，用 `Shape.Export(路径, 2)` 导出 PNG 再 `add_image`，不用"复制 › 选择性粘贴为图片"（会占用户剪贴板）。导出固定约 96 dpi（每磅 1.33 像素），后面的宽、高参数不起作用（实测四种模式都一样）。要更清楚，就只留要拍平的形状可见，`Slides(n).Export(路径, "PNG", 3840, 2160)` 导整页再用 Crop 对象裁。拍平不可逆，原件挪到页外或删掉前先确认。
 
 ## 8. 强调和动态
 
 | 手法 | 做法 | 用途 |
 |---|---|---|
 | 聚光灯 | 比页面大的深色矩形（如 -100, -100, 1160, 740）减去一个圆或圆角矩形，透明 0.3–0.4，柔化边缘 15–25。矩形外扩，柔化的外沿才落在画外，只剩洞口变柔 | 截图、界面、图片上讲到哪亮到哪；复制页面移动洞 + 平滑切换就是"巡游" |
-| 放大镜 | 原图复制一份，裁成圆（`AutoShapeType = 9`），窗口直径 D、圆心 (cx, cy)；`PictureWidth = W·k`，`PictureHeight = H·k`，`PictureOffsetX = k·(L + W/2 − fx)`，Y 同理（fx, fy 是要放大的点，符号需实测）；白色 6pt 边 + 阴影 | 产品细节、地图局部、长截图里的一行 |
+| 放大镜 | 原图复制一份，裁成圆（`AutoShapeType = 9`），窗口直径 D、圆心 (cx, cy)；`PictureWidth = W·k`，`PictureHeight = H·k`，`PictureOffsetX = k·(L + W/2 − fx)`，Y 同理（fx, fy 是要放大的点；偏移正值 = 图片右移 / 下移，实测）；白色 6pt 边 + 阴影 | 产品细节、地图局部、长截图里的一行 |
 | 推拉摇移 | 下一页改 Crop（图片放大或平移），两页图片同名 `!!pic`，平滑切换 | 大图讲解、Ken Burns 式缓推 |
 | 视差 | 背景、中景、抠图前景三层，同名配对；下一页前景位移或放大比背景多（前景 1.15 倍、背景 1.05 倍） | 封面开场、地点介绍 |
 | 遮板揭示 | 画外的图片从幻灯片背景填充的遮板下面移进来 | 图片从一条缝、一个框里"长出来" |

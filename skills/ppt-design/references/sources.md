@@ -11,10 +11,15 @@
 | 单源 | 只有一个教程这么写 | 当起点，`render_slide` 看了再定 |
 | 视频单源 | 来自视频课程的文字稿或课程目录，没有第二个来源核对 | 只当思路，参数自己试 |
 | 推断 | 由文档推出来，没有页面直接写 | 先 `get` 读回或在样本上试 |
-| LO 渲染 | Open XML 片段在 LibreOffice 24.2 里渲染出了预期效果 | 结构可信；PowerPoint 里的观感仍要看 |
-| 待实测 | 没有可用的 PowerPoint 环境核对，结构按规范写 | 先在真实 PowerPoint 里打开看 |
+| LO 渲染 | Open XML 片段在 LibreOffice 24.2 里渲染出了预期效果 | 结构可信；`openxml.md` 测试稿里的片段也在 PowerPoint 里看过（标"PPT 实测"） |
+| 实测 | 在 PowerPoint 里用 pptmcp 跑过，读回或渲染核对 | 可以；仍按卡片的"兼容"注意版本 |
+| 待实测、需实测 | 还没在 PowerPoint 里核对 | 先 `get` 读回或渲染确认 |
 
-这个环境没有 PowerPoint（也没有 Windows），所以 pptmcp 的 `com_invoke` 例子和 VBA 名称都按官方文档写，没有在 PowerPoint 里跑过。
+官方文档只说明出处，不说明在 pptmcp 里能跑：后期绑定的参数传递、可选参数、只能按名字取的集合都会让照抄官方示例的调用失败。
+
+**实测范围**：2026 年 12 月，Windows 11 + PowerPoint（Microsoft 365，16.0 build 20625）。参考文件里的大部分 `com_invoke` 配方都跑过，写着"实测"的地方就是跑过的，没写的按出处标记看待；结果和文档不一致的以实测为准改了正文，例如艺术效果参数只能按名字取（`EffectParameters("Radius")`）、`ExportAsFixedFormat` 在后期绑定下不能用（改用 `export_presentation` 的 `content`）、SVG 不能 `Ungroup`、`SaveCopyAs(…, 37)` 写出的是 MP4。`scripts/openxml_samples.py` 的 15 页测试稿在同一台 PowerPoint 里打开渲染过（`openxml.md` 的"PPT 实测"）。一部分配方是服务器的回归测试（`tests/PptMcp.SmokeTest/RecipeRegressions.cs`），改服务器时会重跑。
+
+**没有实测的**：只有界面的功能（缩放定位、Cameo、字幕等；`members` 里确认没有接口）、放映时的行为（展台模式、版式上的按钮、平滑切换的插值）、网页版、Mac 和旧版本的兼容、墨迹（没有样本）、地图图表。
 
 ## Microsoft 官方
 
@@ -49,7 +54,7 @@
 | S28 | [Open XML 演示文稿概览](https://learn.microsoft.com/en-us/office/open-xml/presentation/overview)、[文档结构](https://learn.microsoft.com/en-us/office/open-xml/presentation/structure-of-a-presentationml-document)、[母版](https://learn.microsoft.com/en-us/office/open-xml/presentation/working-with-slide-masters)、[动画](https://learn.microsoft.com/en-us/office/open-xml/presentation/working-with-animation) | 包结构、母版/版式/页的关系、`p:timing` |
 | S29 | [MS-PPTX morph](https://learn.microsoft.com/en-us/openspecs/office_standards/ms-pptx/68d26d78-f7f5-47ab-835d-4e6c82ff39f0)、[CT_MorphTransition](https://learn.microsoft.com/en-us/openspecs/office_standards/ms-pptx/41ca8fbf-efc8-49ac-8a32-7bd0856544bd)、[ST_TransitionMorphOption](https://learn.microsoft.com/en-us/openspecs/office_standards/ms-pptx/22e711ee-35a7-42cb-b87c-1c277ec11070)、[切换扩展](https://learn.microsoft.com/en-us/openspecs/office_standards/ms-pptx/22ebe6b5-2ade-43d9-977a-98fa194725c2)、[p14:dur](https://learn.microsoft.com/en-us/openspecs/office_standards/ms-pptx/9032bdb2-b273-470b-8ac4-c98a8c944494) | morph 在 `http://schemas.microsoft.com/office/powerpoint/2015/09/main`；`option` 必填，取 byObject / byWord / byChar；切换放在 `mc:AlternateContent` 里；`p14:dur` 是切换时长 |
 | S30 | [MS-ODRAWXML 图片 3.3](https://learn.microsoft.com/en-us/openspecs/office_standards/ms-odrawxml/f10da8b6-40f3-4527-9c3d-9f5c2e9cff45)、[imgProps](https://learn.microsoft.com/en-us/openspecs/office_standards/ms-odrawxml/987a3a42-96d7-4aff-ad43-fb600752011e)、[CT_PictureEffect](https://learn.microsoft.com/en-us/openspecs/office_standards/ms-odrawxml/2b64c69f-53f9-4ffb-8efb-94acbde44df5) | 艺术效果的 a14 结构和元素名；扩展 URI |
-| S31 | [装饰性标记 decorative](https://learn.microsoft.com/en-us/openspecs/office_standards/ms-odrawxml/6146d89f-9146-415b-99e2-39e694b5a980) | 命名空间 `http://schemas.microsoft.com/office/drawing/2017/decorative`，属性 `val`；承载它的扩展 URI 页面上没有 |
+| S31 | [装饰性标记 decorative](https://learn.microsoft.com/en-us/openspecs/office_standards/ms-odrawxml/6146d89f-9146-415b-99e2-39e694b5a980) | 命名空间 `http://schemas.microsoft.com/office/drawing/2017/decorative`，属性 `val`；承载它的扩展 URI 页面上没有，PowerPoint 存出的文件里是 `{C183D7F6-B498-43B3-948B-1728B52AA6E4}`（实测） |
 | S32 | [python-pptx 渐变分析](https://python-pptx.readthedocs.io/en/latest/dev/analysis/dml-gradient.html)（第三方）、[ECMA-376 中文译本 填充](https://hellowac.github.io/ecma-376-zh-cn/ecma-part1/chapter20/main/shape_fill)（第三方） | `gradFill` 子元素顺序、`gs pos` 单位、`alphaModFix amt`。两处对 `lin ang` 方向说法相反，用 LibreOffice 渲染判定（见 `openxml.md`） |
 
 ## 教程站（优先来源）
@@ -97,9 +102,8 @@
 
 ## 仍有冲突或缺口
 
-- `a:lin/@ang` 的方向：python-pptx 页说逆时针，ECMA 中文译本说顺时针。LibreOffice 渲染：`5400000` 是从上到下，`2700000` 是左上到右下，也就是在屏幕坐标里顺时针。和 PowerPoint 界面的"线性向下 = 90°"一致。
-- `GradientStops.Insert` 的位置：页面文字说百分比，示例用 0.25。用 0–1，插入后读回确认。
-- `MsoEditingType` 的数值：页面只给名称。卡片沿用 0 自动、1 角部、2 平滑、3 对称，用前 `get` 读一个已有顶点确认。
-- `AddTriggerEffect` 的 `bookmark` 参数：页面只写"书签"，没有说明格式。
-- 艺术效果子元素的属性（如 `artisticBlur` 的半径属性名）：规范页没列，示例只有线条图、锐化、色温、饱和度、亮度对比度。
-- 装饰性标记的扩展 URI：规范页没有。
+- `a:lin/@ang` 的方向：python-pptx 页说逆时针，ECMA 中文译本说顺时针。LibreOffice 渲染：`5400000` 是从上到下，`2700000` 是左上到右下，也就是在屏幕坐标里顺时针。和 PowerPoint 界面的"线性向下 = 90°"一致；测试稿第 1、14 页在 PowerPoint 里的方向也一样。
+- `MsoEditingType` 的数值：页面只给名称。卡片沿用 0 自动、1 角部、2 平滑、3 对称；实测只确认了折线顶点读回 0（`shapes.md`）。
+- 艺术效果子元素的属性：规范页没列。实测 `artisticBlur` 是 `radius`，背景删除是 `t` / `b` / `l` / `r`；其他效果在 PowerPoint 里加一次再存出来看。
+
+已经实测解决的：`GradientStops.Insert` 的位置是 0–1（不是百分比），新光圈排在最后；`AddTriggerEffect` 的 `bookmark` 参数是书签名字符串；装饰性标记的扩展是 `<a:ext uri="{C183D7F6-B498-43B3-948B-1728B52AA6E4}"><adec:decorative val="1"/></a:ext>`。

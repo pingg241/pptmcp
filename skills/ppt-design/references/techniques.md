@@ -143,19 +143,13 @@
 
 ## 还没在真机上核实的
 
-这些来自文档或社区，各文件里标了 [需实测]。第一次用时 `get` 读回、`render_slide` 或 `preview_animation` 确认；结果和这里写的不一样，以真机为准，并修正对应文件。
+参考文件里的大部分 `com_invoke` 配方在 PowerPoint（Microsoft 365，2026-12）上跑过，写着"实测"的就是跑过的，范围见 `sources.md`。下面这些没跑，各文件里标了 [需实测]；第一次用时 `get` 读回、`render_slide` 或 `preview_animation` 确认，结果不一样以真机为准并修正对应文件。
 
-- 墨迹重播动画没有公开编号，只能从 UI 样本读出 `EffectType` 再套用（`pro-features.md`）。
-- 书签触发动画、按钮触发媒体播放的 `AddTriggerEffect` 调用（`media.md`、`interaction.md`）。
-- `ExportAsFixedFormat` 导出备注页 PDF 在后期绑定下的参数传递（`delivery.md`）。
-- `CreateVideo` 的 2160（4K）分辨率和质量上限；动画 GIF 的质量、透明背景参数没有对象模型入口。
-- 媒体 `StartPoint`、`EndPoint`、书签位置的单位（推断为毫秒）；`Volume` 的范围。
-- 对视频和图片设 `AutoShapeType`（换形状）、对视频用 `Crop`。
-- `Font2.BaselineOffset` 的单位、`Highlight` 的写入和清除。
-- `Shape.Locked` 只在 Windows Microsoft 365 上有；锁定后能否用对象模型移动。
-- 改 `PageSetup` 尺寸时内容是否自动缩放（先定尺寸再建稿可以绕开）。
-- `GridDistance`、`SnapToGrid` 的实际效果；智能参考线没有对象模型。
-- 艺术效果 `EffectParameters` 各项的名称和范围（先读 `.Name`）。
-- 缩放定位（Zoom）、素材库、Cameo、插入字幕、草绘线条、线条渐变、压缩图片、打包成 CD、兼容性检查器、辅助功能检查器结果：判断为没有对象模型，只能在 UI 里做。
+- 墨迹：没有样本。重播动画没有公开编号，只能从 UI 样本读出 `EffectType` 再套用（`pro-features.md`）。
+- `CreateVideo` 的 2160（4K）分辨率和质量上限（720p 实测过）；动画 GIF 的质量、透明背景参数没有对象模型入口。
+- 放映中的行为：展台模式下单击不翻页、版式上的动作按钮是否每页生效、平滑切换翻牌（`RotationY` 0 → 180）的插值方向。设置都能写入读回，效果要请用户放一遍。
+- 从别的版式复制占位符（要用剪贴板，`masters.md`）、地图图表、网页版和 Mac 的表现、3D 模型在旧版里的回退图。
+
+只能在界面里做（`members` 里确认没有接口，或判断为没有）：缩放定位（Zoom）、素材库、Cameo、插入字幕、草绘线条、线条渐变、压缩图片、打包成 CD、兼容性检查器、辅助功能检查器结果和阅读顺序窗格、智能参考线。
 
 研究时没能读到的来源：知乎、站酷、Behance 和国内 PPT 大赛作品页（抓取受限），国内拆解文章大多只给定性描述。风格配方里的效果数值是经验起点，不是从作品里量出来的。

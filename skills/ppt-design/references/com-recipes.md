@@ -27,14 +27,15 @@
 | 要传 | 写法 | 例子 |
 |---|---|---|
 | 数字、字符串、布尔 | JSON 字面量 | `AddShape(5, 60, 120, 300, 180)` |
-| 跳过可选参数 | `null` | `ExportAsFixedFormat("D:\\a.pdf", 2, 1, 0, 1, 5, 0, null, 1)` |
+| 跳过可选参数 | `null` | `Shapes.AddOLEObject(60, 120, 300, 180, null, "D:\\q3.xlsx", false, null, null, null, true)` |
 | 对象（形状、版式） | `"=路径"` 字符串 | `AddEffect("=Slides(3).Shapes(\"car\")", 149, 0, 3)` |
 | 以 `=` 开头的普通文字 | `"=="` 转义 | `"==A+B"` 传字面的 `=A+B` |
-| 数组 | JSON 数组 | `Shapes.Range(["A", "B"]).MergeShapes(1)` |
+| 数组 | JSON 数组；全是整数时按 Long 数组传 | `Shapes.Range(["A", "B"])`、`NamedSlideShows.Add("详情", [258, 259])` |
 | 点坐标（二维数组） | 等长数字数组的数组 | `Shapes.AddPolyline([[0,0],[120,0],[60,90],[0,0]])` |
 
 - **三态布尔用 -1 / 0**（`msoTrue` = -1），不是 `true` / `false`：`Decorative`、`Visible`、`Smallcaps`、`AdvanceOnTime` 都是。
-- **枚举传数字**：`MergeShapes(4)`，不传名字。数值没把握时，先在 UI 里设好一个样本再 `get` 读出来。
+- **枚举传数字**：`MergeShapes(4, "=Slides(3).Shapes(\"底板\")")`，不传名字。数值没把握时，先在 UI 里设好一个样本再 `get` 读出来。
+- **对象类型的可选参数别省**：后期绑定下省掉它们常报类型不匹配。实测：`MergeShapes` 不给主形状就报错；`ExportAsFixedFormat` 怎么传都报错，改用 `export_presentation`。遇到 "type mismatch" 先补齐这类参数。
 - 路径里的字符串用转义的双引号：`Shapes(\"Title 1\")`。Windows 路径写双反斜杠，在 JSON 里就是 `\\\\`。
 - **路径里不能嵌套表达式**：`Shapes(Shapes.Count)` 不行。先 `get Slides(2).Shapes.Count` 拿到数字，再用数字。新加的形状排在最后。
 
@@ -51,13 +52,15 @@
 
 ### UI 设一次，读回来
 
-文档没写清的数值（变形字编号、艺术效果参数名、墨迹动画编号、某种渐变的停止点）最可靠的办法：请用户在 UI 里设好一个样本，或打开一份已有的样本稿，`get` 读出数值，再在别处 `set` 或 `AddEffect`。
+文档没写清的数值（变形字编号、墨迹动画编号、某种渐变的停止点）最可靠的办法：请用户在 UI 里设好一个样本，或打开一份已有的样本稿，`get` 读出数值，再在别处 `set` 或 `AddEffect`。
 
 ```json
 {"tool": "com_invoke", "path": "Slides(4).Shapes(\"Sample\").TextFrame2.WarpFormat"}
 {"tool": "com_invoke", "path": "Slides(4).TimeLine.MainSequence(1).EffectType"}
-{"tool": "com_invoke", "path": "Slides(4).Shapes(\"Photo\").Fill.PictureEffects(1).EffectParameters(1).Name"}
+{"tool": "com_invoke", "path": "Slides(4).Shapes(\"Photo\").Fill.PictureEffects(1).Type"}
 ```
+
+图片艺术效果的参数**只能按名字取**，`EffectParameters(1)` 这种数字索引一律报"索引超出"（实测）。27 种效果的参数名见 `pictures.md` 第 5 节。
 
 ## 不要碰的和会被拦的
 
@@ -97,6 +100,8 @@
 | 报错 | 多半是 |
 |---|---|
 | 某个对象为 null | 路径里的名字不存在（形状名大小写、空格），或者索引超出 |
+| 不允许进入指定汇编中的索引 | 集合只认名字不认序号（如 `EffectParameters`），或名字拼错（参数名里可能有空格：`"Grain Size"`） |
+| expected 1D array of Integers, or Longs | 数组里混了非整数；SlideID 之类的列表只写整数 |
 | 参数个数或类型不对 | 枚举传了名字；三态布尔传了 true；漏了必填参数（用 `null` 占可选位） |
 | 438 不支持该属性或方法 | 版本没有这个成员（如 `Locked` 只在 Microsoft 365 Windows 上有）、对象类型不对（对图片设了只对自选图形有效的属性） |
 | 值超出范围 | 读一下当前值和 UI 上的范围；有的属性单位和 UI 不同 |
