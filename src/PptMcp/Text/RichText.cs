@@ -28,6 +28,12 @@ internal static partial class RichText
         range.Text = doc.Text;
         ResetStyles(range, doc, baseline);
         applyBaseStyle?.Invoke();
+        if (doc.Text.Length == 0)
+        {
+            // 空文字没有段落可取（Paragraphs[1] 会报索引超出），比如表格里的空单元格
+            return;
+        }
+
         ApplyParagraphs(range, doc, isPlaceholder);
 
         foreach (var run in doc.Runs)

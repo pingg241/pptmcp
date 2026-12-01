@@ -65,7 +65,10 @@ internal sealed partial class AnimationTimeline
                 continue;
             }
 
-            var trigger = Ppt.Try(() => sequence[1].Timing.TriggerShape);
+            var timing = sequence[1].Timing;
+            var trigger = Ppt.Try(() => timing.TriggerShape);
+            var source = trigger == null ? "(unknown shape)" : $"#{trigger.Id} '{trigger.Name}'";
+            var bookmark = Ppt.Try(() => timing.TriggerType) == MsoAnimTriggerType.msoAnimTriggerOnMediaBookmark ? Ppt.Try(() => timing.TriggerBookmark) : null;
             var effects = new List<string>();
             for (var k = 1; k <= sequence.Count; k++)
             {
@@ -74,7 +77,8 @@ internal sealed partial class AnimationTimeline
                 effects.Add($"{target} {info.Describe()}");
             }
 
-            list.Add(new { whenClicked = trigger == null ? "(unknown shape)" : $"#{trigger.Id} '{trigger.Name}'", effects });
+            // 媒体书签触发：播放到书签时自动开始，不是单击
+            list.Add(bookmark != null ? new { whenBookmark = $"'{bookmark}' in {source}", effects } : (object)new { whenClicked = source, effects });
         }
 
         return list;

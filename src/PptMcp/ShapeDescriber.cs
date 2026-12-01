@@ -1,10 +1,11 @@
 using PptMcp.Builders;
+using PptMcp.Com;
 using PptMcp.Gvml;
 using PptMcp.Text;
 
 namespace PptMcp;
 
-/// <summary>形状的描述（get_slide 等返回给模型的内容）：位置、填充、动作、文字、表格、图表、SmartArt 和组合里的子形状。</summary>
+/// <summary>形状的描述（get_slide 等返回给模型的内容）：位置、填充、动作、链接的源文件、文字、表格、图表、SmartArt 和组合里的子形状。</summary>
 internal static class ShapeDescriber
 {
     private const int MaxTableRows = 10;
@@ -16,6 +17,7 @@ internal static class ShapeDescriber
         var hasTable = Ppt.IsTrue(shape.HasTable);
         var hasChart = Ppt.IsTrue(shape.HasChart);
         var hasSmartArt = Ppt.IsTrue(shape.HasSmartArt);
+        var source = LinkedSource.Of(shape);
         var info = new ShapeInfo
         {
             Id = shape.Id,
@@ -32,6 +34,11 @@ internal static class ShapeDescriber
             Fill = hasTable || hasChart || hasSmartArt || type == MsoShapeType.msoGroup ? null : Fills.Describe(shape.Fill),
             Link = ClickActions.Describe(shape),
             HoverLink = ClickActions.Describe(shape, PpMouseActivation.ppMouseOver),
+            Source = source,
+            SourceMissing = source != null && LinkedSource.IsMissing(source) ? true : null,
+            AltText = Ppt.Truncate(Ppt.Try(() => shape.AlternativeText) is { Length: > 0 } alt ? alt : null),
+            // Decorative 是 2019 之后加的成员，旧版互操作程序集里没有，按名字取
+            Decorative = Ppt.Try(() => (int)Late.Get(shape, "Decorative")) == (int)MsoTriState.msoTrue ? true : null,
         };
 
         if (hasSmartArt)

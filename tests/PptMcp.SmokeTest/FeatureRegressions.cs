@@ -132,6 +132,8 @@ internal static class FeatureRegressions
             await Call("update_table", new() { ["slide"] = 4, ["shapeId"] = table, ["tableStyle"] = "not-a-guid", ["addRows"] = 1 }, error: true, expect: "Invalid table style");
             check((await Read("Slides(4).Shapes(3).Table.Rows.Count")).GetInt32() == 2, "tables: invalid style does not mutate row count");
             await Call("update_table", new() { ["slide"] = 4, ["shapeId"] = table, ["tableStyle"] = "{00000000-0000-0000-0000-000000000001}" }, error: true);
+            var blankCells = await Call("add_table", new() { ["slide"] = 4, ["left"] = 600, ["top"] = 360, ["width"] = 300, ["height"] = 90, ["rows"] = J(new[] { new[] { "A", "" }, new[] { "", "" } }), ["fontSize"] = 14 });
+            check(blankCells.Contains("\"cells\":[[\"A\",\"\"],[\"\",\"\"]]"), "tables: empty cells are allowed");
 
             await Call("build_slide", new()
             {

@@ -32,8 +32,8 @@ pi mcp add pptmcp -- E:\pptmcp\publish\PptMcp.exe
 
 | 分组 | 工具 |
 |---|---|
-| 文稿 | `list_presentations` `open_presentation` `create_presentation`（模板 / 宽高比） `save_presentation`（可嵌入字体，并核对实际嵌进去了哪些） `export_presentation`（pdf/png） `close_presentation` `find_replace` `manage_sections` `insert_slides_from_file` `slideshow` |
-| 幻灯片 | `get_deck_outline` `list_layouts` `add_slide` `update_slide`（版式 / 背景 / 切换 / 隐藏 / 页脚 / 页码） `get_slide` `delete_slide` `duplicate_slide` `move_slide` `set_notes` |
+| 文稿 | `list_presentations` `open_presentation` `create_presentation`（模板 / 宽高比） `save_presentation`（可嵌入字体，并核对实际嵌进去了哪些） `export_presentation`（pdf：幻灯片、备注页、讲义或大纲，可带上隐藏页；png） `close_presentation` `find_replace` `manage_sections` `insert_slides_from_file` `slideshow` |
+| 幻灯片 | `get_deck_outline` `list_layouts` `add_slide` `update_slide`（版式 / 背景 / 切换 / 隐藏 / 页脚 / 页码） `get_slide`（含替代文字、装饰标记、链接对象的源文件） `delete_slide` `duplicate_slide` `move_slide` `set_notes` |
 | 整页构建 | `build_slide`：一次调用创建（或 `clear` 后重建）整页，含标题、正文、任意元素（支持 `softEdge` 柔化边缘、`shadow`、`rotation`、`adjustments`、`link` 点击跳转、`hoverLink` 悬停跳转、`tableStyle` 极简表格、多步 `animations` 数组）、备注、背景、切换，并返回检查结果 |
 | 形状 | `add_textbox` `add_shape` `add_image` `add_media` `add_table` `update_table` `update_shape` `set_text` `arrange_shapes`（对齐 / 分布 / 组合 / 取消组合） `duplicate_shape` `delete_shape` |
 | 图表 | `add_chart` `update_chart`：柱形 / 条形 / 折线 / 饼图 / 圆环 / 面积 / 散点 / 雷达 / 气泡，新式的瀑布图（`totals` 标出汇总柱）、漏斗图、树状图和旭日图（类别写成 `亚洲 > 中国` 这样的路径）、直方图、箱形图、排列图；组合图、次坐标轴、系列颜色和单点颜色、数据标签及其数字格式、网格线和数值轴的开关、柱间距、坐标轴标题 |
@@ -41,7 +41,7 @@ pi mcp add pptmcp -- E:\pptmcp\publish\PptMcp.exe
 | 动画 | `add_animation` `remove_animation`：文字可按段落出现，图表可按系列 / 类别 / 元素逐步出现（`animateBy`），支持 `stagger` 微错落级联延迟、`dx`/`dy` 精确磅值位移路径、`scale` 缩放倍率、`triggerShapeId` 页内交互点击触发序列（整个对象或段落；不与图表 category/series 分步组合）、`moveTo` 所在序列内排序；读取与删除使用主序列、交互序列依次排列的全局动画 index；页面切换（含平滑 `morph` / `morphWords` / `morphChars`）在 `update_slide` / `build_slide` 里设置。`preview_animation`：模型看不了动画，用它读"分镜"——逐次点击的文字时间线、Morph 配对、开场时隐藏的内容、问题提示，加上每一步结束时的关键帧图 |
 | 主题 | `get_theme` `set_theme`（内置主题 / .thmx 文件，覆盖主题色和字体；东亚字体连同主题里按简体、繁体、日文、韩文单独指定的字体一起改） |
 | 母版点缀 | `decorate_master`：在母版（每页都有）或某个版式上加点缀（文字、形状、线条、图片）、设背景（含原生图案纹理、多色标线性与径向渐变），版式上可关掉母版的点缀；点缀以 `Decor `（或跨页平滑的 `!!Decor `）开头命名，`clear` 只删这些，模板自带的形状不动 |
-| 视觉 | `render_slide`（返回 PNG） `check_slide`（溢出 / 越界 / 重叠 / 文字压住图表刻度或母版细线 / 文字被叠在上面的图片或色块挡住 / 空占位符 / 小字号；重叠按动画时间线判断，从不同时出现的形状不算。每条带严重程度：warning 必须改，motion 是动画时间线上要放一遍看的问题，info 只是提示） `get_selection`（用户在 PowerPoint 里选中的内容） `score_design`（分三部分：errors 定位溢出、遮挡、低对比、小字等问题；motion 列出需用 preview_animation 核对的动画；deck 和 slides[].items 给出有关形状、色彩、文字、空间与重复布局的观察。每项含 why 和可选 shapes，按用途和渲染结果判断。不输出审美分数、扣分或 A–D 等级；status 为 needs fixes 或 reviewed，仅表示是否检出 errors，不能证明内容正确或审美合格） |
+| 视觉 | `render_slide`（返回 PNG） `check_slide`（溢出 / 越界 / 重叠 / 文字压住图表刻度或母版细线 / 文字被叠在上面的图片或色块挡住 / 空占位符 / 小字号 / 链接的源文件不存在；重叠按动画时间线判断，从不同时出现的形状不算。每条带严重程度：warning 必须改，motion 是动画时间线上要放一遍看的问题，info 只是提示） `get_selection`（用户在 PowerPoint 里选中的内容） `score_design`（分三部分：errors 定位溢出、遮挡、低对比、小字等问题；motion 列出需用 preview_animation 核对的动画；deck 和 slides[].items 给出有关形状、色彩、文字、空间与重复布局的观察。每项含 why 和可选 shapes，按用途和渲染结果判断。不输出审美分数、扣分或 A–D 等级；status 为 needs fixes 或 reviewed，仅表示是否检出 errors，不能证明内容正确或审美合格） |
 | 生图 | `generate_images`：调用本机装好并登录的 Codex CLI（OpenAI 的 `codex`）里的生图模型，一次最多 8 张、并行生成，期间报进度。可以按版位比例出图、出透明底的抠图、拿一张现有图片改（淡化成背景、改色、扩幅、抠图）；一句 `style` 加到每张图上，保证成套。没装 codex 时报错并说明怎么装 |
 | 兜底 | `com_invoke`：按路径读写 / 调用任意对象模型成员，或列出某个对象的成员 |
 
@@ -71,7 +71,7 @@ pi mcp add pptmcp -- E:\pptmcp\publish\PptMcp.exe
 
 ### com_invoke
 
-路径写法同 VBA，例如 `Slides(2).Shapes("标题 1").TextFrame.TextRange.Font.Size`；以 `Application` 开头时从应用对象出发，否则从文稿出发。`action` 为 `get` / `set` / `members`；路径里的方法在 `get` 时被调用（如 `Slides(1).Shapes.AddShape(1, 10, 10, 50, 50)`）。参数值写 JSON：`"=Slides(1)"` 表示引用另一个对象（`"=="` 开头转义为字面的 `=`），`null` 跳过可选参数，数组按数组传（如 `Shapes.Range(["A","B"])`），等长数字数组组成的数组转成二维点数组（如 `Shapes.AddPolyline([[0,0],[120,0],[60,90],[0,0]])`）。写法、读回法和常用枚举见 `skills/ppt-design/references/com-recipes.md`。
+路径写法同 VBA，例如 `Slides(2).Shapes("标题 1").TextFrame.TextRange.Font.Size`；以 `Application` 开头时从应用对象出发，否则从文稿出发。`action` 为 `get` / `set` / `members`；路径里的方法在 `get` 时被调用（如 `Slides(1).Shapes.AddShape(1, 10, 10, 50, 50)`）。参数值写 JSON：`"=Slides(1)"` 表示引用另一个对象（`"=="` 开头转义为字面的 `=`），`null` 跳过可选参数，数组按数组传（如 `Shapes.Range(["A","B"])`），等长数字数组组成的数组转成二维点数组（如 `Shapes.AddPolyline([[0,0],[120,0],[60,90],[0,0]])`），全是整数的数组转成 Long 数组（如 `NamedSlideShows.Add("精简版", [256, 258])`，要 `Long()` 的参数不收 VARIANT 数组）。写法、读回法和常用枚举见 `skills/ppt-design/references/com-recipes.md`。
 
 出于安全考虑，`Run`、`VBE`、`VBProject`、`Quit`、`FollowHyperlink`、`COMAddIns` 等成员默认被拦截；确实需要时给服务器设置环境变量 `PPTMCP_ALLOW_UNSAFE_COM=1`。
 
@@ -190,4 +190,4 @@ dotnet run --project tools/ChartTemplates
 
 PowerPoint 正在运行时不会执行（它要自己启动一个 PowerPoint，用完退出）。每种图表单独建一份文稿插入、另存副本后取出部件，写到 `src/PptMcp/Resources/chart-templates.zip`，重新编译服务器即生效。换了 Office 版本、想让默认外观跟着新版本走时才需要。
 
-新增能力的回归覆盖：延迟链接更换与取消、分组后保存重开、交互动画读取与删除、段落错峰、参数组合失败不留残留、页脚可读性、跨行 Markdown 转义、表格样式失败和渐变色标。延迟链接用文稿标签记录最早待解析目标，普通加页不扫描所有形状；目标出现时才解析，导入或打开已有文稿时重建待解析状态。
+新增能力的回归覆盖：延迟链接更换与取消、分组后保存重开、交互动画读取与删除、段落错峰、参数组合失败不留残留、页脚可读性、跨行 Markdown 转义、表格样式失败和渐变色标；以及 `ppt-design` 配方：自定义放映、按名字取艺术效果参数、备注页和讲义 PDF（含隐藏页）、链接源丢失的报告和修复、替代文字和装饰标记、媒体书签触发、带空单元格的表格。延迟链接用文稿标签记录最早待解析目标，普通加页不扫描所有形状；目标出现时才解析，导入或打开已有文稿时重建待解析状态。

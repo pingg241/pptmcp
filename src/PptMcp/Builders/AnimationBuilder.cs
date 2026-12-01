@@ -337,6 +337,7 @@ internal static class AnimationBuilder
                     effect = Ppt.TrimPrefix(effect.EffectType.ToString(), "msoAnimEffect"),
                     exit = Ppt.IsTrue(effect.Exit) ? true : (bool?)null,
                     trigger = Ppt.TrimPrefix(trigger.ToString(), "msoAnimTrigger"),
+                    bookmark = trigger == MsoAnimTriggerType.msoAnimTriggerOnMediaBookmark ? Ppt.Try(() => timing.TriggerBookmark) : null,
                     step,
                     duration = Ppt.Round(timing.Duration),
                     delay = delay > 0 ? Ppt.Round(delay) : (float?)null,
