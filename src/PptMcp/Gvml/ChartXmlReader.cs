@@ -61,6 +61,7 @@ internal sealed class ChartXmlReader(Presentation presentation, Slide slide) : I
 
     /// <summary>
     /// COM 把交互序列里的 WithPrevious / AfterPrevious 也读成 OnShapeClick；以保存的 nodeType 为准。
+    /// 单击的效果 nodeType 都是 clickEffect，序列由媒体书签触发（cond evt="onMediaBookmark"）时是书签触发。
     /// 按非空交互序列、序列内效果顺序排列。与图表和预览共用同一次副本，不额外保存。
     /// </summary>
     public MsoAnimTriggerType? InteractiveTrigger(int sequence, int effect)
@@ -70,14 +71,20 @@ internal sealed class ChartXmlReader(Presentation presentation, Slide slide) : I
             Open();
             _interactiveTriggers = _slide!.Descendants(OpenXml.P + "cTn")
                 .Where(n => (string?)n.Attribute("nodeType") == "interactiveSeq")
-                .Select(n => n.Descendants(OpenXml.P + "cTn")
-                    .Where(e => e.Attribute("presetClass") != null)
-                    .Select(e => (string?)e.Attribute("nodeType") switch
-                    {
-                        "withEffect" => MsoAnimTriggerType.msoAnimTriggerWithPrevious,
-                        "afterEffect" => MsoAnimTriggerType.msoAnimTriggerAfterPrevious,
-                        _ => MsoAnimTriggerType.msoAnimTriggerOnShapeClick,
-                    }).ToList())
+                .Select(n =>
+                {
+                    var click = n.Elements(OpenXml.P + "stCondLst").Elements(OpenXml.P + "cond").Any(c => (string?)c.Attribute("evt") == "onMediaBookmark")
+                        ? MsoAnimTriggerType.msoAnimTriggerOnMediaBookmark
+                        : MsoAnimTriggerType.msoAnimTriggerOnShapeClick;
+                    return n.Descendants(OpenXml.P + "cTn")
+                        .Where(e => e.Attribute("presetClass") != null)
+                        .Select(e => (string?)e.Attribute("nodeType") switch
+                        {
+                            "withEffect" => MsoAnimTriggerType.msoAnimTriggerWithPrevious,
+                            "afterEffect" => MsoAnimTriggerType.msoAnimTriggerAfterPrevious,
+                            _ => click,
+                        }).ToList();
+                })
                 .Where(e => e.Count > 0).ToList();
         }
 

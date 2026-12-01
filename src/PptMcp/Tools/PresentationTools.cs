@@ -164,11 +164,14 @@ public sealed class PresentationTools(PowerPointSession ppt)
     }
 
     [McpServerTool(Name = "export_presentation")]
-    [Description("Export a copy without changing the presentation: 'pdf' writes one PDF file; 'png' writes slide01.png, slide02.png… into the target folder.")]
+    [Description("Export a copy without changing the presentation: 'pdf' writes one PDF file (slides, notes pages, handouts or outline); " +
+        "'png' writes slide01.png, slide02.png… into the target folder.")]
     public Task<string> ExportPresentation(
         [Description("Absolute path: the .pdf file for pdf, or a folder for png.")] string path,
         [Description("pdf | png")] string format = "pdf",
         [Description("PNG scale; 1 = one pixel per point (960x540 for 16:9).")] float scale = 2f,
+        [Description("PDF content: " + PdfContent.Values + " (handoutsN = N slides per page).")] string content = "slides",
+        [Description("PDF: include hidden slides.")] bool includeHidden = false,
         [Description(Params.Presentation)] string? presentation = null,
         CancellationToken cancellationToken = default)
     {
@@ -178,10 +181,11 @@ public sealed class PresentationTools(PowerPointSession ppt)
             switch (format.ToLowerInvariant())
             {
                 case "pdf":
+                    var output = PdfContent.Parse(content);
                     EnsureWritable(fullPath);
                     Directory.CreateDirectory(Path.GetDirectoryName(fullPath)!);
-                    p.ExportAsFixedFormat(fullPath, PpFixedFormatType.ppFixedFormatTypePDF, PpFixedFormatIntent.ppFixedFormatIntentPrint);
-                    return $"Exported PDF to {fullPath}";
+                    PdfContent.Export(p, fullPath, output, includeHidden);
+                    return $"Exported PDF ({content}) to {fullPath}";
 
                 case "png":
                     Directory.CreateDirectory(fullPath);

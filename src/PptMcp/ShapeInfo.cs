@@ -16,6 +16,10 @@ internal sealed class ShapeInfo
     public string? Fill { get; init; }
     public string? Link { get; init; }
     public string? HoverLink { get; init; }
+    public string? Source { get; init; }
+    public bool? SourceMissing { get; init; }
+    public string? AltText { get; init; }
+    public bool? Decorative { get; init; }
     public string? Text { get; set; }
     public FontInfo? Font { get; set; }
     public TableInfo? Table { get; set; }

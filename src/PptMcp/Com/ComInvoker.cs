@@ -69,7 +69,8 @@ internal sealed partial class ComInvoker(Application app, Func<Presentation> pre
             Invoke(target, last.Name, BindingFlags.PutRefDispProperty, args);
         }
 
-        return Describe(Ppt.Try(() => Walk(root, segments)));
+        // 只读回刚设置的属性：重走整条路径会把路径里的方法（如 Shapes.AddShape(...)、PictureEffects.Insert(...)）再调用一次
+        return Describe(Ppt.Try(() => GetMember(target, last)));
     }
 
     public object Members(string path)
@@ -215,7 +216,7 @@ internal sealed partial class ComInvoker(Application app, Func<Presentation> pre
         JsonValueKind.True => true,
         JsonValueKind.False => false,
         JsonValueKind.Null => Missing.Value,
-        JsonValueKind.Array => element.EnumerateArray().Select(Convert).ToArray(),
+        JsonValueKind.Array => ComArrays.Typed(element) ?? (object)element.EnumerateArray().Select(Convert).ToArray(),
         _ => throw new McpException($"Unsupported argument {element.GetRawText()}; use numbers, strings, booleans, null or arrays."),
     };
 

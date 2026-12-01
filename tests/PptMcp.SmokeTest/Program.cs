@@ -87,6 +87,7 @@ void Check(bool condition, string what)
 if (args.Contains("--regressions"))
 {
     await FeatureRegressions.Run(Call, Check, outDir);
+    await RecipeRegressions.Run(Call, Check, outDir);
     Console.WriteLine(failures == 0 ? "ALL REGRESSIONS PASSED" : $"{failures} FAILURE(S)");
     return failures == 0 ? 0 : 1;
 }
@@ -378,6 +379,15 @@ await Call("com_invoke", new() { ["path"] = "Slides.Count" }, expect: "\"result\
 await Call("com_invoke", new() { ["path"] = "Application.Version" }, expect: "16.");
 await Call("com_invoke", new() { ["path"] = "Slides(3).Shapes(1).TextFrame2.TextRange.Font.Size", ["action"] = "set", ["value"] = J(40) }, expect: "\"result\":40");
 await Call("com_invoke", new() { ["path"] = "Slides(1).Shapes(\"Title 1\").Name" }, expect: "Title 1");
+// set 路径里的方法只调用一次（读回时不再重走整条路径）
+var shapesBefore = JsonDocument.Parse(await Call("com_invoke", new() { ["path"] = "Slides(5).Shapes.Count" })).RootElement.GetProperty("result").GetInt32();
+await Call("com_invoke", new() { ["path"] = "Slides(5).Shapes.AddShape(1,0,0,10,10).Name", ["action"] = "set", ["value"] = J("只加一次") }, expect: "只加一次");
+await Call("com_invoke", new() { ["path"] = "Slides(5).Shapes.Count" }, expect: $"\"result\":{shapesBefore + 1}");
+await Call("com_invoke", new() { ["path"] = "Slides(5).Shapes(\"只加一次\").Delete()" });
+// 等长数字数组组成的数组按二维点阵传给 AddPolyline；首尾同点时闭合，闭合点不另算顶点
+await Call("com_invoke", new() { ["path"] = "Slides(5).Shapes.AddPolyline([[0,0],[40,0],[20,30],[0,0]]).Name", ["action"] = "set", ["value"] = J("折线") }, expect: "折线");
+await Call("com_invoke", new() { ["path"] = "Slides(5).Shapes(\"折线\").Nodes.Count" }, expect: "\"result\":3");
+await Call("com_invoke", new() { ["path"] = "Slides(5).Shapes(\"折线\").Delete()" });
 await Call("com_invoke", new() { ["path"] = "Slides(2)", ["action"] = "members" }, expect: "SlideIndex", quiet: true);
 await Call("com_invoke", new() { ["path"] = "Slides(2).CustomLayout", ["action"] = "set", ["value"] = J("=SlideMaster.CustomLayouts(2)") }, expect: "CustomLayout");
 await Call("com_invoke", new() { ["path"] = "Application.Quit" }, expectError: true, expect: "blocked");
@@ -774,6 +784,7 @@ await Call("close_presentation", new() { ["save"] = false, ["presentation"] = "�
 await Call("close_presentation", new() { ["save"] = false, ["presentation"] = "smoke.pptx" }, expect: "Closed smoke.pptx");
 
 await FeatureRegressions.Run(Call, Check, outDir);
+await RecipeRegressions.Run(Call, Check, outDir);
 
 // 图表数据编辑会拉起后台 Excel，结束后不应残留（进程数不比开始时多）
 // 后台 Excel 由 PowerPoint 管理，文稿关闭后会自行退出，给它一点时间

@@ -49,6 +49,13 @@ internal static class SlideChecker
                     $"Empty {Ppt.PlaceholderTypeName(shape.PlaceholderFormat.Type)} placeholder '{shape.Name}' shows prompt text while editing; fill it or delete it."));
             }
 
+            if (LinkedSource.Of(shape) is { } source && LinkedSource.IsMissing(source))
+            {
+                issues.Add(new("warning", [id],
+                    $"'{shape.Name}' is linked to {source}, which is missing; it shows stale data and cannot update. " +
+                    "Set LinkFormat.SourceFullName to the moved file (keep any !sheet!range suffix), or LinkFormat.BreakLink() to keep it as a picture."));
+            }
+
             if (hasText)
             {
                 CheckText(shape, slideWidth, slideHeight, issues);
