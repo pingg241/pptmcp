@@ -175,10 +175,13 @@ public sealed class ElementSpec
     [Description("smartart: layout id suffix (e.g. 'default', 'process1', 'cycle2', 'hierarchy1'), full id, or name from list_smartart_layouts.")]
     public string? SmartArtLayout { get; init; }
 
-    [Description("Optional animation for this element.")]
+    [Description("When this element appears or changes during the talk. Examples: {effect:'Fade', animateBy:'paragraph'} list items one per click; " +
+        "{effect:'Wipe', direction:'bottom', animateBy:'category', animateBackground:false} a column chart bar by bar; " +
+        "{effect:'Fade', trigger:'afterPrevious'} a caption right after the previous step; {effect:'Zoom', trigger:'withPrevious'} a big number as the slide opens. " +
+        "Elements animate in array order, so list them in speaking order. Omit for what is visible when the slide opens.")]
     public AnimationSpec? Animation { get; init; }
 
-    [Description("Optional multiple animations for this element (e.g. an entrance followed by an emphasis, exit, or trigger animation).")]
+    [Description("Several animations for this element, played in order (e.g. an entrance, then a GrowShrink emphasis on a later click, a motion path, or an exit).")]
     public AnimationSpec[]? Animations { get; init; }
 }
 
@@ -214,7 +217,7 @@ public sealed class AnimationSpec
     [Description(EffectDescription)]
     public required string Effect { get; init; }
 
-    [Description("onClick (default) | withPrevious | afterPrevious")]
+    [Description("onClick (default: one presenter click per step) | withPrevious (together with the previous step; on the first step, as soon as the slide opens) | afterPrevious (automatically when the previous step ends)")]
     public string? Trigger { get; init; }
 
     [Description("Direction for directional effects: left, right, up, down, top, bottom, in, out, horizontal, vertical…")]

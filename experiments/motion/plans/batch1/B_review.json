@@ -1,0 +1,1303 @@
+[
+ {
+  "tool": "create_presentation",
+  "aspectRatio": "16:9"
+ },
+ {
+  "tool": "list_layouts"
+ },
+ {
+  "tool": "set_theme",
+  "colors": {
+   "dark1": "#1A1A1A",
+   "light1": "#FFFFFF",
+   "dark2": "#5E6670",
+   "light2": "#E6E8EB",
+   "accent1": "#1F5FBF",
+   "accent2": "#3D4550",
+   "accent3": "#9AA1AA",
+   "accent4": "#C9CED4",
+   "accent5": "#C2410C",
+   "accent6": "#6E7781"
+  },
+  "fonts": {
+   "majorLatin": "Bahnschrift",
+   "majorEastAsian": "微软雅黑",
+   "minorLatin": "等线",
+   "minorEastAsian": "等线"
+  }
+ },
+ {
+  "tool": "com_invoke",
+  "path": "SlideMaster.Shapes.Placeholders(1).Left",
+  "action": "set",
+  "value": 204
+ },
+ {
+  "tool": "com_invoke",
+  "path": "SlideMaster.Shapes.Placeholders(1).Top",
+  "action": "set",
+  "value": 40
+ },
+ {
+  "tool": "com_invoke",
+  "path": "SlideMaster.Shapes.Placeholders(1).Width",
+  "action": "set",
+  "value": 696
+ },
+ {
+  "tool": "com_invoke",
+  "path": "SlideMaster.Shapes.Placeholders(1).Height",
+  "action": "set",
+  "value": 60
+ },
+ {
+  "tool": "com_invoke",
+  "path": "SlideMaster.Shapes.Placeholders(1).TextFrame2.TextRange.Font.Size",
+  "action": "set",
+  "value": 30
+ },
+ {
+  "tool": "com_invoke",
+  "path": "SlideMaster.Shapes.Placeholders(1).TextFrame2.MarginLeft",
+  "action": "set",
+  "value": 0
+ },
+ {
+  "tool": "com_invoke",
+  "path": "SlideMaster.Shapes.Placeholders(1).TextFrame2.VerticalAnchor",
+  "action": "set",
+  "value": 1
+ },
+ {
+  "tool": "com_invoke",
+  "path": "SlideMaster.Shapes.Placeholders(1).TextFrame2.TextRange.Font.Bold",
+  "action": "set",
+  "value": -1
+ },
+ {
+  "tool": "build_slide",
+  "layout": "7",
+  "transition": "fade",
+  "elements": [
+   {
+    "type": "text",
+    "name": "!!total",
+    "left": 60,
+    "top": 96,
+    "width": 840,
+    "height": 140,
+    "text": "4,860[ 万元]{size=36 color=dark2}",
+    "fontName": "+mj-lt|+mj-ea",
+    "fontSize": 140,
+    "bold": true,
+    "color": "accent1",
+    "lineSpacing": 0.8,
+    "margins": "0",
+    "autoFit": "none",
+    "animation": {
+     "effect": "Fade",
+     "trigger": "withPrevious",
+     "duration": 0.7
+    }
+   },
+   {
+    "type": "text",
+    "name": "cover_title",
+    "left": 60,
+    "top": 270,
+    "width": 840,
+    "height": 56,
+    "text": "Q3 销售复盘",
+    "fontName": "+mj-lt|+mj-ea",
+    "fontSize": 40,
+    "bold": true,
+    "color": "dark1",
+    "margins": "0",
+    "animation": {
+     "effect": "Fade",
+     "trigger": "afterPrevious",
+     "duration": 0.5
+    }
+   },
+   {
+    "type": "text",
+    "name": "cover_sub",
+    "left": 60,
+    "top": 332,
+    "width": 840,
+    "height": 32,
+    "text": "区域、月度和渠道的结果，华北的问题，Q4 的两个重点",
+    "fontSize": 20,
+    "color": "dark2",
+    "margins": "0",
+    "animation": {
+     "effect": "Fade",
+     "trigger": "withPrevious",
+     "duration": 0.5
+    }
+   },
+   {
+    "type": "text",
+    "name": "cover_caption",
+    "left": 60,
+    "top": 476,
+    "width": 400,
+    "height": 22,
+    "text": "管理层例会",
+    "fontSize": 14,
+    "color": "dark2",
+    "margins": "0"
+   }
+  ],
+  "notes": "【开场，不用点击】数字、标题自动依次出现。\n“Q3 我们做了 4,860 万。接下来十五分钟讲四件事：整体完成情况、月度和区域、华北的问题、Q4 怎么打。”"
+ },
+ {
+  "tool": "render_slide",
+  "slide": 1
+ },
+ {
+  "tool": "preview_animation",
+  "slide": 1
+ },
+ {
+  "tool": "duplicate_slide",
+  "slide": 1
+ },
+ {
+  "tool": "remove_animation",
+  "slide": 2
+ },
+ {
+  "tool": "delete_shape",
+  "slide": 2,
+  "shapeName": "cover_title"
+ },
+ {
+  "tool": "delete_shape",
+  "slide": 2,
+  "shapeName": "cover_sub"
+ },
+ {
+  "tool": "delete_shape",
+  "slide": 2,
+  "shapeName": "cover_caption"
+ },
+ {
+  "tool": "update_slide",
+  "slides": "2",
+  "layout": "6"
+ },
+ {
+  "tool": "update_shape",
+  "slide": 2,
+  "shapeName": "!!total",
+  "left": 204,
+  "top": 150,
+  "width": 336,
+  "height": 96
+ },
+ {
+  "tool": "set_text",
+  "slide": 2,
+  "shapeName": "!!total",
+  "text": "4,860[ 万元]{size=28 color=dark2}",
+  "fontSize": 72
+ },
+ {
+  "tool": "build_slide",
+  "slide": 2,
+  "title": "Q3 同比增长 12%，但离目标还差 3%",
+  "elements": [
+   {
+    "type": "text",
+    "name": "total_label",
+    "left": 564,
+    "top": 166,
+    "width": 336,
+    "height": 80,
+    "text": "**Q3 总销售额**\n[7、8、9 月分别 1,480、1,560、1,820 万]{size=18 color=dark2}",
+    "fontSize": 22,
+    "margins": "0",
+    "lineSpacing": 1.25
+   },
+   {
+    "type": "text",
+    "name": "yoy_num",
+    "left": 204,
+    "top": 260,
+    "width": 336,
+    "height": 96,
+    "text": "+12%",
+    "fontName": "+mj-lt|+mj-ea",
+    "fontSize": 72,
+    "bold": true,
+    "color": "dark1",
+    "lineSpacing": 0.8,
+    "margins": "0",
+    "autoFit": "none",
+    "animation": {
+     "effect": "Fade",
+     "duration": 0.4
+    }
+   },
+   {
+    "type": "text",
+    "name": "yoy_label",
+    "left": 564,
+    "top": 276,
+    "width": 336,
+    "height": 80,
+    "text": "**同比增长**\n[按增幅推算，去年 Q3 约 4,340 万]{size=18 color=dark2}",
+    "fontSize": 22,
+    "margins": "0",
+    "lineSpacing": 1.25,
+    "animation": {
+     "effect": "Fade",
+     "trigger": "withPrevious",
+     "duration": 0.4
+    }
+   },
+   {
+    "type": "text",
+    "name": "rate_num",
+    "left": 204,
+    "top": 370,
+    "width": 336,
+    "height": 96,
+    "text": "97%",
+    "fontName": "+mj-lt|+mj-ea",
+    "fontSize": 72,
+    "bold": true,
+    "color": "accent5",
+    "lineSpacing": 0.8,
+    "margins": "0",
+    "autoFit": "none",
+    "animation": {
+     "effect": "Fade",
+     "duration": 0.4
+    }
+   },
+   {
+    "type": "text",
+    "name": "rate_label",
+    "left": 564,
+    "top": 386,
+    "width": 336,
+    "height": 80,
+    "text": "**目标完成率**\n[按完成率推算，目标约 5,010 万，差约 150 万]{size=18 color=dark2}",
+    "fontSize": 22,
+    "margins": "0",
+    "lineSpacing": 1.25,
+    "animation": {
+     "effect": "Fade",
+     "trigger": "withPrevious",
+     "duration": 0.4
+    }
+   }
+  ],
+  "notes": "【切入】平滑切换：封面的 4,860 缩到第一行，“Q3 总销售额”跟着出现。\n【点击 1】+12%：比去年同期多约 520 万（按增幅推算）。\n【点击 2】97%：按完成率推算目标约 5,010 万，差约 150 万。引出后面：差在哪里。\n（目标的准确金额请按实际核对。）"
+ },
+ {
+  "tool": "update_slide",
+  "slides": "2",
+  "transition": "morph",
+  "transitionDuration": 1.0
+ },
+ {
+  "tool": "render_slide",
+  "slide": 2
+ },
+ {
+  "tool": "preview_animation",
+  "slide": 2
+ },
+ {
+  "tool": "build_slide",
+  "layout": "6",
+  "transition": "fade",
+  "title": "9 月单月 1,820 万，比 8 月增长 17%",
+  "elements": [
+   {
+    "type": "text",
+    "name": "unit3",
+    "left": 60,
+    "top": 150,
+    "width": 120,
+    "height": 22,
+    "text": "单位：万元",
+    "fontSize": 14,
+    "color": "dark2",
+    "margins": "0"
+   },
+   {
+    "type": "chart",
+    "name": "monthly",
+    "left": 196,
+    "top": 140,
+    "width": 496,
+    "height": 320,
+    "chartType": "column",
+    "categories": [
+     "7 月",
+     "8 月",
+     "9 月"
+    ],
+    "series": [
+     {
+      "name": "销售额",
+      "values": [
+       1480,
+       1560,
+       1820
+      ],
+      "color": "accent3",
+      "pointColors": [
+       "accent3",
+       "accent3",
+       "accent1"
+      ]
+     }
+    ],
+    "legend": "none",
+    "dataLabels": true,
+    "labelFormat": "#,##0",
+    "gridlines": false,
+    "valueAxis": false,
+    "gapWidth": 60,
+    "chartTitle": "",
+    "fontSize": 16,
+    "animation": {
+     "effect": "Wipe",
+     "direction": "bottom",
+     "animateBy": "category",
+     "animateBackground": false,
+     "duration": 0.4
+    }
+   },
+   {
+    "type": "text",
+    "name": "m_takeaway",
+    "left": 708,
+    "top": 150,
+    "width": 192,
+    "height": 150,
+    "text": "**8→9 月 +17%**\n[7→8 月是 +5%；9 月一个月占全季的 37%]{size=18 color=dark2}",
+    "fontSize": 22,
+    "margins": "0",
+    "lineSpacing": 1.3,
+    "animation": {
+     "effect": "Fade",
+     "trigger": "afterPrevious",
+     "delay": 0.2,
+     "duration": 0.4
+    }
+   }
+  ],
+  "notes": "【开页】标题和坐标轴在。\n【点击 1】7 月 1,480 万。\n【点击 2】8 月 1,560 万，环比 +5%。\n【点击 3】9 月 1,820 万，右侧说明自动接上：环比 +17%，一个月占全季 37%。\n（请补充 9 月加速的原因。）"
+ },
+ {
+  "tool": "render_slide",
+  "slide": 3
+ },
+ {
+  "tool": "preview_animation",
+  "slide": 3
+ },
+ {
+  "tool": "build_slide",
+  "layout": "6",
+  "transition": "fade",
+  "title": "华东撑起一半以上的增量，华北只增长 3%",
+  "elements": [
+   {
+    "type": "text",
+    "name": "unit4",
+    "left": 60,
+    "top": 150,
+    "width": 120,
+    "height": 22,
+    "text": "单位：万元",
+    "fontSize": 14,
+    "color": "dark2",
+    "margins": "0"
+   },
+   {
+    "type": "text",
+    "name": "!!name_east",
+    "left": 204,
+    "top": 150,
+    "width": 72,
+    "height": 56,
+    "text": "华东",
+    "fontSize": 22,
+    "bold": true,
+    "verticalAnchor": "middle",
+    "margins": "0",
+    "autoFit": "none"
+   },
+   {
+    "type": "text",
+    "name": "!!name_south",
+    "left": 204,
+    "top": 230,
+    "width": 72,
+    "height": 56,
+    "text": "华南",
+    "fontSize": 22,
+    "bold": true,
+    "verticalAnchor": "middle",
+    "margins": "0",
+    "autoFit": "none"
+   },
+   {
+    "type": "text",
+    "name": "!!name_north",
+    "left": 204,
+    "top": 310,
+    "width": 72,
+    "height": 56,
+    "text": "华北",
+    "fontSize": 22,
+    "bold": true,
+    "verticalAnchor": "middle",
+    "margins": "0",
+    "autoFit": "none"
+   },
+   {
+    "type": "text",
+    "name": "!!name_west",
+    "left": 204,
+    "top": 390,
+    "width": 72,
+    "height": 56,
+    "text": "西部",
+    "fontSize": 22,
+    "bold": true,
+    "verticalAnchor": "middle",
+    "margins": "0",
+    "autoFit": "none"
+   },
+   {
+    "type": "shape",
+    "name": "!!bar_east",
+    "shapeType": "rectangle",
+    "left": 288,
+    "top": 158,
+    "width": 400,
+    "height": 40,
+    "fillColor": "accent1",
+    "lineColor": "none",
+    "animation": {
+     "effect": "Wipe",
+     "direction": "left",
+     "duration": 0.4
+    }
+   },
+   {
+    "type": "text",
+    "name": "!!val_east",
+    "left": 700,
+    "top": 150,
+    "width": 200,
+    "height": 56,
+    "text": "1,920 万　[+18%]{size=18 color=dark2}",
+    "fontName": "+mj-lt|+mj-ea",
+    "fontSize": 22,
+    "verticalAnchor": "middle",
+    "margins": "0",
+    "autoFit": "none",
+    "animation": {
+     "effect": "Fade",
+     "trigger": "afterPrevious",
+     "duration": 0.3
+    }
+   },
+   {
+    "type": "shape",
+    "name": "!!bar_south",
+    "shapeType": "rectangle",
+    "left": 288,
+    "top": 238,
+    "width": 273,
+    "height": 40,
+    "fillColor": "accent3",
+    "lineColor": "none",
+    "animation": {
+     "effect": "Wipe",
+     "direction": "left",
+     "duration": 0.4
+    }
+   },
+   {
+    "type": "text",
+    "name": "!!val_south",
+    "left": 573,
+    "top": 230,
+    "width": 200,
+    "height": 56,
+    "text": "1,310 万　[+9%]{size=18 color=dark2}",
+    "fontName": "+mj-lt|+mj-ea",
+    "fontSize": 22,
+    "verticalAnchor": "middle",
+    "margins": "0",
+    "autoFit": "none",
+    "animation": {
+     "effect": "Fade",
+     "trigger": "afterPrevious",
+     "duration": 0.3
+    }
+   },
+   {
+    "type": "shape",
+    "name": "!!bar_north",
+    "shapeType": "rectangle",
+    "left": 288,
+    "top": 318,
+    "width": 219,
+    "height": 40,
+    "fillColor": "accent3",
+    "lineColor": "none",
+    "animation": {
+     "effect": "Wipe",
+     "direction": "left",
+     "duration": 0.4
+    }
+   },
+   {
+    "type": "text",
+    "name": "!!val_north",
+    "left": 519,
+    "top": 310,
+    "width": 200,
+    "height": 56,
+    "text": "1,050 万　[+3%]{size=18 color=dark2}",
+    "fontName": "+mj-lt|+mj-ea",
+    "fontSize": 22,
+    "verticalAnchor": "middle",
+    "margins": "0",
+    "autoFit": "none",
+    "animation": {
+     "effect": "Fade",
+     "trigger": "afterPrevious",
+     "duration": 0.3
+    }
+   },
+   {
+    "type": "shape",
+    "name": "!!bar_west",
+    "shapeType": "rectangle",
+    "left": 288,
+    "top": 398,
+    "width": 121,
+    "height": 40,
+    "fillColor": "accent3",
+    "lineColor": "none",
+    "animation": {
+     "effect": "Wipe",
+     "direction": "left",
+     "duration": 0.4
+    }
+   },
+   {
+    "type": "text",
+    "name": "!!val_west",
+    "left": 421,
+    "top": 390,
+    "width": 200,
+    "height": 56,
+    "text": "580 万　[+21%]{size=18 color=dark2}",
+    "fontName": "+mj-lt|+mj-ea",
+    "fontSize": 22,
+    "verticalAnchor": "middle",
+    "margins": "0",
+    "autoFit": "none",
+    "animation": {
+     "effect": "Fade",
+     "trigger": "afterPrevious",
+     "duration": 0.3
+    }
+   },
+   {
+    "type": "text",
+    "name": "contrib",
+    "left": 204,
+    "top": 462,
+    "width": 696,
+    "height": 28,
+    "text": "按同比推算的新增额：华东约 293 万，占全部新增（约 533 万）的 55%",
+    "fontSize": 18,
+    "color": "dark2",
+    "margins": "0",
+    "animation": {
+     "effect": "Fade",
+     "duration": 0.4
+    }
+   }
+  ],
+  "notes": "【开页】四个区域名在，条形未出现。\n【点击 1】华东 1,920 万，+18%，最大的一块。\n【点击 2】华南 1,310 万，+9%。\n【点击 3】华北 1,050 万，只 +3%，先点到，下一页展开。\n【点击 4】西部 580 万，基数小，但 +21% 增速最快。\n【点击 5】按同比推算，全季新增约 533 万，华东一家贡献 55%。"
+ },
+ {
+  "tool": "render_slide",
+  "slide": 4
+ },
+ {
+  "tool": "preview_animation",
+  "slide": 4
+ },
+ {
+  "tool": "duplicate_slide",
+  "slide": 4
+ },
+ {
+  "tool": "remove_animation",
+  "slide": 5
+ },
+ {
+  "tool": "delete_shape",
+  "slide": 5,
+  "shapeName": "contrib"
+ },
+ {
+  "tool": "update_shape",
+  "slide": 5,
+  "shapeName": "!!bar_east",
+  "width": 200,
+  "fillColor": "accent4"
+ },
+ {
+  "tool": "update_shape",
+  "slide": 5,
+  "shapeName": "!!val_east",
+  "left": 500,
+  "width": 150
+ },
+ {
+  "tool": "set_text",
+  "slide": 5,
+  "shapeName": "!!val_east",
+  "fontSize": 18
+ },
+ {
+  "tool": "update_shape",
+  "slide": 5,
+  "shapeName": "!!bar_south",
+  "width": 136,
+  "fillColor": "accent4"
+ },
+ {
+  "tool": "update_shape",
+  "slide": 5,
+  "shapeName": "!!val_south",
+  "left": 436,
+  "width": 150
+ },
+ {
+  "tool": "set_text",
+  "slide": 5,
+  "shapeName": "!!val_south",
+  "fontSize": 18
+ },
+ {
+  "tool": "update_shape",
+  "slide": 5,
+  "shapeName": "!!bar_north",
+  "width": 110,
+  "fillColor": "accent5"
+ },
+ {
+  "tool": "update_shape",
+  "slide": 5,
+  "shapeName": "!!val_north",
+  "left": 410,
+  "width": 150
+ },
+ {
+  "tool": "set_text",
+  "slide": 5,
+  "shapeName": "!!val_north",
+  "text": "1,050 万　[+3%]{color=accent5}",
+  "fontSize": 18
+ },
+ {
+  "tool": "update_shape",
+  "slide": 5,
+  "shapeName": "!!bar_west",
+  "width": 60,
+  "fillColor": "accent4"
+ },
+ {
+  "tool": "update_shape",
+  "slide": 5,
+  "shapeName": "!!val_west",
+  "left": 360,
+  "width": 150
+ },
+ {
+  "tool": "set_text",
+  "slide": 5,
+  "shapeName": "!!val_west",
+  "fontSize": 18
+ },
+ {
+  "tool": "build_slide",
+  "slide": 5,
+  "title": "华北增长停滞：两个大客户续约推迟",
+  "elements": [
+   {
+    "type": "arrow",
+    "name": "nb_arrow",
+    "left": 566,
+    "top": 338,
+    "width": 84,
+    "height": 0,
+    "lineColor": "accent5",
+    "lineWidth": 1.5,
+    "animation": {
+     "effect": "Wipe",
+     "direction": "left",
+     "duration": 0.3
+    }
+   },
+   {
+    "type": "text",
+    "name": "nb_cause",
+    "left": 660,
+    "top": 300,
+    "width": 240,
+    "height": 100,
+    "text": "**两个大客户续约推迟**\n[华北 Q3 只比去年多约 31 万（按增幅推算）]{size=18 color=dark2}",
+    "fontSize": 22,
+    "margins": "0",
+    "lineSpacing": 1.3,
+    "animation": {
+     "effect": "Fade",
+     "trigger": "afterPrevious",
+     "duration": 0.4
+    }
+   },
+   {
+    "type": "text",
+    "name": "nb_next",
+    "left": 660,
+    "top": 410,
+    "width": 240,
+    "height": 80,
+    "text": "**Q4 第一优先级**\n[把这两家的续约签回来，见第 8 页]{size=18 color=dark2}",
+    "fontSize": 22,
+    "margins": "0",
+    "lineSpacing": 1.3,
+    "animation": {
+     "effect": "Fade",
+     "duration": 0.4
+    }
+   }
+  ],
+  "notes": "【切入】平滑切换：四根条缩到左边，其他三个区域变灰，华北变成橙色。\n【点击 1】箭头和原因：华北增长停滞，主要是两个大客户续约推迟。（请补充两家客户的合同额、原定和最新预计的签约时间。）\n【点击 2】这两单是 Q4 的第一优先级，具体打法在最后一页。"
+ },
+ {
+  "tool": "update_slide",
+  "slides": "5",
+  "transition": "morph",
+  "transitionDuration": 1.0
+ },
+ {
+  "tool": "render_slide",
+  "slide": 5
+ },
+ {
+  "tool": "preview_animation",
+  "slide": 5
+ },
+ {
+  "tool": "build_slide",
+  "layout": "6",
+  "transition": "fade",
+  "title": "直销占近一半，线上只占 16%",
+  "elements": [
+   {
+    "type": "text",
+    "name": "unit6",
+    "left": 60,
+    "top": 150,
+    "width": 120,
+    "height": 22,
+    "text": "占 Q3 销售额",
+    "fontSize": 14,
+    "color": "dark2",
+    "margins": "0"
+   },
+   {
+    "type": "chart",
+    "name": "channel",
+    "left": 196,
+    "top": 140,
+    "width": 496,
+    "height": 320,
+    "chartType": "column",
+    "categories": [
+     "直销",
+     "经销",
+     "线上"
+    ],
+    "series": [
+     {
+      "name": "占比",
+      "values": [
+       46,
+       38,
+       16
+      ],
+      "color": "accent3",
+      "pointColors": [
+       "accent3",
+       "accent3",
+       "accent1"
+      ]
+     }
+    ],
+    "legend": "none",
+    "dataLabels": true,
+    "labelFormat": "0\"%\"",
+    "gridlines": false,
+    "valueAxis": false,
+    "gapWidth": 60,
+    "chartTitle": "",
+    "fontSize": 16,
+    "animation": {
+     "effect": "Wipe",
+     "direction": "bottom",
+     "animateBy": "category",
+     "animateBackground": false,
+     "duration": 0.4
+    }
+   },
+   {
+    "type": "text",
+    "name": "ch_note",
+    "left": 708,
+    "top": 150,
+    "width": 192,
+    "height": 170,
+    "text": "**线上约 778 万**\n[按占比推算；直销约 2,236 万，经销约 1,847 万]{size=18 color=dark2}",
+    "fontSize": 22,
+    "margins": "0",
+    "lineSpacing": 1.3,
+    "animation": {
+     "effect": "Fade",
+     "trigger": "afterPrevious",
+     "delay": 0.2,
+     "duration": 0.4
+    }
+   }
+  ],
+  "notes": "【开页】标题和坐标轴在。\n【点击 1】直销 46%，仍是主力。\n【点击 2】经销 38%。\n【点击 3】线上 16%，右侧金额自动接上：约 778 万，三个渠道里最小，这是 Q4 第二个重点。\n（金额按占比推算，请与财务口径核对。）"
+ },
+ {
+  "tool": "render_slide",
+  "slide": 6
+ },
+ {
+  "tool": "preview_animation",
+  "slide": 6
+ },
+ {
+  "tool": "build_slide",
+  "layout": "6",
+  "transition": "push",
+  "title": "Q4 目标 5,400 万，相当于每月守住 9 月的水平",
+  "elements": [
+   {
+    "type": "text",
+    "name": "!!unit7",
+    "left": 60,
+    "top": 150,
+    "width": 120,
+    "height": 22,
+    "text": "单位：万元",
+    "fontSize": 14,
+    "color": "dark2",
+    "margins": "0"
+   },
+   {
+    "type": "shape",
+    "name": "!!q3bar",
+    "shapeType": "rectangle",
+    "left": 228,
+    "top": 217,
+    "width": 144,
+    "height": 243,
+    "fillColor": "accent3",
+    "lineColor": "none"
+   },
+   {
+    "type": "text",
+    "name": "!!q3val",
+    "left": 204,
+    "top": 177,
+    "width": 192,
+    "height": 36,
+    "text": "4,860",
+    "fontName": "+mj-lt|+mj-ea",
+    "fontSize": 24,
+    "bold": true,
+    "align": "center",
+    "margins": "0",
+    "autoFit": "none"
+   },
+   {
+    "type": "text",
+    "name": "!!q3cat",
+    "left": 204,
+    "top": 468,
+    "width": 192,
+    "height": 24,
+    "text": "Q3 实际",
+    "fontSize": 18,
+    "color": "dark2",
+    "align": "center",
+    "margins": "0",
+    "autoFit": "none"
+   },
+   {
+    "type": "shape",
+    "name": "!!q4bar",
+    "shapeType": "rectangle",
+    "left": 420,
+    "top": 190,
+    "width": 144,
+    "height": 270,
+    "fillColor": "accent1",
+    "lineColor": "none",
+    "animation": {
+     "effect": "Wipe",
+     "direction": "bottom",
+     "duration": 0.5
+    }
+   },
+   {
+    "type": "text",
+    "name": "!!q4cat",
+    "left": 396,
+    "top": 468,
+    "width": 192,
+    "height": 24,
+    "text": "Q4 目标",
+    "fontSize": 18,
+    "color": "dark2",
+    "align": "center",
+    "margins": "0",
+    "autoFit": "none",
+    "animation": {
+     "effect": "Fade",
+     "trigger": "withPrevious",
+     "duration": 0.4
+    }
+   },
+   {
+    "type": "text",
+    "name": "!!q4val",
+    "left": 396,
+    "top": 150,
+    "width": 192,
+    "height": 36,
+    "text": "5,400",
+    "fontName": "+mj-lt|+mj-ea",
+    "fontSize": 24,
+    "bold": true,
+    "color": "accent1",
+    "align": "center",
+    "margins": "0",
+    "autoFit": "none",
+    "animation": {
+     "effect": "Fade",
+     "trigger": "afterPrevious",
+     "duration": 0.3
+    }
+   },
+   {
+    "type": "line",
+    "name": "gapline",
+    "left": 372,
+    "top": 217,
+    "width": 192,
+    "height": 0,
+    "lineColor": "dark2",
+    "lineWidth": 1,
+    "lineDash": "dash",
+    "animation": {
+     "effect": "Wipe",
+     "direction": "left",
+     "trigger": "afterPrevious",
+     "duration": 0.3
+    }
+   },
+   {
+    "type": "text",
+    "name": "delta",
+    "left": 576,
+    "top": 180,
+    "width": 150,
+    "height": 60,
+    "text": "**+540 万**\n[比 Q3 多 11%]{size=18 color=dark2}",
+    "fontSize": 22,
+    "color": "accent1",
+    "margins": "0",
+    "lineSpacing": 1.2,
+    "animation": {
+     "effect": "Fade",
+     "trigger": "withPrevious",
+     "duration": 0.3
+    }
+   },
+   {
+    "type": "text",
+    "name": "q4_note",
+    "left": 636,
+    "top": 300,
+    "width": 264,
+    "height": 120,
+    "text": "**折合每月 1,800 万**\n[9 月单月已做到 1,820 万；7、8 月是 1,480 和 1,560 万]{size=18 color=dark2}",
+    "fontSize": 24,
+    "margins": "0",
+    "lineSpacing": 1.3,
+    "animation": {
+     "effect": "Fade",
+     "duration": 0.4
+    }
+   }
+  ],
+  "notes": "【切入】推入切换，进入 Q4 部分。开页只有 Q3 的 4,860。\n【点击 1】Q4 目标柱长出来，5,400，虚线标出比 Q3 多 540 万、+11%。\n【点击 2】折合每月 1,800 万；9 月已经做到 1,820 万，难点是 7、8 月那样的低月份不能再出现。"
+ },
+ {
+  "tool": "render_slide",
+  "slide": 7
+ },
+ {
+  "tool": "preview_animation",
+  "slide": 7
+ },
+ {
+  "tool": "duplicate_slide",
+  "slide": 7
+ },
+ {
+  "tool": "remove_animation",
+  "slide": 8
+ },
+ {
+  "tool": "delete_shape",
+  "slide": 8,
+  "shapeName": "gapline"
+ },
+ {
+  "tool": "delete_shape",
+  "slide": 8,
+  "shapeName": "delta"
+ },
+ {
+  "tool": "delete_shape",
+  "slide": 8,
+  "shapeName": "q4_note"
+ },
+ {
+  "tool": "update_shape",
+  "slide": 8,
+  "shapeName": "!!q3bar",
+  "left": 204,
+  "top": 203,
+  "width": 56,
+  "height": 97
+ },
+ {
+  "tool": "update_shape",
+  "slide": 8,
+  "shapeName": "!!q4bar",
+  "left": 276,
+  "top": 192,
+  "width": 56,
+  "height": 108
+ },
+ {
+  "tool": "update_shape",
+  "slide": 8,
+  "shapeName": "!!q3val",
+  "left": 184,
+  "top": 171,
+  "width": 96,
+  "height": 28
+ },
+ {
+  "tool": "update_shape",
+  "slide": 8,
+  "shapeName": "!!q4val",
+  "left": 256,
+  "top": 160,
+  "width": 96,
+  "height": 28
+ },
+ {
+  "tool": "update_shape",
+  "slide": 8,
+  "shapeName": "!!q3cat",
+  "left": 184,
+  "top": 308,
+  "width": 96,
+  "height": 22
+ },
+ {
+  "tool": "update_shape",
+  "slide": 8,
+  "shapeName": "!!q4cat",
+  "left": 256,
+  "top": 308,
+  "width": 96,
+  "height": 22
+ },
+ {
+  "tool": "set_text",
+  "slide": 8,
+  "shapeName": "!!q3val",
+  "fontSize": 16
+ },
+ {
+  "tool": "set_text",
+  "slide": 8,
+  "shapeName": "!!q4val",
+  "fontSize": 16
+ },
+ {
+  "tool": "set_text",
+  "slide": 8,
+  "shapeName": "!!q3cat",
+  "fontSize": 14
+ },
+ {
+  "tool": "set_text",
+  "slide": 8,
+  "shapeName": "!!q4cat",
+  "fontSize": 14
+ },
+ {
+  "tool": "build_slide",
+  "slide": 8,
+  "title": "Q4 两个重点：华北大客户攻坚、线上渠道投放",
+  "elements": [
+   {
+    "type": "text",
+    "name": "p1_num",
+    "left": 396,
+    "top": 150,
+    "width": 48,
+    "height": 48,
+    "text": "1",
+    "fontName": "+mj-lt|+mj-ea",
+    "fontSize": 32,
+    "bold": true,
+    "color": "accent1",
+    "margins": "0",
+    "autoFit": "none",
+    "animation": {
+     "effect": "Fade",
+     "duration": 0.4
+    }
+   },
+   {
+    "type": "text",
+    "name": "p1_text",
+    "left": 456,
+    "top": 150,
+    "width": 444,
+    "height": 130,
+    "text": "**华北大客户攻坚**\n[先拿下两家推迟续约的大客户；华北 Q3 同比只增长 3%]{size=18 color=dark2}",
+    "fontSize": 26,
+    "margins": "0",
+    "lineSpacing": 1.3,
+    "animation": {
+     "effect": "Fade",
+     "trigger": "withPrevious",
+     "duration": 0.4
+    }
+   },
+   {
+    "type": "text",
+    "name": "p2_num",
+    "left": 396,
+    "top": 310,
+    "width": 48,
+    "height": 48,
+    "text": "2",
+    "fontName": "+mj-lt|+mj-ea",
+    "fontSize": 32,
+    "bold": true,
+    "color": "accent1",
+    "margins": "0",
+    "autoFit": "none",
+    "animation": {
+     "effect": "Fade",
+     "duration": 0.4
+    }
+   },
+   {
+    "type": "text",
+    "name": "p2_text",
+    "left": 456,
+    "top": 310,
+    "width": 444,
+    "height": 130,
+    "text": "**线上渠道投放**\n[线上只占 Q3 销售额的 16%，是三个渠道里最小的一块]{size=18 color=dark2}",
+    "fontSize": 26,
+    "margins": "0",
+    "lineSpacing": 1.3,
+    "animation": {
+     "effect": "Fade",
+     "trigger": "withPrevious",
+     "duration": 0.4
+    }
+   }
+  ],
+  "notes": "【切入】平滑切换：Q3 / Q4 两根柱缩到左上角，作为这一页的参照。\n【点击 1】第一件事：华北大客户攻坚，先拿下两家推迟续约的客户。（请补充负责人、时间节点。）\n【点击 2】第二件事：线上渠道投放。（请补充投放预算和预期带来的销售额。）\n收尾：请管理层就这两件事需要的资源给意见。"
+ },
+ {
+  "tool": "update_slide",
+  "slides": "8",
+  "transition": "morph",
+  "transitionDuration": 1.0
+ },
+ {
+  "tool": "render_slide",
+  "slide": 8
+ },
+ {
+  "tool": "preview_animation",
+  "slide": 8
+ },
+ {
+  "tool": "update_slide",
+  "slides": "1,3,4,6",
+  "transition": "fade",
+  "transitionDuration": 0.4
+ },
+ {
+  "tool": "update_slide",
+  "slides": "7",
+  "transition": "push",
+  "transitionDuration": 0.6
+ },
+ {
+  "tool": "update_slide",
+  "slides": "2-8",
+  "slideNumber": true
+ },
+ {
+  "tool": "score_design"
+ },
+ {
+  "tool": "save_presentation",
+  "path": "C:/Users/Public/Documents/Q3销售复盘.pptx"
+ },
+ {
+  "tool": "_reply",
+  "text": "Q3 销售复盘已做好，共 8 页，按 15 分钟现场讲设计，已保存到 C:/Users/Public/Documents/Q3销售复盘.pptx。\n\n**方向**\n- 白底、近黑文字。蓝色（accent1）标成绩和重点，橙红（accent5）只标缺口和风险：97% 和华北。\n- 数字用 Bahnschrift，数字等高，大数和表格都对得齐。\n- 标题放在右侧主栏，左边窄栏只放单位。标题都写成结论。\n- 没有卡片、渐变和装饰线，留给管理层看的就是数字和结论。\n\n**每页讲法（节拍）**\n1. 封面：大号 4,860 万和标题自动出现，不用点。\n2. 总览：平滑切换，封面数字缩到第一行。点 2 下，依次出 +12%、97%。\n3. 月度：柱形图点 3 下，一个月一根，9 月高亮，说明自动接上。\n4. 区域：点 5 下，一个区域一根条，最后一下出“华东贡献 55% 增量”。\n5. 华北：平滑切换，条形缩到左边、华北变橙。点 2 下，出原因和“Q4 第一优先级”。\n6. 渠道：点 3 下，线上最后出，金额说明自动接上。\n7. Q4 目标：推入切换，进入下半场。点 2 下，先出目标柱和 +540 万，再出“每月 1,800 万，9 月已做到 1,820 万”。\n8. 两个重点：平滑切换，目标柱缩到左上角。点 2 下，出两件事。\n\n总共约 19 次点击。第 2、5、8 页是平滑切换（Morph）。每页备注里用【点击 n】写了这一下讲什么。\n\n**请你核对或补充**\n- 以下几项是我按你给的数推算的，页面上都写了“推算”：\n  - 去年 Q3 约 4,340 万；\n  - Q3 目标约 5,010 万，差约 150 万；\n  - 全季新增约 533 万，华东占 55%；\n  - 华北同比多约 31 万；\n  - 各渠道金额：直销约 2,236 万、经销约 1,847 万、线上约 778 万。\n- 备注里留了待补充项：\n  - 9 月加速的原因；\n  - 华北两家客户的合同额和预计签约时间；\n  - Q4 两件事的负责人、预算和时间节点。\n\n**放映前**\n- 请在 PowerPoint 里从头放一遍。我只能读时间线，看不到真实的播放效果。\n- 如果会后要发 PDF：PDF 里每页内容一次全部显示，平滑切换也没有了，但内容都在。"
+ }
+]

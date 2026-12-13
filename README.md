@@ -24,7 +24,7 @@ pi mcp add pptmcp -- E:\pptmcp\publish\PptMcp.exe
 
 其他 MCP 客户端同理：stdio 传输，命令为 `PptMcp.exe`，无参数。
 
-**注册 MCP 不会安装设计 skill。** 还需按下方「设计 skill」配置 `ppt-design`，模型才能发现并按需加载仓库中的设计指导。
+**注册 MCP 不会安装设计 skill。** 还需按下方「设计 skill」配置 `ppt-design` 和 `ppt-motion`，模型才能发现并按需加载仓库中的设计和动画指导。
 
 > 服务运行时 exe 被占用，重新 publish 前先在客户端里断开它（Claude Code、pi 里都是 `/mcp`）。
 
@@ -116,27 +116,30 @@ pi mcp add pptmcp -- E:\pptmcp\publish\PptMcp.exe
 
 ## 设计 skill
 
-`skills/ppt-design/` 教模型按用途、受众和内容关系设计幻灯片。主文件区分交付要求、设计判断和工具配方；参考文件保留可直接使用或改造的色板、字体、坐标与工具示例，并说明如何按任务选择。允许自定视觉方向，用同一题材的不同用途示例避免关键词套风格。每页渲染后检查重点、分组和阅读顺序，最后用 `score_design` 定位错误并按场景判断建议，不用统一审美分数约束设计。除了基础的版式、配色、字体、图表、动画参考，还有一组进阶参考：布尔运算与矢量、图片蒙版与毛玻璃、光影三维与文字特效、构图与网格、平滑切换和动画进阶、交互、信息可视化、母版主题、图标、视频音频、交付（无障碍、导出、体积）、专业与隐藏功能（含插件功能的原生对照）、风格配方和 `com_invoke` 配方；`references/techniques.md` 按"想要什么效果"索引全部技法；`references/cards-*.md` 是 65 张技法卡（界面路径、参数、图层、实现、常见错误、兼容、验收和来源可靠度），`references/openxml.md` 给出对应的 Open XML 写法，`references/sources.md` 列出来源和验证状态。格式遵循 Agent Skills 规范，pi、Claude Code 等支持 skill 的客户端都能用：
+`skills/ppt-design/` 教模型按用途、受众和内容关系设计幻灯片。主文件区分交付要求、设计判断和工具配方；参考文件保留可直接使用或改造的色板、字体、坐标与工具示例，并说明如何按任务选择。允许自定视觉方向，用同一题材的不同用途示例避免关键词套风格。每页渲染后检查重点、分组和阅读顺序，最后用 `score_design` 定位错误并按场景判断建议，不用统一审美分数约束设计。除了基础的版式、配色、字体、图表、动画参考，还有一组进阶参考：布尔运算与矢量、图片蒙版与毛玻璃、光影三维与文字特效、构图与网格、平滑切换和动画进阶、交互、信息可视化、母版主题、图标、视频音频、交付（无障碍、导出、体积）、专业与隐藏功能（含插件功能的原生对照）、风格配方和 `com_invoke` 配方；`references/techniques.md` 按"想要什么效果"索引全部技法；`references/cards-*.md` 是 65 张技法卡（界面路径、参数、图层、实现、常见错误、兼容、验收和来源可靠度），`references/openxml.md` 给出对应的 Open XML 写法，`references/sources.md` 列出来源和验证状态。
+
+`skills/ppt-motion/` 是配套的动画 skill：模型只看得到渲染出的静态画面，只靠看图修改，做出来的稿子放映时和 PDF 一样。它要求搭页之前先为每页写讲解节拍表（讲几句、每句对应画面上出现或变化什么），再按页型（列表、并列块、图表、大数字、问答、图加标注、架构图、路线、封面）套用 `build_slide` 的动画配方，挑 2–4 处做平滑切换（Morph），最后用 `preview_animation` 核对点击次数。阅读稿、只发 PDF 的稿子不加逐步动画。`score_design` 的 `motion` 也会在全篇没有任何逐步动画、或一半以上的逐项页一次全出时提醒。两个 skill 放在同一个 skills 目录下，互相引用的相对路径才对。
+
+格式遵循 Agent Skills 规范，pi、Claude Code 等支持 skill 的客户端都能用：
 
 - **pi**：在 `~/.pi/agent/settings.json` 里加 `"skills": ["E:/pptmcp/skills"]`，直接读仓库里的文件，改了 `/reload` 即生效。
-- **Claude Code**：把整个 `skills/ppt-design` 目录复制（或建目录联接）到 `~/.claude/skills/ppt-design`。
-- **Codex**：把整个 `skills/ppt-design` 目录复制（或建目录联接）到 `~/.agents/skills/ppt-design`。
+- **Claude Code**：把 `skills/ppt-design`、`skills/ppt-motion` 两个目录复制（或建目录联接）到 `~/.claude/skills/` 下。
+- **Codex**：把 `skills/ppt-design`、`skills/ppt-motion` 两个目录复制（或建目录联接）到 `~/.agents/skills/` 下。
 
 Windows 下可在仓库根目录运行以下 PowerShell 命令，为使用的客户端建立目录联接。这样 skill 和 `references/` 始终使用仓库中的版本，不需要每次修改后重新复制；目标已存在时无需重复创建。
 
 ```powershell
-$skillSource = (Resolve-Path '.\skills\ppt-design').Path
-
-# Claude Code
-New-Item -ItemType Directory -Force -Path "$HOME\.claude\skills" | Out-Null
-New-Item -ItemType Junction -Path "$HOME\.claude\skills\ppt-design" -Target $skillSource
-
-# Codex
-New-Item -ItemType Directory -Force -Path "$HOME\.agents\skills" | Out-Null
-New-Item -ItemType Junction -Path "$HOME\.agents\skills\ppt-design" -Target $skillSource
+foreach ($root in "$HOME\.claude\skills", "$HOME\.agents\skills") {   # Claude Code、Codex
+    New-Item -ItemType Directory -Force -Path $root | Out-Null
+    foreach ($name in 'ppt-design', 'ppt-motion') {
+        if (-not (Test-Path "$root\$name")) {
+            New-Item -ItemType Junction -Path "$root\$name" -Target (Resolve-Path ".\skills\$name").Path | Out-Null
+        }
+    }
+}
 ```
 
-安装后检查客户端的技能列表是否包含 `ppt-design`；未刷新时新开会话。可以明确要求「使用 ppt-design 制作幻灯片」来触发。MCP 提供 PowerPoint 操作工具，skill 提供设计工作流程，两者需要分别配置。
+安装后检查客户端的技能列表是否包含 `ppt-design` 和 `ppt-motion`；未刷新时新开会话。可以明确要求「使用 ppt-design 制作幻灯片」来触发。MCP 提供 PowerPoint 操作工具，skill 提供设计工作流程，两者需要分别配置。
 
 ## 实现要点
 

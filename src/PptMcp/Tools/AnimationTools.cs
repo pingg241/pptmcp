@@ -9,7 +9,9 @@ namespace PptMcp.Tools;
 public sealed class AnimationTools(PowerPointSession ppt)
 {
     [McpServerTool(Name = "add_animation")]
-    [Description("Add an entrance, emphasis, exit or motion-path animation to a shape. Animations run in the order added; get_slide lists them. For slide transitions use update_slide.")]
+    [Description("Add an entrance, emphasis, exit or motion-path animation to a shape on an existing slide (new slides: put animations in build_slide elements). " +
+        "Animations run in the order added, one presenter click per onClick step; get_slide lists them and preview_animation reads back the click-by-click timeline. " +
+        "For slide transitions, including Morph between a slide and its duplicate, use update_slide.")]
     public Task<string> AddAnimation(
         [Description(Params.Slide)] int slide,
         [Description("Shape id from get_slide.")] int shapeId,
