@@ -218,7 +218,7 @@ Morph 的缓动固定，只能调时长：局部强调 0.6–0.9 秒，镜头推
 
 ## 动画进阶
 
-工具参数够用时先用 `add_animation`。下面这些要 `com_invoke`：方法写在路径里（`action` 默认 `get`，路径里的方法会被调用），先加效果，再用序列索引找回它改参数。`"=路径"` 把对象当参数传；三态值写 -1 / 0。不要碰旧接口 `AnimationSettings`（会把整页动画改写成旧格式，`com_invoke` 默认拦截），一律走 `TimeLine`。
+工具参数够用时先用 `add_animation` 或 `build_slide` 的 `animation`：缓动（`ease`：smooth / in / out / bounce / none）、讲完变暗或隐藏（`after`：dim、dim:颜色、hide、hideOnNextClick）、逐词逐字（`textUnit`：word / letter）、往返（`autoReverse`）、重复（`repeat`）都是参数。各种招牌镜头的完整配方见 `../../ppt-motion/references/signature-moves.md`。下面这些参数之外的细节要 `com_invoke`：方法写在路径里（`action` 默认 `get`，路径里的方法会被调用），先加效果，再用序列索引找回它改参数。`"=路径"` 把对象当参数传；三态值写 -1 / 0。不要碰旧接口 `AnimationSettings`（会把整页动画改写成旧格式，`com_invoke` 默认拦截），一律走 `TimeLine`。
 
 ### 缓动
 

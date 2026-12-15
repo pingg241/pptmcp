@@ -256,9 +256,42 @@ public sealed class AnimationSpec
     [Description("1-based sequence index to move this animation to (useful when inserting an emphasis/exit step into an existing timeline).")]
     public int? MoveTo { get; init; }
 
+    [Description(AfterDescription)]
+    public string? After { get; init; }
+
+    [Description(TextUnitDescription)]
+    public string? TextUnit { get; init; }
+
+    [Description(EaseDescription)]
+    public string? Ease { get; init; }
+
+    [Description(RepeatDescription)]
+    public int? Repeat { get; init; }
+
+    [Description(AutoReverseDescription)]
+    public bool? AutoReverse { get; init; }
+
     public const string AnimateByDescription =
         "all (default) | paragraph (text one paragraph at a time) | for charts: series | category | seriesElements | categoryElements " +
         "(the chart builds up step by step: one step per click with onClick, otherwise automatically; replaces the chart's existing animations).";
+
+    public const string AfterDescription =
+        "What happens after the step: 'dim' (turns gray when the next step starts, so the audience follows the current point; " +
+        "'dim:<color>' picks the color, e.g. 'dim:light2' or 'dim:#B0B0B0'), 'hide' (disappears as soon as it ends), " +
+        "'hideOnNextClick' (stays until the next click, then disappears, e.g. to replace one picture with the next).";
+
+    public const string TextUnitDescription =
+        "Text: 'word' or 'letter' plays the effect word by word or letter by letter (kinetic text for one short punchline, not for body text).";
+
+    public const string EaseDescription =
+        "Speed curve: 'smooth' (eases in and out; use for motion paths, Fly and GrowShrink so movement looks natural), " +
+        "'out' (fast start, gentle stop), 'in' (gentle start), 'bounce' (overshoots and settles at the end), 'none' (constant speed).";
+
+    public const string RepeatDescription =
+        "Play the effect this many times (2–100), e.g. a slow GrowShrink pulse on the item being discussed.";
+
+    public const string AutoReverseDescription =
+        "Play forward, then backward to where it started, e.g. GrowShrink 1.1 with autoReverse for a quick 'pop' on a number.";
 
     public const string AnimateBackgroundDescription =
         "Charts built by series/category: animate the axes and legend as the first step (default true); false shows them from the start.";

@@ -54,8 +54,35 @@
 - 新 skill 的作用主要在"会用"：Morph 从 2 页变成 5 页，每页备注都有点击提示，没有绕路和花哨效果。
 - 样本很小（每格两份稿），只能看方向。
 
+## 第三轮：高级手法（发布会 + 技术分享 + 季度复盘）
+
+用户反馈："平滑只是最基础的"。查了设计师常用的做法（Microsoft 的 Morph 技巧、BrightCarbon、xelplus、少数派等），整理成 15 个"招牌镜头"，写进 `skills/ppt-motion/references/signature-moves.md`；同时把原来只能靠 `com_invoke` 做的几项变成动画参数：`ease`、`after`（讲完变暗/隐藏）、`textUnit`（逐词/逐字）、`autoReverse`、`repeat`。
+
+- B：第一轮的 skill 和工具说明（提交 f1b8311）。
+- C：现在的 skill 和工具说明（含新参数、招牌镜头菜单）。
+- 同一个中性提示（`prompt2.txt`），三个题目各跑一份，计划在 `plans/batch3/`。用 `techniques.py` 统计。
+
+| 指标（三份相加） | B | C |
+|---|---|---|
+| 带缓动的动画 | 28 | 58 |
+| 讲完变暗 / 隐藏 | 4 | 20 |
+| 与上一步重叠播放（withPrevious + delay） | 20 | 90 |
+| 动作路径 | 18 | 17 |
+| Morph 页 | 12 | 8 |
+| 镜头推近 / 平移的 Morph 页 | 7 / 9 | 7 / 6 |
+| 靠下标猜 `MainSequence(n)` 的 com_invoke | 57 | 0 |
+| 计划报错 | 1 | 0 |
+
+读法：
+
+- B 的模型其实也想做高级动画，但只能用 `com_invoke` 按下标去改第几个效果，57 次调用全靠猜顺序，任何一次插错位置都会改到别的形状上，而且没有报错。C 用参数做到同样的事，一次都没绕路。
+- C 用缓动、讲完变暗、重叠播放明显更多，这几项是"像设计师做的"和"像默认动画"的主要差别。
+- Morph 页没有变多，发布会那份反而从 7 页降到 2 页。招牌镜头菜单还没把 Morph 镜头推得够狠，下一步可以在节拍表里要求每章至少一个 Morph 镜头。
+- 每格只有一份稿，只能看方向。新参数的 C# 代码没在这里编译，冒烟测试要在 Windows 上跑。
+
 ## 还要在 Windows 上验证
 
+- 编译并跑冒烟测试（`FeatureRegressions` 里新加了 after / ease / autoReverse / repeat / textUnit 的检查）。
 - 编译并跑 `score_design`，确认新的节奏提示能触发、不误报。
 - 用真实 PowerPoint 按 B 条件做几份稿，放映看动画顺序、Morph 是否对上。
 - 打开 `to_pptx.py` 生成的稿子放映，对比 A0 和 B 的观感。
@@ -66,5 +93,6 @@
 python3 extract_tools.py ../../src/PptMcp tools.md
 EXP_DIR=/path/to/exp python3 make_prompt.py B tech > prompt_B_tech.txt   # 交给模型跑，产出 runs/B_tech.json
 python3 sim.py plans/batch2/*.json
+python3 techniques.py plans/batch3/*.json
 python3 to_pptx.py plans/batch2/B_tech.json B_tech.pptx                    # 需要 python-pptx、lxml
 ```

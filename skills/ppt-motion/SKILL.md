@@ -1,6 +1,6 @@
 ---
 name: ppt-motion
-description: 给要现场讲的 PPT（汇报、技术分享、课件、发布会、路演、培训）规划并加上动画和切换：先写每页的讲解节拍表，再按页型套用 build_slide 动画配方和平滑切换（Morph），最后用 preview_animation 核对。用 pptmcp 新建或改造演示稿时都应加载，用户没提"动画"也要用；只有纯阅读稿、只发 PDF 时才不加逐步动画。Plan and apply builds, Morph and transitions for decks that will be presented live.
+description: 给要现场讲的 PPT（汇报、技术分享、课件、发布会、路演、培训）规划并加上动画和切换：先写每页的讲解节拍表，再按页型套用 build_slide 动画配方，每章挑一个招牌镜头（聚焦轮转、镜头推近、长画布平移、卡片展开、数据变形、讲完变暗、高亮跟随、画线走点），最后用 preview_animation 核对。用 pptmcp 新建或改造演示稿时都应加载，用户没提"动画"也要用；只有纯阅读稿、只发 PDF 时才不加逐步动画。Plan and apply builds, Morph and transitions for decks that will be presented live.
 ---
 
 # 让演示稿动起来
@@ -36,7 +36,7 @@ description: 给要现场讲的 PPT（汇报、技术分享、课件、发布会
 - **一拍只有一件事**。一起讲的几样东西放在同一拍：第一样 `onClick`，其余 `withPrevious` 或 `afterPrevious`。
 - **拍数**：内容页一般 2–5 拍。超过 6 拍，多半是一页塞了太多，拆页。
 - **一拍页也可以**：封面、大字结论、引言、整页图片，这些一句话就讲完的页可以没有点击，但可以用一个自动的入场（`withPrevious`）或 Morph 给它节奏。
-- **Morph 时刻**：整份稿挑 2–4 处"同一个东西变了"的地方（改造前后、整体到局部、同一个数字换了位置、贯穿全篇的进度标记），把这两页做成 Morph 对。
+- **招牌镜头**：每个章节挑一个（整份稿 3–5 个），从第四步的菜单里选，写进节拍表的"切换"列或对应的拍里，如"拍2：镜头推近到消费者模块"。其余页用基础配方，不必每页都有花样。
 - 把节拍写进备注：`notes` 里用"【点击 1】…【点击 2】…"标出每次点击讲什么。讲的人排练时看得到，你核对时也有依据。
 
 节拍表写在你给用户的方案里（可以并进 ppt-design 的方向卡），不需要等用户确认就开始搭。
@@ -54,7 +54,7 @@ description: 给要现场讲的 PPT（汇报、技术分享、课件、发布会
  "animation": {"effect": "Fade", "animateBy": "paragraph", "duration": 0.4}}
 ```
 
-每一段一次点击。自动播放时加 `"trigger": "afterPrevious", "stagger": 0.3`。
+每一段一次点击。自动播放时加 `"trigger": "afterPrevious", "stagger": 0.3`。要让讲过的条目退后，加 `"after": "dim:#BFBFBF"`（招牌镜头 7）。
 
 ### 几块并列的内容（卡片、步骤、两栏对比）
 
@@ -141,7 +141,7 @@ description: 给要现场讲的 PPT（汇报、技术分享、课件、发布会
 ```json
 {"type": "shape", "name": "packet", "...": "...", "animations": [
   {"effect": "Fade", "duration": 0.3},
-  {"effect": "PathRight", "dx": 360, "dy": 0, "trigger": "afterPrevious", "duration": 1.2}
+  {"effect": "PathRight", "dx": 360, "dy": 0, "trigger": "afterPrevious", "ease": "smooth", "duration": 1.2}
 ]}
 ```
 
@@ -149,24 +149,42 @@ description: 给要现场讲的 PPT（汇报、技术分享、课件、发布会
 
 封面不需要点击：主标题 `withPrevious` 淡入（0.6–0.8 秒），副标题、讲者 `afterPrevious` 接上。章节页用 `push` 切换，或用 Morph 让一个贯穿全篇的进度标记移到新位置（见下）。
 
-## 第四步：Morph，让画面"变过去"
+## 第四步：招牌镜头
 
-Morph 是 PowerPoint 里最像"动起来"的手段，也是 AI 做的稿子最少用的。下面任何一种情况都值得做一对 Morph：
+基础配方让画面跟着讲；招牌镜头让听众记住。一份稿只有淡入和复制页 Morph，看起来仍然单调。从下面的菜单里按"讲的时候说什么"挑，每个章节一个。搭之前读 `references/signature-moves.md` 里对应的配方（有完整的调用和坐标公式）。
 
-| 讲的时候说 | Morph 做法 |
-|---|---|
-| "原来是这样，后来改成这样" | 第一页旧架构；复制页，把被替换的组件移到页外，新组件放进来 |
-| "我们放大看其中一块" | 复制页，把那一块放大到占满版心，其余移出画面或缩小变淡 |
-| "这个数字说明了……" | 第一页数字居中放大；复制页，数字缩到左上角，右边出现解释 |
-| "接下来讲第二部分" | 每个章节页都放同一个 `!!progress` 标记，位置或宽度随章节变 |
-| "回到开头那个问题" | 结尾页复制开场页，把答案放进原来留空的位置 |
+| 讲的时候说 | 招牌镜头 | 一句话做法 |
+|---|---|---|
+| "这几块我们一个个看" | 1 聚焦轮转 | 几项全显示，`!!focus` 高亮框逐页移到下一项，讲过的变淡，Morph |
+| "我们放大看这一块" | 2 镜头推近、拉远 | 主体图命名 `!!world`，复制页按公式放大平移，Morph 1.2–1.8 秒，讲完拉回 |
+| "从 2019 年说起……" | 3 长画布平移 | 整条时间线组合成 `!!track`，每页左移一段，背景层移得少（视差） |
+| "接下来讲第二部分" | 4 卡片展开 | 目录卡片 `!!sec2` 在下一页变成整页章节头，Morph |
+| "排名变了""涨到了…" | 5 数据变形 | 矩形画柱子 `!!bar_x`，下一页改高度和位置，Morph |
+| "从 A 到 B" | 6 文字重组 | 标题同名，第二页改字，`morphWords` / `morphChars` |
+| 一条条讲要点 | 7 讲完变暗 | `"after": "dim:#BFBFBF"`，讲到下一条时上一条变灰 |
+| 一行行讲表格、清单 | 8 高亮条跟随 | 半透明高亮条在表格下面，每次点击 `PathDown` 一行，`"ease": "smooth"` |
+| "数据从这里流到那里" | 9 画线走点 | 连线 `Wipe` 画出，小圆点 `PathRight` 沿线走过去 |
+| "改造前……改造后" | 10 原地替换 | 前图 `"after": "hideOnNextClick"`，后图同一位置淡入 |
+| "关键是这个数" | 11 数字弹一下 | 第二个效果 `GrowShrink` 1.12 + `"autoReverse": true` |
+| 一句口号、产品名 | 12 逐字点题 | `"textUnit": "word"`，只用在一句 10 字以内的话上 |
+| "答案是……" | 13 遮罩揭开 | 同背景色的矩形盖住，`Wipe` 退场；或图片裁剪 Morph 展开 |
+| 问答、讨论、等待 | 14 呼吸提示 | 一个小元素 `GrowShrink` 1.05 + `autoReverse` + `repeat` |
+| 要跳着讲 | 15 交互目录 | 卡片 `link: "slide:N"`，章节末页放返回按钮 |
 
-做法（一对 Morph 只要四步）：
+挑的时候：
+
+- 招牌镜头要和讲的内容对得上。说得出"这里镜头推近，是因为要讲这个模块的内部"，才用。
+- 同一招在一份稿里可以重复（比如每章都用卡片展开），这是节奏；但一份稿至少用三种不同的招。
+- 发布会、路演多用 2、3、4、12；技术分享多用 1、2、8、9；汇报复盘多用 5、7、8、11；课件多用 1、10、13。
+
+### Morph 的基本做法
+
+镜头 1–6、13 都是 Morph。一对 Morph 只要四步：
 
 1. 在第一页里，给要变的形状起名 `!!` 开头（如 `"name": "!!kafka"`）。名字只用 ASCII，同一页里不重名。
 2. `duplicate_slide` 复制这一页。
-3. 在复制出来的页上用 `update_shape`（`left` / `top` / `width` / `height` / `fillColor` / `rotation`）改位置、大小、颜色；用 `set_text` 改字；用 `build_slide`（带 `slide`，不带 `clear`）加新内容，新内容在切换时淡入，也可以再给它们加 `afterPrevious` 的入场形成"先变形、再出字"的两拍。
-4. 设第二页 `"transition": "morph"`，时长 0.8–1.2 秒（镜头推拉 1.2–2 秒）。
+3. 在复制出来的页上用 `update_shape`（`left` / `top` / `width` / `height` / `fillColor` / `transparency` / `rotation` / `crop`）改位置、大小、颜色；用 `set_text` 改字；用 `build_slide`（带 `slide`，不带 `clear`）加新内容，新内容在切换时淡入，也可以再给它们加 `afterPrevious` 的入场形成"先变形、再出字"的两拍。
+4. 设第二页 `"transition": "morph"`，时长 0.8–1.2 秒（镜头推拉 1.2–1.8 秒）。
 
 ```json
 {"tool": "duplicate_slide", "slide": 5}
@@ -176,9 +194,17 @@ Morph 是 PowerPoint 里最像"动起来"的手段，也是 AI 做的稿子最�
 ```
 
 - 先设全篇切换，再设 Morph：`update_slide` 的 `"slides": "all"` 会把已经设好的 Morph 冲掉。
-- 原生图表不会变形，只会交叉淡变。要做"柱子长高、排名交换"，用矩形画柱子（`!!bar_华东` 这样命名）。
+- 原生图表不会变形，只会交叉淡变。要做"柱子长高、排名交换"，用矩形画柱子（镜头 5）。
 - 中间夹一页非 Morph，链条就断了。
-- 更多技法（画外进出场、取景框、转盘、手风琴、超大画布镜头）见 ppt-design 的 `references/animation.md`"平滑切换进阶"。
+- 更多 Morph 技法（画外进出场、取景框、转盘、手风琴、分屏开门）见 ppt-design 的 `references/animation.md`"平滑切换进阶"。
+
+### 编排：让动作看起来像设计过
+
+- **移动都加缓动**：路径、`Fly`、`GrowShrink` 写 `"ease": "smooth"`；入场想要"落定"感用 `"ease": "out"`。
+- **重叠而不是排队**：第二个动作在前一个快结束时开始：`withPrevious` 加 `delay`（前一个时长的 60%–80%），比 `afterPrevious` 流畅。
+- **成组的东西错峰**：一排图标、一组卡片一起出现时用 `stagger` 0.06–0.12 秒。
+- **方向一致**：内容从左往右讲，入场就从左擦入、往右移动。
+- **一拍里只有一样东西大幅移动**，其余只淡入淡出。
 
 ## 切换
 
@@ -198,7 +224,11 @@ Morph 是 PowerPoint 里最像"动起来"的手段，也是 AI 做的稿子最�
 | 强调当前讲的这一项 | `GrowShrink` 1.05–1.1、`Darken` | 0.3 秒 |
 | 让讲过的退后 | `Lighten`、`Transparency` | 0.3 秒 |
 | 离场 | `Fade` + `"exit": true` | 0.3 秒 |
-| 真实的移动 | `PathRight` 等 + `dx` / `dy` | 按距离，0.8–1.5 秒 |
+| 真实的移动 | `PathRight` 等 + `dx` / `dy` + `"ease": "smooth"` | 按距离，0.8–1.5 秒 |
+| 讲过的退后 | 任意入场 + `"after": "dim:颜色"` | — |
+| 原地换一张 | 前一个 `"after": "hideOnNextClick"` | — |
+| 弹一下 | `GrowShrink` 1.1 + `"autoReverse": true` | 0.2–0.3 秒 |
+| 一句话逐词出现 | 任意入场 + `"textUnit": "word"` | 0.5–0.8 秒 |
 
 一页之内只用一两种效果，同类内容用同一种。不用 `Bounce`、`Spin`、`Swivel`、`Wheel`、`Teeter`、`BoldFlash`、`Wave`，除非它表现的正是那个物理动作。标题、页脚、页码、装饰不加动画。
 
@@ -209,6 +239,7 @@ Morph 是 PowerPoint 里最像"动起来"的手段，也是 AI 做的稿子最�
    - `startHidden` 里没有开页就该看到的东西（标题、坐标轴、主图）；
    - 每一步的关键帧画面都成立，不会有某一拍只剩半页、或箭头先于它连接的两块出现；
    - Morph 页的 `morph.morphs` 列出了你预期移动的形状；没配上的形状会淡出淡入，把两页的名字改成同一个 `!!名字`。
+   - 用了 `after`、`autoReverse`、`repeat` 的步骤，时间线里会写"then dims""then plays backwards""repeats n×"；没写说明参数没生效。
 2. 全篇做完后，`score_design` 的 `motion` 会列出值得复看的地方（点击太多、太慢、花哨、全篇没有动画、逐项的页一次全出）。逐条对照节拍表处理。
 3. 交付时给用户一份放映提示：哪几页要点几下、哪几页是 Morph、哪几页自动播放。提醒用户在 PowerPoint 里放映一遍；你看不到真实的播放效果。
 
@@ -222,4 +253,7 @@ Morph 是 PowerPoint 里最像"动起来"的手段，也是 AI 做的稿子最�
 | 先设 Morph 再 `update_slide "all"` | Morph 被冲掉 | 先全篇，后单页 |
 | 折线图、饼图用 `category` 分步 | 报错或效果不对 | 按上面的图表表选 |
 | 给 `AnimationSettings` 赋值 | 整页动画被改写成旧格式 | 只用 `add_animation` 或 `TimeLine` |
+| 整份稿只有淡入和复制页 Morph | 动了，但每页一个样，听众记不住任何一页 | 每章挑一个招牌镜头，一份稿至少三种 |
+| 移动不加缓动、一拍接一拍排队 | 匀速、生硬，像幻灯片自动播放 | 移动写 `"ease": "smooth"`；后一个动作 `withPrevious` + `delay` 和前一个重叠 |
+| 用 `com_invoke` 改缓动、变暗、逐字 | 调用多、容易写错索引 | 直接写 `ease`、`after`、`textUnit`、`autoReverse`、`repeat` |
 | 阅读稿、PDF 交付也加逐步动画 | 读者拿到的是最终画面，逐步动画白做；带退场的内容还会叠在一起 | 阅读稿不加逐步动画，切换可留 |

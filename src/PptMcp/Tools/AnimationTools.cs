@@ -29,6 +29,11 @@ public sealed class AnimationTools(PowerPointSession ppt)
         [Description("Scale factor for GrowShrink emphasis (e.g. 1.15 for 115%).")] float? scale = null,
         [Description("Interactive trigger shape id. Supports whole-shape and paragraph animation; category/series chart builds are not supported.")] int? triggerShapeId = null,
         [Description("1-based sequence index to move this animation to.")] int? moveTo = null,
+        [Description(AnimationSpec.AfterDescription)] string? after = null,
+        [Description(AnimationSpec.TextUnitDescription)] string? textUnit = null,
+        [Description(AnimationSpec.EaseDescription)] string? ease = null,
+        [Description(AnimationSpec.RepeatDescription)] int? repeat = null,
+        [Description(AnimationSpec.AutoReverseDescription)] bool? autoReverse = null,
         [Description(Params.Presentation)] string? presentation = null,
         CancellationToken cancellationToken = default) =>
         ppt.RunAsync(presentation, p =>
@@ -39,6 +44,7 @@ public sealed class AnimationTools(PowerPointSession ppt)
                 Effect = effect, Trigger = trigger, Direction = direction, Duration = duration, Delay = delay, Exit = exit,
                 AnimateBy = animateBy, AnimateBackground = animateBackground, Stagger = stagger, Dx = dx, Dy = dy, Scale = scale,
                 TriggerShapeId = triggerShapeId, MoveTo = moveTo,
+                After = after, TextUnit = textUnit, Ease = ease, Repeat = repeat, AutoReverse = autoReverse,
             });
             using var charts = new ChartXmlReader(p, target);
             return Json.Serialize(AnimationBuilder.Describe(target, charts));
