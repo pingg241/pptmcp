@@ -30,6 +30,8 @@
 
 一页最多用两档。档位写进方向卡，后面每页照抄。深色背景上阴影看不见，改用亮边（1pt 白线，透明 0.6–0.8）或微弱的外发光来分层。
 
+这四档就是 `build_slide` 元素和 `update_shape` 的 `elevation` 参数（1–4，0 去掉阴影），一个参数设好偏移、模糊、大小和透明度；`"shadow": true` 等于 2 档。只有要换颜色、方向或做下面那些特殊阴影时，才用 `com_invoke` 逐项设。
+
 ```json
 {"tool": "com_invoke", "path": "Slides(3).Shapes(\"Card\").Shadow.Visible", "action": "set", "value": -1}
 {"tool": "com_invoke", "path": "Slides(3).Shapes(\"Card\").Shadow.Blur", "action": "set", "value": 10}

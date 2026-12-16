@@ -20,6 +20,7 @@ description: 用 pptmcp 新建、重做或美化 PowerPoint。根据用途、受
 1. **明确用途**：从用户信息确定受众、投影 / 屏幕共享 / 独立阅读、时长、品牌模板和已有素材。缺失的信息确实影响设计时再问。有指定模板用 `create_presentation` 的 `templatePath`。
 2. **组织内容**：列出各页要让人理解的事，以及支持它的证据。现场讲解控制信息量；阅读材料保留必要上下文。见 `references/writing.md`。
 3. **定视觉方向**：用 `references/direction.md` 的简短方向卡说明选择依据。方向不明确时，比较两个适合任务的构思再选；明确时直接做。色板和字体可以参考 `references/styles.md`，也可以自行定义。
+   - **接着写视觉系统卡**（`references/visual-system.md`）：气质参照、主色占多大面积、字号表、每页的三层、一种形状母题、卡片海拔、点缀词汇，以及从 `references/layout-gallery.md` 选出的 6–10 种页型和整份稿的页型序列。后面每页照卡搭，不每页重新发明，也不全篇一个骨架。
 4. **搭建**：`create_presentation` → `set_theme` → 按需设置母版 → `build_slide`。需要探索构图时，先做好一张有代表性的内容页，渲染确认后再延展到全篇。
    - 内容布局参考 `references/layout.md`，封面和大字页参考 `references/covers.md`；
    - 图表和文字参考 `references/charts.md`、`references/typography.md`；
@@ -36,6 +37,8 @@ description: 用 pptmcp 新建、重做或美化 PowerPoint。根据用途、受
 
 | 需要 | 读 |
 |---|---|
+| 稿子做出来平、旧、像 Markdown；要定一套丰富而不杂乱的视觉系统 | `references/visual-system.md`（先读） |
+| 有层次的整页骨架：色场封面、分屏结论、色带跨层卡片、面板图示、斜切图文、Bento 等 14 种 | `references/layout-gallery.md` |
 | 合并形状、任意曲线、编辑顶点、渐变深挖、控点 | `references/shapes.md` |
 | 图片裁剪、蒙版、人在字前、调色、毛玻璃、样机 | `references/pictures.md` |
 | 阴影层次、发光倒影、材质、三维、文字特效 | `references/effects.md` |
@@ -88,6 +91,16 @@ description: 用 pptmcp 新建、重做或美化 PowerPoint。根据用途、受
 - 米色纸面 + 宋体标题 + 一个锈红或朱红强调色 + 标题旁的小色条 + 右上角页眉小字，被当成"有质感"的通用答案；
 - 从头到尾同一个骨架：顶部标题，下面左文右图或三栏卡片。
 
+反方向的默认组合更常见，也更难察觉，观众会把它读成"像 Markdown""像十年前的 Office"：
+
+- 白底，每页顶上一行标题，下面几行字、几个灰框或一张默认图表；
+- 灰色细线框加箭头画的图，没有底，也没有容器；
+- 一个强调色只出现在几个小点上，主色没有面积；
+- 全篇只有两三种字号，标题和正文差不到两倍；
+- 卡片用了阴影，却是模糊为 0 的硬投影（用 `elevation`，不要只开 `shadow` 再不管）。
+
+避开前一组时不要退到这一组。两组的共同解法是先写视觉系统卡（`references/visual-system.md`）：系统要窄（一种母题、两个字族、固定色槽），变化要大（尺度、明暗、页型）。
+
 内容、品牌、素材或用户要求它们时，照用。没有这些理由时，不要把它们当起手式；用到其中一项，在方向卡的"依据与取舍"里写一句它对这份稿的作用。连着做几份稿时，每份都从这份的素材和用途重新起步，不沿用上一份的组合。
 
 ## pptmcp 配方
@@ -123,7 +136,7 @@ description: 用 pptmcp 新建、重做或美化 PowerPoint。根据用途、受
 ## 可选能力
 
 - `fillColor` 和 `background` 支持多色线性渐变，每个颜色可带透明度（`@` 后面是透明度，0 不透明、1 全透明），如 `"dark1@0.15,dark1@1,0"`；径向渐变用 `"radial:accent1@0.5,light1@1"`；原生图案用 `"pattern:5Percent,light2,light1"`。纯色、硬边衬底、渐变或柔边都可用，按可读性和视觉效果选择，见 `references/backgrounds.md`。
-- 元素可设置 `shadow`、`softEdge`、`rotation`、`adjustments`；表格可设置 `tableStyle: "minimal"`、`columnWidths`、`columnAligns`。按需使用，不要求每份稿出现。
+- 元素可设置 `elevation`（卡片海拔 1–4，柔和投影；`shadow: true` 等于 2 档）、`softEdge`、`rotation`、`adjustments`；表格可设置 `tableStyle: "minimal"`、`columnWidths`、`columnAligns`。按需使用，不要求每份稿出现。
 - 元素可设置 `link` 和 `hoverLink`，支持 `slide:N`、`lastViewed` 等导航；待创建的目标页会在加页、复制或导入后解析。交付前确认所有目标页都已存在。
 - `animation` 或 `animations` 支持 `stagger`、`dx` / `dy`、`scale`、`triggerShapeId`、`moveTo`。参数限制与例子见 `references/animation.md`。
 - `!!Decor ` 同时表示装饰和跨页 Morph 配对。只把不承担必要信息的元素标记为装饰，不能用改名绕过可读性检查。

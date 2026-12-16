@@ -1,6 +1,6 @@
 namespace PptMcp.Builders;
 
-/// <summary>形状的填充、填充透明度、轮廓线、阴影与柔化边缘；为 null 的项保持不变。build_slide 等的元素和 update_shape 共用。</summary>
+/// <summary>形状的填充、填充透明度、轮廓线、阴影（海拔）与柔化边缘；为 null 的项保持不变。build_slide 等的元素和 update_shape 共用。</summary>
 internal sealed record ShapePaint(
     string? Fill = null,
     float? Transparency = null,
@@ -8,14 +8,15 @@ internal sealed record ShapePaint(
     float? LineWidth = null,
     string? LineDash = null,
     bool? Shadow = null,
-    float? SoftEdge = null)
+    float? SoftEdge = null,
+    int? Elevation = null)
 {
     public const string LineDashDescription = "solid | dash | dot | dashDot | longDash";
 
     public const string TransparencyDescription = "Fill transparency 0 (opaque) – 1 (invisible)";
 
     public static ShapePaint Of(ElementSpec e) =>
-        new(e.FillColor, e.Transparency, e.LineColor, e.LineWidth, e.LineDash, e.Shadow, e.SoftEdge);
+        new(e.FillColor, e.Transparency, e.LineColor, e.LineWidth, e.LineDash, e.Shadow, e.SoftEdge, e.Elevation);
 
     public void ApplyTo(Shape shape)
     {
@@ -53,9 +54,14 @@ internal sealed record ShapePaint(
             shape.Line.DashStyle = DashStyle(LineDash);
         }
 
-        if (Shadow is { } hasShadow)
+        if (Elevation is { } level)
         {
-            shape.Shadow.Visible = Ppt.Tri(hasShadow);
+            Builders.Elevation.Apply(shape.Shadow, level);
+        }
+        else if (Shadow is { } hasShadow)
+        {
+            // 只开 Visible 是模糊为 0 的硬阴影；shadow=true 按第 2 档（卡片）的柔和阴影处理
+            Builders.Elevation.Apply(shape.Shadow, hasShadow ? 2 : 0);
         }
 
         if (SoftEdge is { } radius)

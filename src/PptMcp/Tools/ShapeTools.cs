@@ -111,7 +111,8 @@ public sealed class ShapeTools(PowerPointSession ppt)
         [Description("Outline width in points.")] float? lineWidth = null,
         [Description(ShapePaint.LineDashDescription)] string? lineDash = null,
         [Description("Arrowheads on a line: none | start | end | both")] string? arrowheads = null,
-        [Description("Drop shadow on or off.")] bool? shadow = null,
+        [Description("Soft drop shadow on or off (on = elevation 2).")] bool? shadow = null,
+        [Description(Elevation.Description)] int? elevation = null,
         [Description("Soft edge blur radius in points (e.g. 20–50 for atmospheric ambient shapes or feathered overlays).")] float? softEdge = null,
         [Description("What clicking the shape does in a slide show: " + ClickActions.Description)] string? link = null,
         [Description("What hovering over the shape does in a slide show: " + ClickActions.Description)] string? hoverLink = null,
@@ -180,7 +181,7 @@ public sealed class ShapeTools(PowerPointSession ppt)
                 shape.AlternativeText = altText;
             }
 
-            new ShapePaint(fillColor, transparency, lineColor, lineWidth, lineDash, shadow, softEdge).ApplyTo(shape);
+            new ShapePaint(fillColor, transparency, lineColor, lineWidth, lineDash, shadow, softEdge, elevation).ApplyTo(shape);
 
             if (arrowheads != null)
             {

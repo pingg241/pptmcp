@@ -88,8 +88,11 @@ public sealed class ElementSpec
     [Description("Outline / line dash: " + ShapePaint.LineDashDescription + ", e.g. dot for a menu-style leader, dash for a receipt-style separator.")]
     public string? LineDash { get; init; }
 
-    [Description("Drop shadow on or off.")]
+    [Description("Soft drop shadow on or off (on = elevation 2). For other strengths use elevation.")]
     public bool? Shadow { get; init; }
+
+    [Description(Builders.Elevation.Description)]
+    public int? Elevation { get; init; }
 
     [Description("Soft edge blur radius in points (e.g. 20–50 for atmospheric ambient shapes or feathered overlays).")]
     public float? SoftEdge { get; init; }

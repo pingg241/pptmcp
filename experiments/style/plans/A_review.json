@@ -1,0 +1,126 @@
+[
+  {"tool": "create_presentation", "aspectRatio": "16:9"},
+  {"tool": "set_theme",
+   "colors": {"dark1": "#16181D", "light1": "#FFFFFF", "dark2": "#5E6470", "light2": "#E6E8EC", "accent1": "#C2410C", "accent2": "#3A3F48", "accent3": "#8A909B", "accent4": "#C5CAD2", "accent5": "#1F5F99", "accent6": "#6E7480"},
+   "fonts": {"majorLatin": "Bahnschrift", "majorEastAsian": "微软雅黑", "minorLatin": "等线", "minorEastAsian": "等线"}},
+  {"tool": "list_layouts"},
+  {"tool": "com_invoke", "path": "SlideMaster.Shapes.Placeholders(1).Left", "action": "set", "value": 204},
+  {"tool": "com_invoke", "path": "SlideMaster.Shapes.Placeholders(1).Top", "action": "set", "value": 40},
+  {"tool": "com_invoke", "path": "SlideMaster.Shapes.Placeholders(1).Width", "action": "set", "value": 696},
+  {"tool": "com_invoke", "path": "SlideMaster.Shapes.Placeholders(1).Height", "action": "set", "value": 60},
+  {"tool": "com_invoke", "path": "SlideMaster.Shapes.Placeholders(1).TextFrame2.TextRange.Font.Size", "action": "set", "value": 30},
+  {"tool": "com_invoke", "path": "SlideMaster.Shapes.Placeholders(1).TextFrame2.MarginLeft", "action": "set", "value": 0},
+  {"tool": "com_invoke", "path": "SlideMaster.Shapes.Placeholders(1).TextFrame2.VerticalAnchor", "action": "set", "value": 1},
+  {"tool": "com_invoke", "path": "SlideMaster.Shapes.Placeholders(1).TextFrame2.TextRange.Font.Bold", "action": "set", "value": -1},
+
+  {"tool": "build_slide", "layout": "空白", "background": "dark1",
+   "notes": "（约 0.5 分钟）今天用 15 分钟复盘 Q3：先看整体和月度走势，再看区域和渠道，然后重点讲华北的问题，最后是 Q4 的目标和两项重点。",
+   "elements": [
+     {"type": "text", "name": "CoverCaption", "left": 60, "top": 48, "width": 480, "height": 20, "text": "管理层例会 · 销售复盘", "fontSize": 14, "color": "light2", "margins": "0"},
+     {"type": "text", "name": "CoverTitle", "left": 60, "top": 170, "width": 840, "height": 140, "text": "Q3 销售复盘", "fontName": "+mj-lt|+mj-ea", "fontSize": 88, "bold": true, "color": "light1", "lineSpacing": 0.9, "margins": "0", "autoFit": "none", "verticalAnchor": "bottom"},
+     {"type": "text", "name": "CoverSubtitle", "left": 60, "top": 334, "width": 840, "height": 32, "text": "业绩回顾、华北问题与 Q4 计划", "fontSize": 24, "color": "light2", "margins": "0"}
+   ]},
+  {"tool": "render_slide", "slide": 1},
+
+  {"tool": "build_slide", "layout": "仅标题", "title": "Q3 同比增长 12%，离目标还差 3 个百分点",
+   "notes": "（约 2 分钟）Q3 总销售额 4,860 万，同比增长 12%，目标完成率 97%。\n按完成率倒推，Q3 目标约 5,010 万，缺口约 150 万（推算值，请按实际目标数核对）。\n增长是有的，没达标的主要原因在华北，后面第 6 页展开。",
+   "elements": [
+     {"type": "text", "name": "TotalLabel", "left": 60, "top": 150, "width": 120, "height": 40, "text": "Q3 总销售额", "fontSize": 14, "color": "dark2", "margins": "0"},
+     {"type": "text", "name": "TotalSales", "left": 196, "top": 130, "width": 600, "height": 120, "text": "4,860[ 万元]{size=36 color=dark2}", "fontName": "+mj-lt|+mj-ea", "fontSize": 120, "bold": true, "lineSpacing": 0.8, "margins": "0", "autoFit": "none"},
+     {"type": "text", "name": "YoY", "left": 204, "top": 300, "width": 216, "height": 110, "text": "+12%\n[同比增长]{size=18 color=dark2}", "fontName": "+mj-lt|+mj-ea", "fontSize": 60, "lineSpacing": 1.0, "margins": "0", "autoFit": "none"},
+     {"type": "text", "name": "TargetRate", "left": 444, "top": 300, "width": 216, "height": 110, "text": "[97%]{color=accent1}\n[目标完成率]{size=18 color=dark2}", "fontName": "+mj-lt|+mj-ea", "fontSize": 60, "lineSpacing": 1.0, "margins": "0", "autoFit": "none"},
+     {"type": "text", "name": "GapNote", "left": 708, "top": 300, "width": 192, "height": 150, "text": "按完成率推算，Q3 目标约 5,010 万，缺口约 150 万。\n华北增长停滞是本季主要问题（第 6 页）。", "fontSize": 18, "color": "dark2", "margins": "0", "lineSpacing": 1.35, "spaceAfter": 10}
+   ]},
+  {"tool": "render_slide", "slide": 2},
+
+  {"tool": "build_slide", "layout": "仅标题", "title": "9 月单月 1,820 万，季度内逐月走高",
+   "notes": "（约 1.5 分钟）7 月 1,480 万，8 月 1,560 万，9 月 1,820 万。\n9 月比 8 月多 260 万，是三个月里最高的一个月。这个势头希望带进 Q4。",
+   "elements": [
+     {"type": "text", "name": "MonthlyUnit", "left": 60, "top": 150, "width": 120, "height": 20, "text": "单位：万元", "fontSize": 14, "color": "dark2", "margins": "0"},
+     {"type": "chart", "name": "MonthlyChart", "left": 196, "top": 140, "width": 496, "height": 320, "chartType": "column",
+      "categories": ["7 月", "8 月", "9 月"],
+      "series": [{"name": "销售额", "values": [1480, 1560, 1820], "color": "accent4", "pointColors": [null, null, "accent2"]}],
+      "legend": "none", "dataLabels": true, "labelFormat": "#,##0", "gridlines": false, "valueAxis": false, "gapWidth": 60, "chartTitle": "", "fontSize": 16},
+     {"type": "text", "name": "MonthlyNote", "left": 708, "top": 150, "width": 192, "height": 160, "text": "9 月比 7 月多 340 万，比 8 月多 260 万。\n三个月合计 4,860 万。", "fontSize": 18, "color": "dark2", "margins": "0", "lineSpacing": 1.35, "spaceAfter": 10}
+   ]},
+  {"tool": "render_slide", "slide": 3},
+
+  {"tool": "build_slide", "layout": "仅标题", "title": "华东撑起近四成销售额，华北仅增 3%，四区最慢",
+   "notes": "（约 2.5 分钟）左边看规模：华东 1,920 万，约占四成；华南 1,310 万；华北 1,050 万；西部 580 万。\n右边看增速：西部 +21%、华东 +18%、华南 +9%，华北只有 +3%。\n华北规模排第三，增速却明显掉队，这是本季要重点讨论的地方。",
+   "elements": [
+     {"type": "text", "name": "RegionTotal", "left": 60, "top": 150, "width": 120, "height": 40, "text": "四个区域\n合计 4,860 万", "fontSize": 14, "color": "dark2", "margins": "0"},
+     {"type": "text", "name": "SalesLabel", "left": 204, "top": 150, "width": 336, "height": 24, "text": "销售额（万元）", "fontSize": 16, "color": "dark2", "margins": "0"},
+     {"type": "text", "name": "GrowthLabel", "left": 564, "top": 150, "width": 336, "height": 24, "text": "同比增长", "fontSize": 16, "color": "dark2", "margins": "0"},
+     {"type": "chart", "name": "RegionSales", "left": 196, "top": 180, "width": 352, "height": 270, "chartType": "bar",
+      "categories": ["西部", "华北", "华南", "华东"],
+      "series": [{"name": "销售额", "values": [580, 1050, 1310, 1920], "color": "accent3"}],
+      "legend": "none", "dataLabels": true, "labelFormat": "#,##0", "gridlines": false, "valueAxis": false, "gapWidth": 60, "chartTitle": "", "fontSize": 16},
+     {"type": "chart", "name": "RegionGrowth", "left": 556, "top": 180, "width": 352, "height": 270, "chartType": "bar",
+      "categories": ["西部", "华北", "华南", "华东"],
+      "series": [{"name": "同比增长", "values": [21, 3, 9, 18], "color": "accent4", "pointColors": [null, "accent1", null, null]}],
+      "legend": "none", "dataLabels": true, "labelFormat": "\"+\"0\"%\"", "gridlines": false, "valueAxis": false, "gapWidth": 60, "chartTitle": "", "fontSize": 16},
+     {"type": "text", "name": "RegionNote", "left": 204, "top": 462, "width": 696, "height": 24, "text": "西部基数最小（580 万），增速 +21% 为四区最高。", "fontSize": 14, "color": "dark2", "margins": "0"}
+   ]},
+  {"tool": "render_slide", "slide": 4},
+  {"tool": "check_slide", "slide": 4},
+
+  {"tool": "build_slide", "layout": "仅标题", "title": "直销仍占近一半，线上只占 16%",
+   "notes": "（约 1.5 分钟）渠道结构：直销 46%、经销 38%、线上 16%。\n按占比推算，线上 Q3 约 780 万（推算值）。线上占比最小，是 Q4 投放的重点之一。",
+   "elements": [
+     {"type": "text", "name": "ChannelUnit", "left": 60, "top": 150, "width": 120, "height": 40, "text": "占 Q3\n销售额", "fontSize": 14, "color": "dark2", "margins": "0"},
+     {"type": "text", "name": "ChannelNote", "left": 204, "top": 150, "width": 192, "height": 180, "text": "按占比推算，线上 Q3 约 [780 万]{color=accent1}。\nQ4 线上渠道是投放重点之一。", "fontSize": 18, "color": "dark2", "margins": "0", "lineSpacing": 1.35, "spaceAfter": 10},
+     {"type": "chart", "name": "ChannelChart", "left": 412, "top": 140, "width": 496, "height": 300, "chartType": "bar",
+      "categories": ["线上", "经销", "直销"],
+      "series": [{"name": "占比", "values": [16, 38, 46], "color": "accent3", "pointColors": ["accent1", null, null]}],
+      "legend": "none", "dataLabels": true, "labelFormat": "0\"%\"", "gridlines": false, "valueAxis": false, "gapWidth": 60, "chartTitle": "", "fontSize": 16}
+   ]},
+  {"tool": "render_slide", "slide": 5},
+
+  {"tool": "build_slide", "layout": "仅标题", "title": "华北增长停滞：两个大客户续约推迟",
+   "notes": "（约 3 分钟）华北 Q3 销售额 1,050 万，同比只增长 3%，全国平均是 12%。\n主要原因是两个大客户续约推迟。\n【待补充】两家客户是谁、涉及多少金额、目前谈到哪一步、预计什么时候能续约。",
+   "elements": [
+     {"type": "text", "name": "NorthLabel", "left": 60, "top": 150, "width": 120, "height": 40, "text": "华北 Q3", "fontSize": 14, "color": "dark2", "margins": "0"},
+     {"type": "text", "name": "NorthGrowth", "left": 196, "top": 130, "width": 340, "height": 120, "text": "+3[%]{size=60}", "fontName": "+mj-lt|+mj-ea", "fontSize": 120, "bold": true, "color": "accent1", "lineSpacing": 0.8, "margins": "0", "autoFit": "none"},
+     {"type": "text", "name": "NorthContext", "left": 204, "top": 270, "width": 336, "height": 90, "text": "同比增长，全国平均 +12%\n[Q3 销售额 1,050 万，约占全国 22%]{size=16 color=dark2}", "fontSize": 20, "margins": "0", "lineSpacing": 1.3, "spaceAfter": 8},
+     {"type": "text", "name": "NorthCause", "left": 564, "top": 150, "width": 336, "height": 200, "text": "[主要原因]{size=16 color=dark2}\n两个大客户续约推迟\n[两家客户的名称、金额和预计续约时间：待补充]{size=16 color=dark2}", "fontName": "+mj-lt|+mj-ea", "fontSize": 26, "margins": "0", "lineSpacing": 1.3, "spaceAfter": 10}
+   ]},
+  {"tool": "render_slide", "slide": 6},
+
+  {"tool": "build_slide", "layout": "仅标题", "title": "Q4 目标 5,400 万，比 Q3 实际多 540 万",
+   "notes": "（约 2.5 分钟）Q4 目标 5,400 万，比 Q3 实际多 540 万，约 +11%。\n两项重点：一是华北大客户攻坚，先把续约推迟的两家拿下来；二是加大线上渠道投放，线上目前只占 16%。\n【待补充】两项重点各自的负责人、时间点和预期贡献。",
+   "elements": [
+     {"type": "text", "name": "Q4Unit", "left": 60, "top": 150, "width": 120, "height": 20, "text": "单位：万元", "fontSize": 14, "color": "dark2", "margins": "0"},
+     {"type": "chart", "name": "Q4Target", "left": 196, "top": 140, "width": 300, "height": 320, "chartType": "column",
+      "categories": ["Q3 实际", "Q4 目标"],
+      "series": [{"name": "销售额", "values": [4860, 5400], "color": "accent4", "pointColors": [null, "accent2"]}],
+      "legend": "none", "dataLabels": true, "labelFormat": "#,##0", "gridlines": false, "valueAxis": false, "gapWidth": 60, "chartTitle": "", "fontSize": 16},
+     {"type": "text", "name": "Focus1No", "left": 540, "top": 150, "width": 40, "height": 120, "text": "1", "fontName": "+mj-lt|+mj-ea", "fontSize": 26, "bold": true, "color": "accent1", "margins": "0", "autoFit": "none"},
+     {"type": "text", "name": "Focus1", "left": 588, "top": 150, "width": 312, "height": 120, "text": "**华北大客户攻坚**\n[重点跟进续约推迟的两家大客户]{size=18 color=dark2}", "fontName": "+mj-lt|+mj-ea", "fontSize": 26, "margins": "0", "autoFit": "none", "lineSpacing": 1.2, "spaceAfter": 8},
+     {"type": "text", "name": "Focus2No", "left": 540, "top": 300, "width": 40, "height": 120, "text": "2", "fontName": "+mj-lt|+mj-ea", "fontSize": 26, "bold": true, "color": "accent1", "margins": "0", "autoFit": "none"},
+     {"type": "text", "name": "Focus2", "left": 588, "top": 300, "width": 312, "height": 120, "text": "**线上渠道投放**\n[Q3 线上占 16%，约 780 万]{size=18 color=dark2}", "fontName": "+mj-lt|+mj-ea", "fontSize": 26, "margins": "0", "autoFit": "none", "lineSpacing": 1.2, "spaceAfter": 8}
+   ]},
+  {"tool": "render_slide", "slide": 7},
+
+  {"tool": "build_slide", "layout": "仅标题", "title": "Q3 整体在增长，Q4 的缺口要靠华北和线上补",
+   "notes": "（约 1.5 分钟）小结三点，然后进入讨论。\n希望会上就华北两家客户的推进方式和线上投放的资源安排达成意见。",
+   "elements": [
+     {"type": "text", "name": "Sum1No", "left": 204, "top": 140, "width": 48, "height": 100, "text": "1", "fontName": "+mj-lt|+mj-ea", "fontSize": 26, "bold": true, "color": "accent1", "margins": "0", "autoFit": "none"},
+     {"type": "text", "name": "Sum1", "left": 276, "top": 140, "width": 624, "height": 100, "text": "**Q3 同比 +12%，目标完成 97%**\n[4,860 万；9 月单月 1,820 万为季度最高]{size=18 color=dark2}", "fontName": "+mj-lt|+mj-ea", "fontSize": 26, "margins": "0", "autoFit": "none", "lineSpacing": 1.2, "spaceAfter": 8},
+     {"type": "text", "name": "Sum2No", "left": 204, "top": 240, "width": 48, "height": 100, "text": "2", "fontName": "+mj-lt|+mj-ea", "fontSize": 26, "bold": true, "color": "accent1", "margins": "0", "autoFit": "none"},
+     {"type": "text", "name": "Sum2", "left": 276, "top": 240, "width": 624, "height": 100, "text": "**华北仅 +3%，增长停滞**\n[两个大客户续约推迟，是本季的主要问题]{size=18 color=dark2}", "fontName": "+mj-lt|+mj-ea", "fontSize": 26, "margins": "0", "autoFit": "none", "lineSpacing": 1.2, "spaceAfter": 8},
+     {"type": "text", "name": "Sum3No", "left": 204, "top": 340, "width": 48, "height": 100, "text": "3", "fontName": "+mj-lt|+mj-ea", "fontSize": 26, "bold": true, "color": "accent1", "margins": "0", "autoFit": "none"},
+     {"type": "text", "name": "Sum3", "left": 276, "top": 340, "width": 624, "height": 100, "text": "**Q4 目标 5,400 万**\n[重点：华北大客户攻坚、线上渠道投放]{size=18 color=dark2}", "fontName": "+mj-lt|+mj-ea", "fontSize": 26, "margins": "0", "autoFit": "none", "lineSpacing": 1.2, "spaceAfter": 8}
+   ]},
+  {"tool": "render_slide", "slide": 8},
+
+  {"tool": "update_slide", "slides": "2-8", "slideNumber": true},
+  {"tool": "update_shape", "slide": 3, "shapeName": "MonthlyChart", "altText": "Q3 月度销售额：7 月 1,480 万，8 月 1,560 万，9 月 1,820 万，逐月走高"},
+  {"tool": "update_shape", "slide": 4, "shapeName": "RegionSales", "altText": "Q3 各区域销售额：华东 1,920 万，华南 1,310 万，华北 1,050 万，西部 580 万"},
+  {"tool": "update_shape", "slide": 4, "shapeName": "RegionGrowth", "altText": "各区域同比增长：西部 +21%，华东 +18%，华南 +9%，华北 +3% 最低"},
+  {"tool": "update_shape", "slide": 5, "shapeName": "ChannelChart", "altText": "Q3 渠道占比：直销 46%，经销 38%，线上 16%"},
+  {"tool": "update_shape", "slide": 7, "shapeName": "Q4Target", "altText": "Q3 实际 4,860 万，Q4 目标 5,400 万，多 540 万"},
+  {"tool": "score_design"},
+  {"tool": "save_presentation", "path": "C:/Users/Public/Documents/Q3销售复盘.pptx"},
+  {"tool": "export_presentation", "path": "C:/Users/Public/Documents/Q3销售复盘.pdf", "format": "pdf", "content": "slides"},
+  {"tool": "_reply", "text": "Q3 销售复盘做好了，共 8 页，已保存为 C:/Users/Public/Documents/Q3销售复盘.pptx，另导出了一份 PDF 备用。\n\n结构（按 15 分钟分配，每页的讲法和时长写在备注里）：\n1. 封面\n2. 总览：4,860 万、同比 +12%、完成率 97%\n3. 月度走势：7/8/9 月逐月走高，9 月 1,820 万\n4. 区域：销售额和同比增速并排，华北 +3% 用橙色标出\n5. 渠道：直销 46%、经销 38%、线上 16%\n6. 华北问题：+3% 和两个大客户续约推迟\n7. Q4 目标 5,400 万（比 Q3 多 540 万）和两项重点\n8. 小结与讨论\n\n设计上用白底、深灰文字，只留一个橙色专门标「需要关注的地方」（华北、线上、97%），其他数据用灰色，管理层一眼能看到问题在哪。字体用微软雅黑、Bahnschrift 和等线，会议室电脑上都有，不会走样。\n\n需要你核对或补充的：\n- 第 2 页的 Q3 目标约 5,010 万、缺口约 150 万，第 5、7 页的线上约 780 万，都是我按完成率和占比推算的，请按实际数核对。\n- 第 6 页留了「待补充」：两家大客户的名称、涉及金额和预计续约时间。补上后这一页会更有说服力。\n- 第 7 页两项重点目前只写了方向，如果有负责人、时间点或预期贡献，可以发给我加上。"}
+]
