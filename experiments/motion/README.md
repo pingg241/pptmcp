@@ -80,6 +80,34 @@
 - Morph 页没有变多，发布会那份反而从 7 页降到 2 页。招牌镜头菜单还没把 Morph 镜头推得够狠，下一步可以在节拍表里要求每章至少一个 Morph 镜头。
 - 每格只有一份稿，只能看方向。新参数的 C# 代码没在这里编译，冒烟测试要在 Windows 上跑。
 
+## 第四轮：再加 13 招，让页与页连起来（同样三个题目）
+
+用户反馈："再去调查，多加点动画设计"。又查了 BrightCarbon 的 Morph 和遮罩教程（画外进出场、按距离控制速度、裁剪取景、推拉变焦、剖面切换、自动衔接页）、少数派的轮播和聚光灯、滚动计数器的做法和动态排版（对向汇入），补了 16–28 号招牌镜头：贯穿锚点、取景框聚光、滚动计数器、画外进出场、自动衔接页、翻牌、拆解、从地平线升起、对向汇聚标题、慢推、打字机、悬停展开、分屏推开。
+
+第三轮 C 的发布会稿只有 2 页 Morph。看它的计划，原因是 skill 让模型"全篇定一个基础切换 fade"，招牌镜头又被理解成"每章一处花样"，于是大部分页之间是淡入。D 改成"同一章里相邻页默认 Morph，一半以上的页应该是 Morph 页"，加了贯穿锚点。D 跑完发现页内动画变少，E 又补了一条"Morph 只负责翻页，页内的拍照样要有缓动和重叠"。
+
+- C：第三轮的 skill（`plans/batch3/C_*`）。
+- D：加了 16–28 号招和"同章默认 Morph"。
+- E：D 再加"页内动画不能省"。
+- 计划在 `plans/batch4/`。
+
+| 三份相加 | C | D | E |
+|---|---|---|---|
+| Morph 页占翻页次数 | 8/25 | 24/24 | 25/25 |
+| Morph 带动的形状变化 | 54 | 90 | 73 |
+| 有贯穿锚点的稿 | 0/3 | 3/3 | 3/3 |
+| 镜头推近的页 | 7 | 11 | 12 |
+| 页内动画总数 | 167 | 124 | 108 |
+| 带缓动的页内动画 | 58 | 16 | 25 |
+| 重叠播放 | 90 | 42 | 52 |
+
+读法：
+
+- "同章默认 Morph"非常有效：三份稿每一页都和上一页连着，都有一个贯穿全篇的锚点，发布会稿用上了镜头推近、拆解、滚动计数器、对向汇聚标题。
+- 代价是页内动画变少：模型把移动交给了 Morph，页内的缓动和重叠明显减少。E 的补充规则只追回了一部分。
+- 新招里取景框聚光、翻牌、自动衔接页、慢推、悬停展开这次都没有被选用。
+- 每格一份稿，只能看方向。
+
 ## 还要在 Windows 上验证
 
 - 编译并跑冒烟测试（`FeatureRegressions` 里新加了 after / ease / autoReverse / repeat / textUnit 的检查）。
@@ -94,5 +122,6 @@ python3 extract_tools.py ../../src/PptMcp tools.md
 EXP_DIR=/path/to/exp python3 make_prompt.py B tech > prompt_B_tech.txt   # 交给模型跑，产出 runs/B_tech.json
 python3 sim.py plans/batch2/*.json
 python3 techniques.py plans/batch3/*.json
+python3 techniques.py plans/batch3/C_*.json plans/batch4/*.json
 python3 to_pptx.py plans/batch2/B_tech.json B_tech.pptx                    # 需要 python-pptx、lxml
 ```
