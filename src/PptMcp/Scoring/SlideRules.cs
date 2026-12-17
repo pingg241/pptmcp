@@ -29,6 +29,12 @@ internal static class SlideRules
     private const double FaintField = 1.5;
     private const float HugGap = 32;
 
+    // 比这细的线条、轮廓在投影上就是"一笔细线"
+    private const float ThinStroke = 2.5f;
+
+    // 一页的主角：最大的色块、图片、图表或大字至少占页面这么多
+    private const float HeroShare = 0.2f;
+
     private static readonly HashSet<string> CalmEffects = new(StringComparer.OrdinalIgnoreCase)
     {
         "Appear", "Fade", "FadedZoom", "Wipe", "Split", "Fly", "Float", "Ascend", "Descend", "Zoom", "Dissolve", "Peek", "RiseUp",
@@ -48,6 +54,7 @@ internal static class SlideRules
         Lines(f, marks);
         Space(f, marks);
         Fields(f, marks);
+        Depth(f, marks);
         Decorations(f, marks);
         Motion(f, marks);
         return marks;
@@ -366,6 +373,58 @@ internal static class SlideRules
             $"content runs within 32 pt of the straight edge of the faint color field {names} (on the slide or its layout): an edge barely darker than the paper " +
             "reads as a stray line or a misaligned sheet. Keep content 40+ pt from the edge, make the field a clear block, or drop it",
             hugging.SelectMany(h => f.AllParts.Contains(h.Field) ? new[] { h.Field.Id, h.Content.Id } : [h.Content.Id]).Distinct());
+    }
+
+    /// <summary>
+    /// 线条感：空心描边框、带一圈细边的色块和细连线占了画面的主要部分，填充的面却很少。PowerPoint 默认给新形状描一圈细边，
+    /// 不去掉时每个色块都带着它。整页读起来像线框图、手绘草稿。
+    /// </summary>
+    public static IEnumerable<Part> Strokes(SlideFacts f) =>
+        f.AllParts.Where(p =>
+            p.Kind == PartKind.Line && !IsRule(p) && p.LineWidth < ThinStroke ||
+            p.Kind is PartKind.Box or PartKind.Text && p.LineRgb != null && p.LineWidth < ThinStroke && p.Area >= SmallMark && !IsRule(p));
+
+    /// <summary>页上最大的"面"：有填充的色块、图片、图表、表格、图示、大字（96pt 以上按文字框算）占页面的比例。</summary>
+    public static float HeroShareOf(SlideFacts f) =>
+        f.AllParts.Where(p =>
+                p.Kind is PartKind.Picture or PartKind.Chart or PartKind.Table or PartKind.Diagram or PartKind.Media ||
+                p.Kind is PartKind.Box or PartKind.Text && p.FillRgb != null && p.Opacity >= 0.3f ||
+                p.Text is { } t && t.MaxSize >= 96)
+            .Select(p => Math.Min(p.Area, f.Area) / f.Area)
+            .DefaultIfEmpty(0)
+            .Max();
+
+    /// <summary>平：背景素面，也没有一个占到五分之一页面的面。</summary>
+    public static bool IsFlat(SlideFacts f) => !f.HasBackgroundLayer && HeroShareOf(f) < HeroShare;
+
+    // 线条感和平：都不是错误，但用户最常抱怨"扁、像线框、像 Markdown"的就是这两种页
+    private static void Depth(SlideFacts f, Marks marks)
+    {
+        var strokes = Strokes(f).ToList();
+        var hollow = strokes.Where(p => p.Kind == PartKind.Box && p.FillRgb == null && p.Area >= CardArea).ToList();
+        var ringed = strokes.Where(p => p.Kind is PartKind.Box or PartKind.Text && p.FillRgb != null).ToList();
+        var filled = f.AllParts.Count(p => p.Kind is PartKind.Box or PartKind.Text && p.FillRgb != null && p.LineRgb == null && p.Area >= CardArea ||
+            p.Kind is PartKind.Picture or PartKind.Chart or PartKind.Table);
+
+        marks.When(ringed.Count >= 2,
+            $"{ringed.Count} filled shapes also carry a thin outline: a fill plus a hairline ring reads as an old-Office or wireframe drawing. " +
+            "Drop the outline (lineColor none) and separate shapes by fill, tone and elevation",
+            ringed.Select(p => p.Id));
+        marks.When(strokes.Count >= 6 && strokes.Count > 2 * filled,
+            $"{strokes.Count} thin lines and outlined boxes against {filled} filled areas: the page reads as a line drawing. " +
+            "Turn boxes into filled blocks, make connectors few and thick (3pt+, accent) or replace them with chevrons and adjacency (references/visual-system.md)",
+            strokes.Select(p => p.Id));
+        marks.When(hollow.Count >= 2 && strokes.Count < 6,
+            $"{hollow.Count} empty outlined boxes: outline-only containers read as a wireframe. Fill them (light2, a tint, or white on a tinted ground with elevation)",
+            hollow.Select(p => p.Id));
+
+        if (f.AllParts.Any())
+        {
+            var share = HeroShareOf(f);
+            marks.When(!f.HasBackgroundLayer && share < HeroShare,
+                $"bare background and the largest shape, picture or chart covers only {share:P0} of the slide: nothing leads and the page reads flat. " +
+                "Give it one hero (a color field, a large picture or chart, oversized type) covering about a third of the page, or a background layer");
+        }
     }
 
     private static void Decorations(SlideFacts f, Marks marks)

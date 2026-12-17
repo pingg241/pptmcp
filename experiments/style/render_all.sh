@@ -7,6 +7,7 @@ mkdir -p "$out"
 for f in "$plans"/*.json; do
   b=$(basename "$f" .json); flag=""
   [[ $b == A_* ]] && flag="--old-shadow"   # condition A ran with the old tools: shadow:true was a hard shadow
+  [[ $b == [AB]_* ]] && flag="$flag --default-outline"   # A and B ran before shapes lost the default theme outline
   python3 "$here/render.py" "$f" "$out/$b.pptx" $flag | grep -v Decorative || true
 done
 (cd "$out" && timeout 600 soffice --headless --convert-to pdf ./*.pptx >/dev/null 2>&1)

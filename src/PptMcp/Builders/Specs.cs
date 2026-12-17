@@ -76,7 +76,7 @@ public sealed class ElementSpec
     [Description(FillDescription)]
     public string? FillColor { get; init; }
 
-    [Description("Outline / line color: " + ColorValue.Description + ", or 'none'.")]
+    [Description("Outline / line color: " + ColorValue.Description + ", or 'none'. Shapes have no outline unless lineColor, lineWidth or lineDash is given; a filled shape rarely needs one.")]
     public string? LineColor { get; init; }
 
     [Description("Outline / line width in points.")]

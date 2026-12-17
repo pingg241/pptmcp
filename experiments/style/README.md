@@ -53,18 +53,54 @@
 - **新出现的问题**：B 的几张卡片文字偏挤（物理课结尾第二张卡、练习题第一题），季度复盘"4,860 万"在窄栏里换行。丰富之后更需要渲染检查。
 - 每格一份稿，只能看方向。渲染器是近似：LibreOffice 的字体、阴影和 PowerPoint 不完全一样，图片是占位块。
 
+## 第二轮：去掉"手绘线条感"（C 条件）
+
+用户看了第一轮的样稿，觉得还是扁、像手绘的线条。原因有三条：
+
+- **形状默认带细边框**。`add_element` 以前不写 `lineColor` 时，PowerPoint 给每个形状套主题的默认轮廓（accent1 深色、约 1pt）。填色卡片、色块、圆点全被描了一圈细线，看起来像线框图。第一轮的渲染器没画这圈线，所以近似图比真实效果好看，这里补上了 `--default-outline` 重现它。
+- **细线箭头和描边框太多**。B 的技术分享一份稿就有 18 处 2.5pt 以下的细线和描边。
+- **没有图像层，也没有主角**。很多页只有字和小方块，没有一样东西占到页面的五分之一。
+
+这一轮改了什么：
+
+- 代码：形状不写 `lineColor` / `lineWidth` / `lineDash` 时去掉轮廓；`elevation: 5` 是硬投影（贴纸感）；评分加了"线条感"和"平"的提示（细线多、细边框多、整页没底层也没主角、连续几页都平）。
+- skill：`visual-system.md` 加了四条硬规则（填充不描边、每页一个主角、每页有底层、细线预算）；新增 `presets.md`（10 套起手系统）和 `human-touch.md`（人味：具体的东西、有口吻的字、材料和光、一两处有意的不规整、配方和预算）；`layout-gallery.md` 加了 4 种页型（箭头块流程、照片拼贴、柔光+主角物件、巨字主角），流程页和时间线改成填色节点和粗箭头。
+
+结果（B 按旧行为渲染，带默认轮廓；C 是新 skill、新默认）：
+
+| 稿 | 2.5pt 以下的细线和描边 | 带细轮廓的形状 | 有主角的页 | 没底层也没主角的页 | 硬投影 | 柔和投影 |
+|---|---|---|---|---|---|---|
+| B 技术分享 | 18 | 16 | 6/10 | 1 | 0 | 5 |
+| C 技术分享 | 0 | 0 | 6/9 | 0 | 1 | 11 |
+| B 季度复盘 | 3 | 3 | 6/8 | 0 | 0 | 5 |
+| C 季度复盘 | 0 | 0 | 7/8 | 0 | 0 | 4 |
+| B 新品发布 | 5 | 5 | 3/9 | 4 | 0 | 0 |
+| C 新品发布 | 0 | 0 | 9/9 | 0 | 1 | 0 |
+| B 物理课 | 20 | 4 | 9/11 | 0 | 0 | 5 |
+| C 物理课 | 0 | 0 | 10/11 | 0 | 2 | 17 |
+
+（物理课的光路是 3pt 的线，不算细线。口径见 `stats.py`，加 `--default-outline` 时把没写边框的形状算作有边框。）
+
+对比图在 `compare/before_after_*.jpg`，上半是 B，下半是 C。读法：
+
+- **线框感没了**。四份稿的细线和细边框都从几处到二十处降到 0，卡片靠填色和投影分层。
+- **人味最明显的是物理课**：便利贴（黄色卡片、轻微旋转、投影）、马克笔划重点、圆形"答案"贴纸。发布会用了"首发价"硬投影贴纸。季度复盘和技术分享按预算只用了具体的数字、有口吻的标题和节奏，没有加装饰。
+- **还有毛病**：发布会价格页 180pt 的"¥349"在 400pt 宽的框里换行了；图片仍是占位块，真照片放进去才能看出图像层的效果。
+
 ## 还要在 Windows 上验证
 
 - 编译 `Elevation.cs` 及 `ShapePaint`、`Specs`、`ShapeTools` 的改动，跑一次冒烟测试（`shadow: true` 仍然可用，现在应是柔和投影）。
 - 用 `elevation: 1–4` 各做一张卡片，在 PowerPoint 里看投影是否柔和、不发脏。
 - 照 `layout-gallery.md` 的 14 个 JSON 各建一页，确认渲染和 `check_slide` 都正常。
 - 用 B 条件真实做一两份稿，看和这里的近似图是否一致。
+- 第二轮：确认不写 `lineColor` 的形状确实没有轮廓，写了 `lineColor` 或 `lineWidth` 的仍有；`elevation: 5` 是右下方向的硬投影；`check_slide` / `score_deck` 的新提示（细线、细边框、平）不误报。
+- 照 `layout-gallery.md` 新的 §15–§18 和 `human-touch.md`、`presets.md` 里的 JSON 各建一页。
 
 ## 复现
 
 ```bash
 python3 extract_tools.py ../../src/PptMcp tools.md
 EXP_DIR=/path/to/exp python3 make_prompt.py B tech > prompt_B_tech.txt   # 交给模型跑，产出 runs/B_tech.json
-./render_all.sh plans out                                                 # 需要 python-pptx、lxml、LibreOffice、poppler、ImageMagick
-python3 stats.py plans/*.json
+./render_all.sh plans out   # A、B 自动加 --default-outline；需要 python-pptx、lxml、LibreOffice、poppler、ImageMagick
+python3 stats.py --default-outline plans/B_*.json; python3 stats.py plans/C_*.json
 ```

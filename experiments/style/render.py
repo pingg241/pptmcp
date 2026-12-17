@@ -4,8 +4,10 @@ soft edges, elevation shadows, rotation, adjustments, light-markdown text, chart
 Pictures are drawn as neutral placeholders (the dry run has no real images), the same way for every condition.
 Animations and transitions are ignored: this renderer is for comparing the static look.
 
-Usage: python3 render.py PLAN.json OUT.pptx [--old-shadow]
-  --old-shadow  draw `shadow: true` the way the tools did before `elevation` existed (hard shadow, no blur)."""
+Usage: python3 render.py PLAN.json OUT.pptx [--old-shadow] [--default-outline]
+  --old-shadow       draw `shadow: true` the way the tools did before `elevation` existed (hard shadow, no blur).
+  --default-outline  give shapes without lineColor/lineWidth/lineDash PowerPoint's default theme outline
+                     (accent1 at 50% shade, 1pt), the way add_element drew them before this change."""
 import copy, json, re, sys
 from lxml import etree
 from pptx import Presentation
@@ -205,8 +207,8 @@ class Deck:
 
 # ---------- rendering
 class Renderer:
-    def __init__(self, deck, old_shadow):
-        self.d, self.old_shadow = deck, old_shadow
+    def __init__(self, deck, old_shadow, default_outline=False):
+        self.d, self.old_shadow, self.default_outline = deck, old_shadow, default_outline
 
     def render(self, out):
         prs = Presentation()
@@ -310,7 +312,7 @@ class Renderer:
                         sh.adjustments[i] = v
             if t == "image" or (t in ("media", "smartart", "icon")):
                 e = dict(e, fillColor=e.get("fillColor") or "C:/placeholder.png")
-            self.paint(sh, e, default_fill="accent1")
+            self.paint(sh, e, default_fill="accent1", theme_outline=self.default_outline and t == "shape")
             if e.get("text"):
                 self.text_shape(sh, dict({"verticalAnchor": "middle", "align": "center"}, **e))
             elif t == "image":
@@ -327,7 +329,7 @@ class Renderer:
             NS, round(float(width) * EMU), self.d.clr(color), '<a:prstDash val="%s"/>' % d if d else "",
             '<a:headEnd type="triangle"/>' if head else "", '<a:tailEnd type="triangle"/>' if tail else "")
 
-    def paint(self, sh, e, default_fill):
+    def paint(self, sh, e, default_fill, theme_outline=False):
         el = sh._element
         style = el.find("{%s}style" % PNS)
         if style is not None:
@@ -340,6 +342,9 @@ class Renderer:
         fx = self.d.fill_xml(fill, e.get("transparency")) if fill is not None else "<a:noFill/>"
         spPr.append(etree.fromstring("<w %s>%s</w>" % (NS, fx))[0])
         lc = e.get("lineColor")
+        if theme_outline and lc is None and e.get("lineWidth") is None and e.get("lineDash") is None:
+            r, g, b = (int(self.d.rgb("accent1")[i:i + 2], 16) // 2 for i in (0, 2, 4))
+            lc = "#%02X%02X%02X" % (r, g, b)
         if lc and lc != "none":
             spPr.append(etree.fromstring(self.line_xml(lc, e.get("lineWidth", 1), e.get("lineDash"))))
         else:
@@ -348,7 +353,9 @@ class Renderer:
         lvl = e.get("elevation")
         if lvl is None and e.get("shadow") is not None:
             lvl = "hard" if (e["shadow"] and self.old_shadow) else (2 if e["shadow"] else 0)
-        if lvl == "hard":
+        if lvl is not None and str(lvl) == "5":
+            eff.append('<a:outerShdw blurRad="0" dist="%d" dir="2700000" algn="tl" rotWithShape="0"><a:srgbClr val="000000"><a:alpha val="90000"/></a:srgbClr></a:outerShdw>' % round(6 * 1.4142 * EMU))
+        elif lvl == "hard":
             eff.append('<a:outerShdw blurRad="0" dist="%d" dir="2700000" algn="tl" rotWithShape="0"><a:srgbClr val="000000"><a:alpha val="50000"/></a:srgbClr></a:outerShdw>' % (3 * EMU))
         elif lvl:
             oy, blur, size, tr = ELEVATION[int(lvl)]
@@ -541,7 +548,7 @@ def main():
     deck = Deck()
     for c in json.load(open(plan, encoding="utf-8")):
         deck.apply(c)
-    Renderer(deck, "--old-shadow" in sys.argv).render(out)
+    Renderer(deck, "--old-shadow" in sys.argv, "--default-outline" in sys.argv).render(out)
     for n in deck.notes:
         print("note:", n)
 

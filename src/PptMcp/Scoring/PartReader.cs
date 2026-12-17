@@ -73,7 +73,8 @@ internal static partial class PartReader
             fillRgb,
             opacity,
             lineRgb,
-            text);
+            text,
+            lineRgb != null ? Ppt.Try(() => shape.Line.Weight) : 0);
     }
 
     private static PartKind KindOf(Shape shape)

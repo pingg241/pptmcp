@@ -16,7 +16,7 @@ internal enum PartKind
     Other,
 }
 
-/// <summary>评分用到的一个形状的事实（组合已展开）。颜色都是 PowerPoint 的 BGR 整数；Opacity 是填充的不透明度（1 是不透明）。</summary>
+/// <summary>评分用到的一个形状的事实（组合已展开）。颜色都是 PowerPoint 的 BGR 整数；Opacity 是填充的不透明度（1 是不透明）；LineWidth 是看得见的轮廓或线条的粗细（磅），没有轮廓时为 0。</summary>
 internal sealed record Part(
     int Id,
     string Name,
@@ -29,7 +29,8 @@ internal sealed record Part(
     int? FillRgb,
     float Opacity,
     int? LineRgb,
-    TextFacts? Text)
+    TextFacts? Text,
+    float LineWidth = 0)
 {
     public float Area => Rect.Width * Rect.Height;
 

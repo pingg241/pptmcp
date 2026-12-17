@@ -1,4 +1,4 @@
-# 页型库：14 种有层次的页面骨架
+# 页型库：18 种有层次的页面骨架
 
 `layout.md` 讲版心和分栏，这一篇给**整页骨架**：每种都写好了底层、中层、上层，坐标按 960 × 540 磅，颜色全用主题色名，换主题就换了气质。先在视觉系统卡（`visual-system.md`）里选出本稿要用的 6–10 种，再照着搭。
 
@@ -8,7 +8,8 @@
 
 - 主题按 `styles.md` 分工：`light1` 底、`dark1` 字、`light2` 浅色面、`dark2` 次要字、`accent1` 主色。色场页上的字用 `light1`。
 - 名字以 `Decor ` 开头的是背景层，放在 elements 最前面；需要跨页平滑移动的用 `!!Decor `。
-- `elevation` 是卡片海拔（1 贴地、2 卡片、3 悬浮、4 弹层），会生成柔和的投影；写 `"shadow": true` 等于 2 档。深色底上不用投影，改用 1pt 浅色描边。
+- `elevation` 是卡片海拔（1 贴地、2 卡片、3 悬浮、4 弹层），会生成柔和的投影；写 `"shadow": true` 等于 2 档；5 是右下错开的硬投影，给贴纸、海报风卡片。深色底上柔和投影看不出来，改用比底亮一档的实心面板。
+- 形状默认没有轮廓。这里所有的卡片、节点、标签都靠填充和海拔分层，不描边（`visual-system.md` 第 0 节）。
 - 标题字体写 `"fontName": "+mj-lt|+mj-ea"`，跟着主题走。
 
 ## 先排节奏，再搭页
@@ -30,7 +31,8 @@
 ```
 
 - 同一页型最多连用两页（成组比较的案例除外，那时保持一样是对的）。
-- 底层不是素面的页至少占三分之一。
+- 每页都有底层；满版色场、满版图这类"重"的页至少占三分之一。
+- 每页写出它的主角（上表"焦点"一栏），主角要占到约三分之一的画面。
 - 每 3–4 页有一个"重拍"：色场页、章节页、大数字、满版图。
 - 标题不必每页都在顶上：分屏页标题在色场里，章节页没有常规标题，大数字页标题是一行小字。
 
@@ -109,20 +111,21 @@
 
 ## 6. 面板图示（架构、流程、关系图）
 
-底层纹理或渐变，中层一块大白面板（`elevation` 2），图画在面板里。比直接在白底上画框线多了"图纸放在桌面上"的层次。
+底层纹理或渐变，中层一块大白面板（`elevation` 2），图画在面板里。节点全是实心块：普通节点浅色、核心节点主色或深色，不描边。连线 4pt 主色，只画有方向的数据流；三个并列的下游挨着叠放，共用一根箭头。
 
 ```json
 {"tool": "build_slide", "layout": "仅标题", "title": "现在：订单一变化就发事件，下游订阅", "background": "pattern:SmallGrid,light2,light1", "elements": [
   {"type": "shape", "name": "Decor panel", "shapeType": "roundedRectangle", "adjustments": [0.03], "left": 60, "top": 130, "width": 840, "height": 360, "fillColor": "light1", "lineColor": "none", "elevation": 2},
-  {"type": "shape", "name": "Svc", "shapeType": "roundedRectangle", "adjustments": [0.12], "left": 100, "top": 270, "width": 150, "height": 70, "fillColor": "light1", "lineColor": "dark1", "lineWidth": 1.5, "text": "订单服务", "fontSize": 18, "color": "dark1"},
-  {"type": "arrow", "left": 250, "top": 305, "width": 110, "height": 0, "lineColor": "accent1", "lineWidth": 2.5},
+  {"type": "shape", "name": "Svc", "shapeType": "roundedRectangle", "adjustments": [0.12], "left": 100, "top": 270, "width": 150, "height": 70, "fillColor": "light2", "text": "订单服务", "fontSize": 18, "color": "dark1"},
+  {"type": "arrow", "left": 250, "top": 305, "width": 110, "height": 0, "lineColor": "accent1", "lineWidth": 4},
+  {"type": "arrow", "left": 560, "top": 305, "width": 120, "height": 0, "lineColor": "accent1", "lineWidth": 4},
   {"type": "shape", "name": "Topic", "shapeType": "roundedRectangle", "adjustments": [0.12], "left": 360, "top": 255, "width": 200, "height": 100, "fillColor": "dark1", "lineColor": "none", "text": "Kafka\n订单事件", "fontSize": 18, "color": "light1"},
   {"type": "shape", "shapeType": "roundedRectangle", "adjustments": [0.5], "left": 680, "top": 170, "width": 180, "height": 50, "fillColor": "light2", "lineColor": "none", "text": "下游 A", "fontSize": 16, "color": "dark1"},
   {"type": "shape", "shapeType": "roundedRectangle", "adjustments": [0.5], "left": 680, "top": 280, "width": 180, "height": 50, "fillColor": "light2", "lineColor": "none", "text": "下游 B", "fontSize": 16, "color": "dark1"},
   {"type": "shape", "shapeType": "roundedRectangle", "adjustments": [0.5], "left": 680, "top": 390, "width": 180, "height": 50, "fillColor": "light2", "lineColor": "none", "text": "下游 C", "fontSize": 16, "color": "dark1"}]}
 ```
 
-连线用 `arrow`；面板里只放图，说明放面板外或面板底部一行。
+面板里只放图，说明放面板外或面板底部一行。图里超过三根线时，先想能不能用相邻、分组的色块或第 15 节的箭头块代替。
 
 ## 7. 满版图 + 渐变遮罩
 
@@ -191,14 +194,14 @@
 
 ## 11. 横穿流程 / 时间线
 
-一条主色带横穿全宽，节点压在带上，说明在带的上下交替。
+一条主色带横穿全宽，实心节点压在带上（已完成的用主色、未到的用白色加海拔），说明在带的上下交替。
 
 ```json
 {"tool": "build_slide", "layout": "仅标题", "title": "迁移分三步，3 周灰度", "elements": [
   {"type": "shape", "name": "Decor rail", "shapeType": "rectangle", "left": 0, "top": 282, "width": 960, "height": 16, "fillColor": "accent1", "lineColor": "none"},
-  {"type": "shape", "shapeType": "ellipse", "left": 130, "top": 258, "width": 64, "height": 64, "fillColor": "light1", "lineColor": "accent1", "lineWidth": 4, "text": "1", "fontSize": 24, "bold": true, "color": "accent1"},
-  {"type": "shape", "shapeType": "ellipse", "left": 448, "top": 258, "width": 64, "height": 64, "fillColor": "light1", "lineColor": "accent1", "lineWidth": 4, "text": "2", "fontSize": 24, "bold": true, "color": "accent1"},
-  {"type": "shape", "shapeType": "ellipse", "left": 766, "top": 258, "width": 64, "height": 64, "fillColor": "accent1", "lineColor": "accent1", "lineWidth": 4, "text": "3", "fontSize": 24, "bold": true, "color": "light1"},
+  {"type": "shape", "shapeType": "ellipse", "left": 126, "top": 254, "width": 72, "height": 72, "fillColor": "accent1", "elevation": 2, "text": "1", "fontSize": 26, "bold": true, "color": "light1"},
+  {"type": "shape", "shapeType": "ellipse", "left": 444, "top": 254, "width": 72, "height": 72, "fillColor": "accent1", "elevation": 2, "text": "2", "fontSize": 26, "bold": true, "color": "light1"},
+  {"type": "shape", "shapeType": "ellipse", "left": 762, "top": 254, "width": 72, "height": 72, "fillColor": "light1", "elevation": 3, "text": "3", "fontSize": 26, "bold": true, "color": "accent1"},
   {"type": "text", "left": 60, "top": 150, "width": 204, "height": 90, "text": "**双写**\n新旧链路同时写", "fontSize": 18, "color": "dark1", "align": "center", "lineSpacing": 1.35},
   {"type": "text", "left": 378, "top": 340, "width": 204, "height": 90, "text": "**灰度 3 周**\n下游逐个切到 Kafka", "fontSize": 18, "color": "dark1", "align": "center", "lineSpacing": 1.35},
   {"type": "text", "left": 696, "top": 150, "width": 204, "height": 90, "text": "**下线轮询**\n只剩事件驱动", "fontSize": 18, "color": "dark1", "align": "center", "lineSpacing": 1.35}]}
@@ -231,6 +234,61 @@
 ## 14. 结尾
 
 和封面呼应：同一个母题、同一个底层，换成收束的一句话或联系方式。不需要"谢谢观看"时，用最后一个结论做结尾。
+
+## 15. 箭头块流程
+
+顺序关系用一排实心的 `chevron` 块，不用"框 + 细箭头 + 框"。块本身就是箭头，颜色由浅到深表示推进，最后一块是主色。
+
+```json
+{"tool": "build_slide", "layout": "仅标题", "title": "迁移分四步，每一步都能回退", "background": "light2", "elements": [
+  {"type": "shape", "shapeType": "chevron", "adjustments": [0.28], "left": 40, "top": 170, "width": 250, "height": 130, "fillColor": "#FFFFFF", "elevation": 1, "text": "**双写**\n第 1 周", "fontSize": 18, "color": "dark1"},
+  {"type": "shape", "shapeType": "chevron", "adjustments": [0.28], "left": 260, "top": 170, "width": 250, "height": 130, "fillColor": "accent3", "text": "**影子读**\n第 2 周", "fontSize": 18, "color": "light1"},
+  {"type": "shape", "shapeType": "chevron", "adjustments": [0.28], "left": 480, "top": 170, "width": 250, "height": 130, "fillColor": "accent2", "text": "**灰度切流**\n第 3–4 周", "fontSize": 18, "color": "light1"},
+  {"type": "shape", "shapeType": "chevron", "adjustments": [0.28], "left": 700, "top": 170, "width": 230, "height": 130, "fillColor": "accent1", "elevation": 2, "text": "**下线轮询**\n第 5 周", "fontSize": 18, "bold": true, "color": "light1"},
+  {"type": "text", "left": 60, "top": 340, "width": 840, "height": 120, "text": "每一步都留着旧链路：对账不一致超过万分之一，就切回上一步。", "fontSize": 20, "color": "dark1", "lineSpacing": 1.4, "margins": "0"}]}
+```
+
+第一块是 `pentagonArrow`（平头）也可以。块之间的重叠量 = 块宽 × 0.12 左右，让尖角嵌进下一块的凹口。
+
+## 16. 照片拼贴
+
+一到三张照片，色纸垫底、拍立得白边、微歪，旁边是一句话。团队、活动、案例、用户故事用它代替"图标 + 三行字"。
+
+```json
+{"tool": "build_slide", "layout": "空白", "background": "pattern:5Percent,light2,light1", "elements": [
+  {"type": "shape", "name": "Decor paper", "shapeType": "rectangle", "left": 96, "top": 84, "width": 380, "height": 330, "fillColor": "accent1", "rotation": -3},
+  {"type": "image", "name": "Photo A", "path": "C:/assets/onsite-1.jpg", "left": 80, "top": 70, "width": 380, "height": 330, "elevation": 2},
+  {"type": "image", "name": "Photo B", "path": "C:/assets/onsite-2.jpg", "left": 400, "top": 300, "width": 220, "height": 180, "lineColor": "#FFFFFF", "lineWidth": 10, "elevation": 3, "rotation": 4},
+  {"type": "text", "left": 650, "top": 120, "width": 260, "height": 200, "text": "**凌晨两点的机房**\n切流那晚，6 个人守到天亮，一单没丢。", "fontSize": 22, "color": "dark1", "lineSpacing": 1.4, "margins": "0"}]}
+```
+
+照片要真实（用户给的、现场拍的）；没有照片时不要用这一页，换成第 3 或第 4 节。
+
+## 17. 柔光 + 主角物件（暗场）
+
+深色底，主角是一件物件（产品照片、透明底的生成图、大图形），背后一团同色柔光，文字在另一侧。发布会、作品、硬件、品牌。
+
+```json
+{"tool": "build_slide", "layout": "空白", "elements": [
+  {"type": "shape", "name": "Decor glow", "shapeType": "ellipse", "left": 470, "top": 30, "width": 480, "height": 480, "fillColor": "accent1", "transparency": 0.8, "softEdge": 80},
+  {"type": "image", "name": "Hero", "path": "C:/assets/product-cutout.png", "left": 560, "top": 50, "width": 300, "height": 440},
+  {"type": "text", "left": 60, "top": 170, "width": 440, "height": 120, "text": "杯盖就是\n一块触控屏", "fontSize": 48, "bold": true, "color": "dark1", "fontName": "+mj-lt|+mj-ea", "lineSpacing": 1.1, "margins": "0"},
+  {"type": "text", "left": 60, "top": 320, "width": 400, "height": 60, "text": "抬手就看到水温，再也不用拧开试。", "fontSize": 20, "color": "dark2", "margins": "0"}]}
+```
+
+没有物件图时，主角可以是一个巨大的数字或一枚实心大圆环（`donut`），光照样打在它背后。
+
+## 18. 巨字主角
+
+一页只有一个字、一个数或一个词，大到出血，说明是一行小字。用在转折、口号、章节、"一句话总结"。
+
+```json
+{"tool": "build_slide", "layout": "空白", "background": "accent1", "elements": [
+  {"type": "text", "name": "Decor giant", "left": -30, "top": 20, "width": 1020, "height": 420, "text": "6×", "fontSize": 360, "bold": true, "color": "light1", "margins": "0"},
+  {"type": "text", "left": 60, "top": 440, "width": 840, "height": 60, "text": "高峰期，轮询打到数据库的请求是真实业务的 6 倍", "fontSize": 24, "bold": true, "color": "light1", "margins": "0"}]}
+```
+
+巨字用标题字体的最粗字重；数字比文字更适合出血。全篇用一两次，太多就不再是"重拍"。
 
 ## 组合时的检查
 

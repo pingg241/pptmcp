@@ -20,14 +20,17 @@ description: 用 pptmcp 新建、重做或美化 PowerPoint。根据用途、受
 1. **明确用途**：从用户信息确定受众、投影 / 屏幕共享 / 独立阅读、时长、品牌模板和已有素材。缺失的信息确实影响设计时再问。有指定模板用 `create_presentation` 的 `templatePath`。
 2. **组织内容**：列出各页要让人理解的事，以及支持它的证据。现场讲解控制信息量；阅读材料保留必要上下文。见 `references/writing.md`。
 3. **定视觉方向**：用 `references/direction.md` 的简短方向卡说明选择依据。方向不明确时，比较两个适合任务的构思再选；明确时直接做。色板和字体可以参考 `references/styles.md`，也可以自行定义。
-   - **接着写视觉系统卡**（`references/visual-system.md`）：气质参照、主色占多大面积、字号表、每页的三层、一种形状母题、卡片海拔、点缀词汇，以及从 `references/layout-gallery.md` 选出的 6–10 种页型和整份稿的页型序列。后面每页照卡搭，不每页重新发明，也不全篇一个骨架。
+   - **接着写视觉系统卡**（`references/visual-system.md`）：气质参照、主色占多大面积、字号表、每页的三层、一种形状母题、卡片海拔、点缀词汇、图像层、每种页型的主角，以及从 `references/layout-gallery.md` 选出的 6–10 种页型和整份稿的页型序列。可以从 `references/presets.md` 的 10 套起手系统里挑最接近的一套改。后面每页照卡搭，不每页重新发明，也不全篇一个骨架。
+   - **四条硬规则**（`visual-system.md` 第 0 节）：填充不描边；每页一个占约三分之一画面的主角；每页有底层；2.5pt 以下的细线一页不超过 3 条。
+   - **让它像人做的**：从 `references/human-touch.md` 挑 2–3 种手法写进系统卡（具体的素材、有口吻的标题、色纸垫底、引语页、贴纸……），全篇反复用这几种。
+   - **先定图像层**：问用户要照片、截图、Logo；`generate_images` 可用时先把封面、章节的无字背景和透明底的物件生成出来；都没有时写明用哪种原生的面（柔光、渐变色场、纹理、巨字）撑画面。
 4. **搭建**：`create_presentation` → `set_theme` → 按需设置母版 → `build_slide`。需要探索构图时，先做好一张有代表性的内容页，渲染确认后再延展到全篇。
    - 内容布局参考 `references/layout.md`，封面和大字页参考 `references/covers.md`；
    - 图表和文字参考 `references/charts.md`、`references/typography.md`；
    - 需要背景、点缀、图片时，再读 `references/backgrounds.md`、`references/decor.md`、`references/images.md`；
    - 有运动或逐步讲解需求时读 `references/animation.md`，搭这一页时安排动画。
    - 需要更强的表现力或某个具体效果时，从 `references/techniques.md` 按效果查技法和文件（见下面的"进阶参考"）。
-5. **看图修改**：用 `render_slide` 看实际效果，`check_slide` 查问题；动画用 `preview_animation` 看。按 `references/review.md` 检查重点、阅读顺序和关系。先改最影响理解的一处，再看效果。
+5. **看图修改**：用 `render_slide` 看实际效果，`check_slide` 查问题；动画用 `preview_animation` 看。按 `references/review.md` 检查重点、阅读顺序和关系。先改最影响理解的一处，再看效果。看图时专门问一句：这页是"面"撑起来的，还是"线"撑起来的？是线就把框改成实心块、把细箭头改成粗连线或箭头块。
 6. **全篇复查**：连看各页，检查重复是否帮助比较、变化是否表达转折。最后用 `score_design` 定位错误和待判断项，处理方式见 `references/scoring.md`。它不裁定风格优劣，也不能代替看图。
 7. **交付**：替代文字、阅读顺序、字体嵌入、导出格式和文件体积按 `references/delivery.md` 收尾。
 
@@ -38,7 +41,9 @@ description: 用 pptmcp 新建、重做或美化 PowerPoint。根据用途、受
 | 需要 | 读 |
 |---|---|
 | 稿子做出来平、旧、像 Markdown；要定一套丰富而不杂乱的视觉系统 | `references/visual-system.md`（先读） |
-| 有层次的整页骨架：色场封面、分屏结论、色带跨层卡片、面板图示、斜切图文、Bento 等 14 种 | `references/layout-gallery.md` |
+| 有层次的整页骨架：色场封面、分屏结论、色带跨层卡片、面板图示、斜切图文、Bento、箭头块流程、照片拼贴、柔光主角、巨字等 18 种 | `references/layout-gallery.md` |
+| 从一套写好的视觉系统起步：杂志编辑、发布会暗场、色场海报、清爽产品、咨询汇报、技术深色、课堂明快、新中式、剪贴本、数据 Bento | `references/presets.md` |
+| 稿子像机器做的或像手绘草稿；想要"人味"：具体素材、有口吻的字、色纸、拍立得、胶带、贴纸、划重点、引语页 | `references/human-touch.md` |
 | 合并形状、任意曲线、编辑顶点、渐变深挖、控点 | `references/shapes.md` |
 | 图片裁剪、蒙版、人在字前、调色、毛玻璃、样机 | `references/pictures.md` |
 | 阴影层次、发光倒影、材质、三维、文字特效 | `references/effects.md` |
@@ -94,7 +99,9 @@ description: 用 pptmcp 新建、重做或美化 PowerPoint。根据用途、受
 反方向的默认组合更常见，也更难察觉，观众会把它读成"像 Markdown""像十年前的 Office"：
 
 - 白底，每页顶上一行标题，下面几行字、几个灰框或一张默认图表；
-- 灰色细线框加箭头画的图，没有底，也没有容器；
+- 灰色细线框加细箭头画的图，没有底，也没有容器，看起来像手绘草稿或线框图；
+- 每个色块外面还带着一圈细边（PowerPoint 新形状的默认轮廓；现在 `build_slide` 默认去掉了，不要再写 `lineColor` 加回来）；
+- 一张图片都没有，也没有用柔光、渐变色场、纹理补上图像层；
 - 一个强调色只出现在几个小点上，主色没有面积；
 - 全篇只有两三种字号，标题和正文差不到两倍；
 - 卡片用了阴影，却是模糊为 0 的硬投影（用 `elevation`，不要只开 `shadow` 再不管）。
@@ -136,7 +143,8 @@ description: 用 pptmcp 新建、重做或美化 PowerPoint。根据用途、受
 ## 可选能力
 
 - `fillColor` 和 `background` 支持多色线性渐变，每个颜色可带透明度（`@` 后面是透明度，0 不透明、1 全透明），如 `"dark1@0.15,dark1@1,0"`；径向渐变用 `"radial:accent1@0.5,light1@1"`；原生图案用 `"pattern:5Percent,light2,light1"`。纯色、硬边衬底、渐变或柔边都可用，按可读性和视觉效果选择，见 `references/backgrounds.md`。
-- 元素可设置 `elevation`（卡片海拔 1–4，柔和投影；`shadow: true` 等于 2 档）、`softEdge`、`rotation`、`adjustments`；表格可设置 `tableStyle: "minimal"`、`columnWidths`、`columnAligns`。按需使用，不要求每份稿出现。
+- 元素可设置 `elevation`（卡片海拔 1–4，柔和投影；`shadow: true` 等于 2 档；5 是右下错开的硬投影，给贴纸和海报风卡片）、`softEdge`、`rotation`、`adjustments`；表格可设置 `tableStyle: "minimal"`、`columnWidths`、`columnAligns`。
+- 形状（`type: "shape"`）默认没有轮廓。要边框才写 `lineColor` / `lineWidth`；有填充的形状几乎不需要。
 - 元素可设置 `link` 和 `hoverLink`，支持 `slide:N`、`lastViewed` 等导航；待创建的目标页会在加页、复制或导入后解析。交付前确认所有目标页都已存在。
 - `animation` 或 `animations` 支持 `stagger`、`dx` / `dy`、`scale`、`triggerShapeId`、`moveTo`。参数限制与例子见 `references/animation.md`。
 - `!!Decor ` 同时表示装饰和跨页 Morph 配对。只把不承担必要信息的元素标记为装饰，不能用改名绕过可读性检查。
