@@ -1,0 +1,1185 @@
+[
+ {
+  "tool": "create_presentation",
+  "aspectRatio": "16:9"
+ },
+ {
+  "tool": "set_theme",
+  "colors": {
+   "light1": "#0E0D0C",
+   "dark1": "#F4F1EC",
+   "light2": "#26221F",
+   "dark2": "#A8A29A",
+   "accent1": "#FF8A3D",
+   "accent2": "#C8C3BC",
+   "accent3": "#FFC08A",
+   "accent4": "#5E5852",
+   "accent5": "#E0603A",
+   "accent6": "#7FA7BF"
+  },
+  "fonts": {
+   "majorLatin": "Bahnschrift",
+   "majorEastAsian": "微软雅黑",
+   "minorLatin": "微软雅黑",
+   "minorEastAsian": "微软雅黑"
+  }
+ },
+ {
+  "tool": "list_layouts"
+ },
+ {
+  "tool": "build_slide",
+  "layout": "空白",
+  "transition": "fade",
+  "elements": [
+   {
+    "type": "shape",
+    "name": "!!Decor glow",
+    "shapeType": "ellipse",
+    "left": 160,
+    "top": -70,
+    "width": 640,
+    "height": 640,
+    "fillColor": "radial:accent1@0.72,light1@1",
+    "lineColor": "none",
+    "softEdge": 80,
+    "animation": {
+     "effect": "Fade",
+     "trigger": "withPrevious",
+     "duration": 2.0
+    }
+   },
+   {
+    "type": "image",
+    "name": "!!cup",
+    "path": "C:/assets/nuanshi_cup_front.png",
+    "left": 375,
+    "top": 600,
+    "width": 201.6,
+    "height": 480
+   },
+   {
+    "type": "text",
+    "name": "Cover title",
+    "left": 60,
+    "top": 172,
+    "width": 840,
+    "height": 130,
+    "text": "暖拾",
+    "fontName": "+mj-lt|+mj-ea",
+    "fontSize": 120,
+    "bold": true,
+    "align": "center",
+    "color": "dark1",
+    "margins": "0",
+    "autoFit": "none",
+    "lineSpacing": 0.9,
+    "verticalAnchor": "bottom",
+    "animation": {
+     "effect": "Fade",
+     "trigger": "afterPrevious",
+     "duration": 1.0
+    }
+   },
+   {
+    "type": "text",
+    "name": "Cover subtitle",
+    "left": 60,
+    "top": 326,
+    "width": 840,
+    "height": 36,
+    "text": "智能保温杯　新品发布会",
+    "fontSize": 24,
+    "align": "center",
+    "color": "dark2",
+    "margins": "0",
+    "animation": {
+     "effect": "Fade",
+     "trigger": "afterPrevious",
+     "duration": 0.6
+    }
+   }
+  ],
+  "notes": "开场：放映开始后自动播放——暖光慢慢亮起，“暖拾”和副标题依次淡入，之后暖光持续缓慢呼吸，等观众入座。无需点击。\n准备好后【点击】进入下一页。"
+ },
+ {
+  "tool": "add_animation",
+  "slide": 1,
+  "shapeName": "!!Decor glow",
+  "effect": "GrowShrink",
+  "scale": 1.08,
+  "trigger": "afterPrevious",
+  "duration": 3.0
+ },
+ {
+  "tool": "com_invoke",
+  "path": "Slides(1).TimeLine.MainSequence(4).Timing.AutoReverse",
+  "action": "set",
+  "value": -1
+ },
+ {
+  "tool": "com_invoke",
+  "path": "Slides(1).TimeLine.MainSequence(4).Timing.RepeatCount",
+  "action": "set",
+  "value": 99
+ },
+ {
+  "tool": "com_invoke",
+  "path": "Slides(1).TimeLine.MainSequence(4).Timing",
+  "action": "members"
+ },
+ {
+  "tool": "render_slide",
+  "slide": 1
+ },
+ {
+  "tool": "preview_animation",
+  "slide": 1
+ },
+ {
+  "tool": "build_slide",
+  "layout": "空白",
+  "transition": "morph",
+  "elements": [
+   {
+    "type": "shape",
+    "name": "!!Decor glow",
+    "shapeType": "ellipse",
+    "left": -140,
+    "top": -180,
+    "width": 520,
+    "height": 520,
+    "fillColor": "radial:accent1@0.72,light1@1",
+    "lineColor": "none",
+    "softEdge": 80
+   },
+   {
+    "type": "image",
+    "name": "!!cup",
+    "path": "C:/assets/nuanshi_cup_front.png",
+    "left": 375,
+    "top": 600,
+    "width": 201.6,
+    "height": 480
+   },
+   {
+    "type": "text",
+    "name": "Pain lines",
+    "left": 96,
+    "top": 170,
+    "width": 780,
+    "height": 140,
+    "text": "热水放着放着，就凉了。\n一忙起来，一下午没喝几口水。",
+    "fontName": "+mj-lt|+mj-ea",
+    "fontSize": 40,
+    "bold": true,
+    "color": "dark1",
+    "margins": "0",
+    "lineSpacing": 1.15,
+    "spaceAfter": 20,
+    "animation": {
+     "effect": "Fade",
+     "animateBy": "paragraph",
+     "duration": 0.6
+    }
+   },
+   {
+    "type": "text",
+    "name": "Pain answer",
+    "left": 96,
+    "top": 350,
+    "width": 780,
+    "height": 40,
+    "text": "这两件事，我们想用一只杯子解决。",
+    "fontSize": 28,
+    "color": "accent1",
+    "margins": "0",
+    "animation": {
+     "effect": "Fade",
+     "duration": 0.6
+    }
+   }
+  ],
+  "notes": "讲痛点，三次点击：\n【点击1】“热水放着放着，就凉了。”——倒好的热水，一忙就忘了喝，再端起来已经凉了。\n【点击2】“一忙起来，一下午没喝几口水。”\n【点击3】“这两件事，我们想用一只杯子解决。”\n【点击】杯子从台下升起，进入揭幕。"
+ },
+ {
+  "tool": "render_slide",
+  "slide": 2
+ },
+ {
+  "tool": "preview_animation",
+  "slide": 2
+ },
+ {
+  "tool": "build_slide",
+  "layout": "空白",
+  "transition": "morph",
+  "elements": [
+   {
+    "type": "shape",
+    "name": "!!Decor glow",
+    "shapeType": "ellipse",
+    "left": 180,
+    "top": -70,
+    "width": 600,
+    "height": 600,
+    "fillColor": "radial:accent1@0.72,light1@1",
+    "lineColor": "none",
+    "softEdge": 80
+   },
+   {
+    "type": "shape",
+    "name": "!!Decor floor",
+    "shapeType": "ellipse",
+    "left": 340,
+    "top": 432,
+    "width": 280,
+    "height": 36,
+    "fillColor": "radial:accent1@0.55,light1@1",
+    "lineColor": "none"
+   },
+   {
+    "type": "image",
+    "name": "!!cup",
+    "path": "C:/assets/nuanshi_cup_front.png",
+    "left": 396,
+    "top": 50,
+    "width": 168.0,
+    "height": 400
+   },
+   {
+    "type": "text",
+    "name": "Reveal name",
+    "left": 60,
+    "top": 470,
+    "width": 840,
+    "height": 44,
+    "text": "**暖拾**　[智能保温杯]{size=22 color=dark2}",
+    "fontSize": 32,
+    "align": "center",
+    "color": "dark1",
+    "margins": "0",
+    "animation": {
+     "effect": "Fade",
+     "trigger": "afterPrevious",
+     "delay": 0.2,
+     "duration": 0.8
+    }
+   }
+  ],
+  "notes": "揭幕：进入这页时杯子从画面下方缓缓升到舞台中央（平滑切换 1.6 秒），落定后名字自动淡入。停顿两秒，让大家看清产品。\n“这就是暖拾。”\n【点击】镜头推近到杯盖。"
+ },
+ {
+  "tool": "render_slide",
+  "slide": 3
+ },
+ {
+  "tool": "preview_animation",
+  "slide": 3
+ },
+ {
+  "tool": "build_slide",
+  "layout": "空白",
+  "transition": "morph",
+  "elements": [
+   {
+    "type": "shape",
+    "name": "!!Decor glow",
+    "shapeType": "ellipse",
+    "left": 400,
+    "top": -180,
+    "width": 480,
+    "height": 480,
+    "fillColor": "radial:accent1@0.72,light1@1",
+    "lineColor": "none",
+    "softEdge": 80
+   },
+   {
+    "type": "shape",
+    "name": "!!Decor floor",
+    "shapeType": "ellipse",
+    "left": 280,
+    "top": 1120,
+    "width": 770,
+    "height": 100,
+    "fillColor": "radial:accent1@0.55,light1@1",
+    "lineColor": "none"
+   },
+   {
+    "type": "image",
+    "name": "!!cup",
+    "path": "C:/assets/nuanshi_cup_front.png",
+    "left": 409,
+    "top": 40,
+    "width": 462.0,
+    "height": 1100
+   },
+   {
+    "type": "text",
+    "name": "Lid headline",
+    "left": 60,
+    "top": 160,
+    "width": 340,
+    "height": 110,
+    "text": "抬手一看，\n水温就在杯盖上",
+    "fontName": "+mj-lt|+mj-ea",
+    "fontSize": 40,
+    "bold": true,
+    "color": "dark1",
+    "margins": "0",
+    "lineSpacing": 1.1,
+    "animation": {
+     "effect": "Fade",
+     "trigger": "afterPrevious",
+     "duration": 0.6
+    }
+   },
+   {
+    "type": "text",
+    "name": "Lid sub",
+    "left": 60,
+    "top": 296,
+    "width": 340,
+    "height": 30,
+    "text": "杯盖触控屏，实时显示水温",
+    "fontSize": 20,
+    "color": "dark2",
+    "margins": "0",
+    "animation": {
+     "effect": "Fade",
+     "trigger": "afterPrevious",
+     "duration": 0.4
+    }
+   },
+   {
+    "type": "shape",
+    "name": "Lid ring",
+    "shapeType": "ellipse",
+    "left": 590,
+    "top": 90,
+    "width": 100,
+    "height": 100,
+    "fillColor": "none",
+    "lineColor": "accent1",
+    "lineWidth": 3,
+    "animations": [
+     {
+      "effect": "Zoom",
+      "duration": 0.4
+     },
+     {
+      "effect": "GrowShrink",
+      "scale": 1.12,
+      "trigger": "afterPrevious",
+      "duration": 0.5
+     }
+    ]
+   }
+  ],
+  "notes": "杯盖触控屏：切换时镜头从整只杯子推近到杯盖（平滑 1.4 秒），标题和说明随后淡入。\n【点击】一圈橙色光环圈出杯盖上的水温读数，轻轻一跳——“不用拧开，也不用试，抬手就知道烫不烫。”\n【点击】进入保温。"
+ },
+ {
+  "tool": "com_invoke",
+  "path": "Slides(4).TimeLine.MainSequence(4).Timing.AutoReverse",
+  "action": "set",
+  "value": -1
+ },
+ {
+  "tool": "render_slide",
+  "slide": 4
+ },
+ {
+  "tool": "preview_animation",
+  "slide": 4
+ },
+ {
+  "tool": "build_slide",
+  "layout": "空白",
+  "transition": "morph",
+  "elements": [
+   {
+    "type": "shape",
+    "name": "!!Decor glow",
+    "shapeType": "ellipse",
+    "left": 560,
+    "top": -40,
+    "width": 520,
+    "height": 520,
+    "fillColor": "radial:accent1@0.72,light1@1",
+    "lineColor": "none",
+    "softEdge": 80
+   },
+   {
+    "type": "shape",
+    "name": "!!Decor floor",
+    "shapeType": "ellipse",
+    "left": 690,
+    "top": 424,
+    "width": 255,
+    "height": 32,
+    "fillColor": "radial:accent1@0.55,light1@1",
+    "lineColor": "none"
+   },
+   {
+    "type": "image",
+    "name": "!!cup",
+    "path": "C:/assets/nuanshi_cup_front.png",
+    "left": 742,
+    "top": 80,
+    "width": 151.2,
+    "height": 360
+   },
+   {
+    "type": "text",
+    "name": "Hours",
+    "left": 52,
+    "top": 70,
+    "width": 620,
+    "height": 160,
+    "text": "12[ 小时]{size=40 color=dark2}",
+    "fontName": "+mj-lt|+mj-ea",
+    "fontSize": 160,
+    "bold": true,
+    "color": "accent1",
+    "margins": "0",
+    "autoFit": "none",
+    "lineSpacing": 0.8,
+    "verticalAnchor": "bottom",
+    "animation": {
+     "effect": "Fade",
+     "trigger": "afterPrevious",
+     "duration": 0.6
+    }
+   },
+   {
+    "type": "shape",
+    "name": "Decor track",
+    "shapeType": "rectangle",
+    "left": 60,
+    "top": 300,
+    "width": 600,
+    "height": 8,
+    "fillColor": "light2",
+    "lineColor": "none"
+   },
+   {
+    "type": "shape",
+    "name": "Time bar",
+    "shapeType": "rectangle",
+    "left": 60,
+    "top": 300,
+    "width": 600,
+    "height": 8,
+    "fillColor": "accent3,accent1,0",
+    "lineColor": "none",
+    "animation": {
+     "effect": "Wipe",
+     "direction": "left",
+     "duration": 2.5
+    }
+   },
+   {
+    "type": "text",
+    "name": "Bar start",
+    "left": 60,
+    "top": 320,
+    "width": 200,
+    "height": 26,
+    "text": "倒入热水",
+    "fontSize": 18,
+    "color": "dark2",
+    "margins": "0"
+   },
+   {
+    "type": "text",
+    "name": "Bar end",
+    "left": 460,
+    "top": 320,
+    "width": 200,
+    "height": 26,
+    "text": "第 12 小时",
+    "fontSize": 18,
+    "color": "dark2",
+    "margins": "0",
+    "align": "right",
+    "animation": {
+     "effect": "Fade",
+     "trigger": "afterPrevious",
+     "duration": 0.3
+    }
+   },
+   {
+    "type": "text",
+    "name": "Temp result",
+    "left": 60,
+    "top": 376,
+    "width": 640,
+    "height": 52,
+    "text": "水温仍在 [55°C]{color=accent1} 以上",
+    "fontName": "+mj-lt|+mj-ea",
+    "fontSize": 40,
+    "bold": true,
+    "color": "dark1",
+    "margins": "0",
+    "animation": {
+     "effect": "Zoom",
+     "trigger": "afterPrevious",
+     "duration": 0.5
+    }
+   },
+   {
+    "type": "text",
+    "name": "Footnote",
+    "left": 60,
+    "top": 490,
+    "width": 620,
+    "height": 20,
+    "text": "＊保温测试条件（初始水温、环境温度）待补充",
+    "fontSize": 12,
+    "color": "dark2",
+    "margins": "0"
+   }
+  ],
+  "notes": "保温：切换时杯子退到右侧，“12 小时”淡入。\n“早上倒一杯热水……”\n【点击】暖色进度条从“倒入热水”慢慢走到“第 12 小时”（2.5 秒，边走边讲），随后“水温仍在 55°C 以上”跳出。\n“到了晚上，它还是热的。”\n※ 上台前补上实验室测试条件（初始水温、环境温度），并替换页脚的待补充说明。\n【点击】进入 App 提醒。"
+ },
+ {
+  "tool": "render_slide",
+  "slide": 5
+ },
+ {
+  "tool": "preview_animation",
+  "slide": 5
+ },
+ {
+  "tool": "build_slide",
+  "layout": "空白",
+  "transition": "morph",
+  "elements": [
+   {
+    "type": "shape",
+    "name": "!!Decor glow",
+    "shapeType": "ellipse",
+    "left": 560,
+    "top": 20,
+    "width": 440,
+    "height": 440,
+    "fillColor": "radial:accent1@0.72,light1@1",
+    "lineColor": "none",
+    "softEdge": 80
+   },
+   {
+    "type": "shape",
+    "name": "!!Decor floor",
+    "shapeType": "ellipse",
+    "left": 760,
+    "top": 436,
+    "width": 186,
+    "height": 26,
+    "fillColor": "radial:accent1@0.55,light1@1",
+    "lineColor": "none"
+   },
+   {
+    "type": "image",
+    "name": "!!cup",
+    "path": "C:/assets/nuanshi_cup_front.png",
+    "left": 790,
+    "top": 150,
+    "width": 126.0,
+    "height": 300
+   },
+   {
+    "type": "text",
+    "name": "App headline",
+    "left": 60,
+    "top": 170,
+    "width": 400,
+    "height": 110,
+    "text": "到点了，\n它会提醒你喝水",
+    "fontName": "+mj-lt|+mj-ea",
+    "fontSize": 40,
+    "bold": true,
+    "color": "dark1",
+    "margins": "0",
+    "lineSpacing": 1.1,
+    "animation": {
+     "effect": "Fade",
+     "trigger": "afterPrevious",
+     "duration": 0.6
+    }
+   },
+   {
+    "type": "text",
+    "name": "App sub",
+    "left": 60,
+    "top": 296,
+    "width": 400,
+    "height": 30,
+    "text": "配套 App 按时提醒你喝一口",
+    "fontSize": 20,
+    "color": "dark2",
+    "margins": "0",
+    "animation": {
+     "effect": "Fade",
+     "trigger": "afterPrevious",
+     "duration": 0.4
+    }
+   },
+   {
+    "type": "image",
+    "name": "Phone",
+    "path": "C:/assets/nuanshi_app_reminder_phone.png",
+    "left": 520,
+    "top": 50,
+    "width": 220,
+    "height": 440,
+    "animation": {
+     "effect": "Float",
+     "trigger": "afterPrevious",
+     "duration": 0.8
+    }
+   },
+   {
+    "type": "shape",
+    "name": "Notify",
+    "shapeType": "roundedRectangle",
+    "left": 506,
+    "top": 96,
+    "width": 248,
+    "height": 58,
+    "adjustments": [
+     0.25
+    ],
+    "fillColor": "dark1",
+    "lineColor": "none",
+    "shadow": true,
+    "text": "**暖拾**　该喝口水了",
+    "fontSize": 18,
+    "color": "light1",
+    "margins": "14,0,14,0",
+    "verticalAnchor": "middle",
+    "animation": {
+     "effect": "Fly",
+     "direction": "top",
+     "duration": 0.5
+    }
+   }
+  ],
+  "notes": "App 提醒：切换后杯子移到右侧，标题、说明、手机依次出现。\n“热水留住了，还得记得喝。”\n【点击】提醒横幅从手机顶部落下：“暖拾，该喝口水了。”\n【点击】进入内胆和重量。"
+ },
+ {
+  "tool": "render_slide",
+  "slide": 6
+ },
+ {
+  "tool": "preview_animation",
+  "slide": 6
+ },
+ {
+  "tool": "build_slide",
+  "layout": "空白",
+  "transition": "morph",
+  "elements": [
+   {
+    "type": "shape",
+    "name": "!!Decor glow",
+    "shapeType": "ellipse",
+    "left": -20,
+    "top": -40,
+    "width": 520,
+    "height": 520,
+    "fillColor": "radial:accent1@0.72,light1@1",
+    "lineColor": "none",
+    "softEdge": 80
+   },
+   {
+    "type": "shape",
+    "name": "!!Decor floor",
+    "shapeType": "ellipse",
+    "left": 90,
+    "top": 466,
+    "width": 245,
+    "height": 32,
+    "fillColor": "radial:accent1@0.55,light1@1",
+    "lineColor": "none"
+   },
+   {
+    "type": "image",
+    "name": "!!cup",
+    "path": "C:/assets/nuanshi_cup_front.png",
+    "left": 120,
+    "top": 40,
+    "width": 184.8,
+    "height": 440
+   },
+   {
+    "type": "text",
+    "name": "Spec titanium",
+    "left": 440,
+    "top": 110,
+    "width": 460,
+    "height": 120,
+    "text": "[内胆材质]{size=20 color=dark2}\n**钛合金**",
+    "fontName": "+mj-lt|+mj-ea",
+    "fontSize": 64,
+    "color": "accent2",
+    "margins": "0",
+    "lineSpacing": 1.0,
+    "spaceAfter": 6,
+    "animation": {
+     "effect": "Fade",
+     "trigger": "afterPrevious",
+     "duration": 0.6
+    }
+   },
+   {
+    "type": "text",
+    "name": "Spec weight",
+    "left": 440,
+    "top": 290,
+    "width": 460,
+    "height": 150,
+    "text": "[重量]{size=20 color=dark2}\n**280**[ 克]{size=32 color=dark2}",
+    "fontName": "+mj-lt|+mj-ea",
+    "fontSize": 96,
+    "color": "dark1",
+    "margins": "0",
+    "lineSpacing": 0.9,
+    "spaceAfter": 6,
+    "animation": {
+     "effect": "Fade",
+     "duration": 0.5
+    }
+   }
+  ],
+  "notes": "内胆和重量：切换后杯子移到左侧，“钛合金”淡入。\n讲内胆。\n【点击】“280 克”出现，同时“钛合金”变暗退后，焦点移到重量。\n【点击】进入价格。"
+ },
+ {
+  "tool": "add_animation",
+  "slide": 7,
+  "shapeName": "Spec titanium",
+  "effect": "Darken",
+  "trigger": "withPrevious",
+  "duration": 0.5
+ },
+ {
+  "tool": "render_slide",
+  "slide": 7
+ },
+ {
+  "tool": "preview_animation",
+  "slide": 7
+ },
+ {
+  "tool": "build_slide",
+  "layout": "空白",
+  "transition": "morph",
+  "elements": [
+   {
+    "type": "shape",
+    "name": "!!Decor glow",
+    "shapeType": "ellipse",
+    "left": 30,
+    "top": -20,
+    "width": 480,
+    "height": 480,
+    "fillColor": "radial:accent1@0.72,light1@1",
+    "lineColor": "none",
+    "softEdge": 80
+   },
+   {
+    "type": "shape",
+    "name": "!!Decor floor",
+    "shapeType": "ellipse",
+    "left": 120,
+    "top": 448,
+    "width": 228,
+    "height": 30,
+    "fillColor": "radial:accent1@0.55,light1@1",
+    "lineColor": "none"
+   },
+   {
+    "type": "image",
+    "name": "!!cup",
+    "path": "C:/assets/nuanshi_cup_front.png",
+    "left": 150,
+    "top": 60,
+    "width": 168.0,
+    "height": 400
+   },
+   {
+    "type": "text",
+    "name": "Price label",
+    "left": 446,
+    "top": 108,
+    "width": 400,
+    "height": 32,
+    "text": "暖拾　售价",
+    "fontSize": 24,
+    "color": "dark2",
+    "margins": "0",
+    "animation": {
+     "effect": "Fade",
+     "trigger": "afterPrevious",
+     "duration": 0.5
+    }
+   },
+   {
+    "type": "text",
+    "name": "Price old",
+    "left": 440,
+    "top": 150,
+    "width": 460,
+    "height": 140,
+    "text": "¥399",
+    "fontName": "+mj-lt|+mj-ea",
+    "fontSize": 140,
+    "bold": true,
+    "color": "dark1",
+    "margins": "0",
+    "autoFit": "none",
+    "lineSpacing": 0.8,
+    "animation": {
+     "effect": "Fade",
+     "trigger": "withPrevious",
+     "duration": 0.5
+    }
+   },
+   {
+    "type": "line",
+    "name": "Strike",
+    "left": 444,
+    "top": 224,
+    "width": 320,
+    "height": 0,
+    "lineColor": "accent1",
+    "lineWidth": 6,
+    "animation": {
+     "effect": "Wipe",
+     "direction": "left",
+     "duration": 0.4
+    }
+   },
+   {
+    "type": "text",
+    "name": "Price new label",
+    "left": 446,
+    "top": 316,
+    "width": 400,
+    "height": 32,
+    "text": "首发优惠价",
+    "fontSize": 24,
+    "color": "accent1",
+    "margins": "0",
+    "animation": {
+     "effect": "Fade",
+     "trigger": "afterPrevious",
+     "duration": 0.3
+    }
+   },
+   {
+    "type": "text",
+    "name": "Price new",
+    "left": 440,
+    "top": 350,
+    "width": 460,
+    "height": 140,
+    "text": "¥349",
+    "fontName": "+mj-lt|+mj-ea",
+    "fontSize": 140,
+    "bold": true,
+    "color": "accent1",
+    "margins": "0",
+    "autoFit": "none",
+    "lineSpacing": 0.8,
+    "animation": {
+     "effect": "Zoom",
+     "trigger": "withPrevious",
+     "duration": 0.5
+    }
+   }
+  ],
+  "notes": "价格：切换后先亮出售价 ¥399，停一下。\n“暖拾的售价是 399 元。但首发——”\n【点击】一道橙线划掉 399，399 变暗，首发优惠价 ¥349 放大出现。\n【点击】进入结尾。"
+ },
+ {
+  "tool": "add_animation",
+  "slide": 8,
+  "shapeName": "Price old",
+  "effect": "Darken",
+  "trigger": "withPrevious",
+  "duration": 0.4,
+  "moveTo": 4
+ },
+ {
+  "tool": "render_slide",
+  "slide": 8
+ },
+ {
+  "tool": "preview_animation",
+  "slide": 8
+ },
+ {
+  "tool": "build_slide",
+  "layout": "空白",
+  "transition": "morph",
+  "elements": [
+   {
+    "type": "shape",
+    "name": "!!Decor glow",
+    "shapeType": "ellipse",
+    "left": 180,
+    "top": -70,
+    "width": 600,
+    "height": 600,
+    "fillColor": "radial:accent1@0.72,light1@1",
+    "lineColor": "none",
+    "softEdge": 80
+   },
+   {
+    "type": "shape",
+    "name": "!!Decor floor",
+    "shapeType": "ellipse",
+    "left": 340,
+    "top": 432,
+    "width": 280,
+    "height": 36,
+    "fillColor": "radial:accent1@0.55,light1@1",
+    "lineColor": "none"
+   },
+   {
+    "type": "image",
+    "name": "!!cup",
+    "path": "C:/assets/nuanshi_cup_front.png",
+    "left": 396,
+    "top": 50,
+    "width": 168.0,
+    "height": 400
+   },
+   {
+    "type": "text",
+    "name": "Close name",
+    "left": 60,
+    "top": 196,
+    "width": 300,
+    "height": 100,
+    "text": "暖拾",
+    "fontName": "+mj-lt|+mj-ea",
+    "fontSize": 88,
+    "bold": true,
+    "color": "dark1",
+    "align": "right",
+    "margins": "0",
+    "autoFit": "none",
+    "verticalAnchor": "middle",
+    "animation": {
+     "effect": "Fade",
+     "trigger": "afterPrevious",
+     "duration": 0.6
+    }
+   },
+   {
+    "type": "text",
+    "name": "Close price",
+    "left": 600,
+    "top": 180,
+    "width": 300,
+    "height": 132,
+    "text": "[首发价]{size=24 color=dark2}\n**¥349**",
+    "fontName": "+mj-lt|+mj-ea",
+    "fontSize": 72,
+    "color": "accent1",
+    "margins": "0",
+    "lineSpacing": 0.95,
+    "animation": {
+     "effect": "Fade",
+     "trigger": "withPrevious",
+     "duration": 0.6
+    }
+   },
+   {
+    "type": "text",
+    "name": "Close line",
+    "left": 60,
+    "top": 478,
+    "width": 840,
+    "height": 30,
+    "text": "热水不再一忙就凉，喝水不用再靠想起来",
+    "fontSize": 22,
+    "color": "dark2",
+    "align": "center",
+    "margins": "0",
+    "animation": {
+     "effect": "Fade",
+     "trigger": "afterPrevious",
+     "delay": 0.3,
+     "duration": 0.6
+    }
+   }
+  ],
+  "notes": "结尾：切换时杯子回到舞台中央（与揭幕页同一位置），“暖拾”和首发价 ¥349 从两侧淡入，最后一句回到开场的两个痛点。之后暖光持续呼吸，停在这页答问和合影。"
+ },
+ {
+  "tool": "add_animation",
+  "slide": 9,
+  "shapeName": "!!Decor glow",
+  "effect": "GrowShrink",
+  "scale": 1.08,
+  "trigger": "afterPrevious",
+  "duration": 3.0
+ },
+ {
+  "tool": "com_invoke",
+  "path": "Slides(9).TimeLine.MainSequence(4).Timing.AutoReverse",
+  "action": "set",
+  "value": -1
+ },
+ {
+  "tool": "com_invoke",
+  "path": "Slides(9).TimeLine.MainSequence(4).Timing.RepeatCount",
+  "action": "set",
+  "value": 99
+ },
+ {
+  "tool": "render_slide",
+  "slide": 9
+ },
+ {
+  "tool": "preview_animation",
+  "slide": 9
+ },
+ {
+  "tool": "update_slide",
+  "slides": "1",
+  "transition": "fade",
+  "transitionDuration": 0.8
+ },
+ {
+  "tool": "update_slide",
+  "slides": "2,6-9",
+  "transition": "morph",
+  "transitionDuration": 1.0
+ },
+ {
+  "tool": "update_slide",
+  "slides": "3",
+  "transition": "morph",
+  "transitionDuration": 1.6
+ },
+ {
+  "tool": "update_slide",
+  "slides": "4",
+  "transition": "morph",
+  "transitionDuration": 1.4
+ },
+ {
+  "tool": "update_slide",
+  "slides": "5",
+  "transition": "morph",
+  "transitionDuration": 1.2
+ },
+ {
+  "tool": "preview_animation",
+  "slide": 2,
+  "images": false
+ },
+ {
+  "tool": "preview_animation",
+  "slide": 3,
+  "images": false
+ },
+ {
+  "tool": "preview_animation",
+  "slide": 4,
+  "images": false
+ },
+ {
+  "tool": "preview_animation",
+  "slide": 5,
+  "images": false
+ },
+ {
+  "tool": "preview_animation",
+  "slide": 9,
+  "images": false
+ },
+ {
+  "tool": "get_deck_outline"
+ },
+ {
+  "tool": "score_design"
+ },
+ {
+  "tool": "update_shape",
+  "slide": 1,
+  "shapeName": "!!cup",
+  "altText": "暖拾智能保温杯正面产品图：钛合金内胆，杯盖带触控屏显示水温"
+ },
+ {
+  "tool": "update_shape",
+  "slide": 2,
+  "shapeName": "!!cup",
+  "altText": "暖拾智能保温杯正面产品图：钛合金内胆，杯盖带触控屏显示水温"
+ },
+ {
+  "tool": "update_shape",
+  "slide": 3,
+  "shapeName": "!!cup",
+  "altText": "暖拾智能保温杯正面产品图：钛合金内胆，杯盖带触控屏显示水温"
+ },
+ {
+  "tool": "update_shape",
+  "slide": 4,
+  "shapeName": "!!cup",
+  "altText": "暖拾智能保温杯正面产品图：钛合金内胆，杯盖带触控屏显示水温"
+ },
+ {
+  "tool": "update_shape",
+  "slide": 5,
+  "shapeName": "!!cup",
+  "altText": "暖拾智能保温杯正面产品图：钛合金内胆，杯盖带触控屏显示水温"
+ },
+ {
+  "tool": "update_shape",
+  "slide": 6,
+  "shapeName": "!!cup",
+  "altText": "暖拾智能保温杯正面产品图：钛合金内胆，杯盖带触控屏显示水温"
+ },
+ {
+  "tool": "update_shape",
+  "slide": 7,
+  "shapeName": "!!cup",
+  "altText": "暖拾智能保温杯正面产品图：钛合金内胆，杯盖带触控屏显示水温"
+ },
+ {
+  "tool": "update_shape",
+  "slide": 8,
+  "shapeName": "!!cup",
+  "altText": "暖拾智能保温杯正面产品图：钛合金内胆，杯盖带触控屏显示水温"
+ },
+ {
+  "tool": "update_shape",
+  "slide": 9,
+  "shapeName": "!!cup",
+  "altText": "暖拾智能保温杯正面产品图：钛合金内胆，杯盖带触控屏显示水温"
+ },
+ {
+  "tool": "update_shape",
+  "slide": 6,
+  "shapeName": "Phone",
+  "altText": "手机上的暖拾 App 界面，顶部弹出喝水提醒"
+ },
+ {
+  "tool": "save_presentation",
+  "path": "D:\\暖拾发布会\\暖拾发布会主讲稿.pptx",
+  "embedFonts": true
+ },
+ {
+  "tool": "export_presentation",
+  "path": "D:\\暖拾发布会\\暖拾发布会主讲稿_静态备份.pdf",
+  "format": "pdf",
+  "content": "slides"
+ },
+ {
+  "tool": "_reply",
+  "text": "发布会主讲稿做好了，共 9 页，存在 D:\\暖拾发布会\\暖拾发布会主讲稿.pptx（已嵌入字体），另导出了一份静态 PDF 备份。\n\n整体做法：暖黑舞台，只用一个暖橙色（取“暖”字），一页只讲一件事。同一只杯子贯穿全场，靠平滑切换移动，像镜头在跟拍：\n1. 开场：放映一开始就自动播放，暖光亮起、“暖拾”淡入，之后暖光一直缓慢呼吸，适合观众入座时挂着。\n2. 痛点：点一下出一句（3 次点击）。\n3. 揭幕：杯子从台下升到舞台中央，名字随后出现。\n4. 杯盖触控屏：镜头推近到杯盖；点一下，橙色光环圈出水温读数。\n5. 保温：点一下，进度条从“倒入热水”走到“第 12 小时”，然后跳出“水温仍在 55°C 以上”。\n6. App 提醒：点一下，“该喝口水了”的通知从手机顶部落下。\n7. 钛合金内胆 / 280 克：点一下，重量出现，内胆那一项变暗退后。\n8. 价格：先亮出 ¥399；点一下，橙线划掉 399，¥349 放大出现。\n9. 结尾：杯子回到中央，左右是“暖拾”和首发价 ¥349，暖光继续呼吸，可以一直停着答问。\n每页的点击节奏和串词都写在演讲者备注里（标了【点击】）。\n\n上台前需要你处理：\n- 图片：我先放了占位路径。需要一张透明底的杯子正面图（宽高比约 21:50，杯盖屏幕上显示水温），存到 C:/assets/nuanshi_cup_front.png；再要一张 App 提醒界面的手机图，存到 C:/assets/nuanshi_app_reminder_phone.png。换上真图后，第 4 页的光环和第 8 页的删除线要按实际位置再对一下。\n- 第 5 页页脚写着“测试条件待补充”。请补上保温测试的初始水温和环境温度，宣传数据最好写明条件。\n- 首发优惠的时间、购买渠道、发售日期你没给，我没有写；需要的话告诉我，我加到价格页或结尾页。\n- 第 2 页的“这两件事，我们想用一只杯子解决”和结尾那句“热水不再一忙就凉，喝水不用再靠想起来”是我写的文案建议，可以改。\n- 平滑切换需要 PowerPoint 2019 或 Microsoft 365。请在会场电脑上完整放映排练一遍。PDF 里没有动画，只能当备份或会后分发用。"
+ }
+]

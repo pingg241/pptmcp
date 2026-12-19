@@ -10,7 +10,10 @@ public sealed class BuildTools(PowerPointSession ppt)
     [McpServerTool(Name = "build_slide")]
     [Description(
         "Create (or rebuild) a complete slide in one call: layout placeholders, any number of elements (text, shapes, lines, images, tables, " +
-        "charts, SmartArt, media) with optional per-element animations, notes, background and transition. " +
+        "charts, SmartArt, media) with per-element animations, notes, background and transition. " +
+        "For a deck that will be presented, give the elements an animation so they appear in speaking order (list items one per click, " +
+        "a chart category by category, a caption right after its chart) and list the elements in that order; without animations every slide " +
+        "shows everything at once, like a PDF page. Leave what should be visible when the slide opens (title, axes, main picture) unanimated. " +
         "Returns the resulting slide plus layout issues found by check_slide, so you can fix them right away.")]
     public Task<string> BuildSlide(
         [Description("Elements to place, in z-order (later ones on top).")] ElementSpec[]? elements = null,

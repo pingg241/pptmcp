@@ -111,6 +111,29 @@ internal static class FeatureRegressions
             await Call("add_animation", new() { ["slide"] = 2, ["shapeId"] = steps, ["effect"] = "Fade", ["animateBy"] = "category", ["triggerShapeId"] = button }, error: true, expect: "Interactive chart builds");
             check((await Animations(2)).GetArrayLength() == 0, "animations: unsupported chart triggers are rejected before mutation");
 
+            // 进阶参数：讲完变暗、逐字、缓动、重复、往返；preview_animation 用文字说出来
+            await Call("add_animation", new()
+            {
+                ["slide"] = 2, ["shapeId"] = steps, ["effect"] = "Fade", ["animateBy"] = "paragraph", ["after"] = "dim:#B0B0B0",
+            });
+            await Call("add_animation", new()
+            {
+                ["slide"] = 2, ["shapeId"] = main, ["effect"] = "GrowShrink", ["scale"] = 1.1, ["autoReverse"] = true, ["repeat"] = 2, ["ease"] = "smooth",
+            });
+            var advanced = await Call("preview_animation", new() { ["slide"] = 2, ["images"] = false });
+            check(advanced.Contains("then dims") && advanced.Contains("plays backwards") && advanced.Contains("repeats 2"),
+                "animations: after dim, autoReverse and repeat are applied and described");
+            var smooth = (await Read("Slides(2).TimeLine.MainSequence.FindFirstAnimationFor(\"=Slides(2).Shapes(3)\").Timing.SmoothEnd")).ToString();
+            check(smooth is "-1" or "True" or "true" or "msoTrue", "animations: ease smooth sets a smooth end");
+            await Call("remove_animation", new() { ["slide"] = 2 });
+            await Call("add_animation", new() { ["slide"] = 2, ["shapeId"] = steps, ["effect"] = "Fade", ["textUnit"] = "letter" });
+            check((await Read("Slides(2).TimeLine.MainSequence(1).EffectInformation.TextUnitEffect")).ToString() is "1" or "msoAnimTextUnitEffectByCharacter",
+                "animations: textUnit letter plays the text letter by letter");
+            await Call("remove_animation", new() { ["slide"] = 2 });
+            await Call("add_animation", new() { ["slide"] = 2, ["shapeId"] = steps, ["effect"] = "Fade", ["after"] = "fade" }, error: true, expect: "Invalid after");
+            await Call("add_animation", new() { ["slide"] = 2, ["shapeId"] = steps, ["effect"] = "Fade", ["after"] = "hide:accent1" }, error: true, expect: "Only dim");
+            check((await Animations(2)).GetArrayLength() == 0, "animations: invalid after values are rejected before mutation");
+
             await Call("com_invoke", new() { ["path"] = "Slides(3).Shapes.AddPlaceholder(15,60,430,700,40)" });
             await Set("Slides(3).Shapes(1).TextFrame2.TextRange.Text", "Source: essential evidence");
             await Set("Slides(3).Shapes(1).TextFrame2.TextRange.Font.Size", 8);

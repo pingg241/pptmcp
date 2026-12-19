@@ -1,0 +1,2545 @@
+[
+ {
+  "tool": "create_presentation",
+  "aspectRatio": "16:9"
+ },
+ {
+  "tool": "set_theme",
+  "colors": {
+   "dark1": "#1B242B",
+   "light1": "#FFFFFF",
+   "dark2": "#56626C",
+   "light2": "#E6EBEF",
+   "accent1": "#D9480F",
+   "accent2": "#1F6FB2",
+   "accent3": "#85909A",
+   "accent4": "#C3CBD2",
+   "accent5": "#2F6690",
+   "accent6": "#2B8A3E"
+  },
+  "fonts": {
+   "majorLatin": "微软雅黑",
+   "majorEastAsian": "微软雅黑",
+   "minorLatin": "微软雅黑",
+   "minorEastAsian": "微软雅黑"
+  }
+ },
+ {
+  "tool": "com_invoke",
+  "path": "SlideMaster.Shapes.Placeholders(1).Left",
+  "action": "set",
+  "value": 60
+ },
+ {
+  "tool": "com_invoke",
+  "path": "SlideMaster.Shapes.Placeholders(1).Top",
+  "action": "set",
+  "value": 40
+ },
+ {
+  "tool": "com_invoke",
+  "path": "SlideMaster.Shapes.Placeholders(1).Width",
+  "action": "set",
+  "value": 840
+ },
+ {
+  "tool": "com_invoke",
+  "path": "SlideMaster.Shapes.Placeholders(1).Height",
+  "action": "set",
+  "value": 60
+ },
+ {
+  "tool": "com_invoke",
+  "path": "SlideMaster.Shapes.Placeholders(1).TextFrame2.TextRange.Font.Size",
+  "action": "set",
+  "value": 30
+ },
+ {
+  "tool": "com_invoke",
+  "path": "SlideMaster.Shapes.Placeholders(1).TextFrame2.MarginLeft",
+  "action": "set",
+  "value": 0
+ },
+ {
+  "tool": "com_invoke",
+  "path": "SlideMaster.Shapes.Placeholders(1).TextFrame2.VerticalAnchor",
+  "action": "set",
+  "value": 1
+ },
+ {
+  "tool": "com_invoke",
+  "path": "SlideMaster.Shapes.Placeholders(1).TextFrame2.TextRange.Font.Bold",
+  "action": "set",
+  "value": -1
+ },
+ {
+  "tool": "list_layouts"
+ },
+ {
+  "tool": "build_slide",
+  "layout": "7",
+  "elements": [
+   {
+    "type": "shape",
+    "name": "water",
+    "shapeType": "rectangle",
+    "left": 0,
+    "top": 380,
+    "width": 960,
+    "height": 160,
+    "fillColor": "accent2",
+    "transparency": 0.86,
+    "lineColor": "none"
+   },
+   {
+    "type": "line",
+    "name": "surface",
+    "left": 0,
+    "top": 380,
+    "width": 960,
+    "height": 0,
+    "lineColor": "accent2",
+    "lineWidth": 2
+   },
+   {
+    "type": "text",
+    "left": 60,
+    "top": 136,
+    "width": 300,
+    "height": 24,
+    "text": "初二物理",
+    "fontSize": 18,
+    "color": "dark2",
+    "margins": "0"
+   },
+   {
+    "type": "text",
+    "name": "coverTitle",
+    "left": 60,
+    "top": 168,
+    "width": 420,
+    "height": 112,
+    "text": "光的折射",
+    "fontName": "+mj-lt|+mj-ea",
+    "fontSize": 96,
+    "bold": true,
+    "lineSpacing": 0.9,
+    "margins": "0",
+    "autoFit": "none"
+   },
+   {
+    "type": "text",
+    "left": 60,
+    "top": 300,
+    "width": 420,
+    "height": 34,
+    "text": "筷子为什么会“折断”？",
+    "fontSize": 24,
+    "color": "dark2",
+    "margins": "0"
+   },
+   {
+    "type": "arrow",
+    "name": "coverRayIn",
+    "left": 470,
+    "top": 60,
+    "width": 230,
+    "height": 320,
+    "lineColor": "accent1",
+    "lineWidth": 4,
+    "animation": {
+     "effect": "Wipe",
+     "direction": "top",
+     "trigger": "afterPrevious",
+     "delay": 0.3,
+     "duration": 0.6
+    }
+   },
+   {
+    "type": "arrow",
+    "name": "coverRayOut",
+    "left": 700,
+    "top": 380,
+    "width": 78.1,
+    "height": 160,
+    "lineColor": "accent1",
+    "lineWidth": 4,
+    "animation": {
+     "effect": "Wipe",
+     "direction": "top",
+     "trigger": "afterPrevious",
+     "duration": 0.4
+    }
+   }
+  ],
+  "notes": "封面。进入这一页时，一束光会自动“画”出来，并在水面处拐弯——先不解释，留给学生一个悬念：光为什么拐了？\n\n课时建议（45 分钟）：引入 3 分钟｜定义和光路图 10 分钟｜规律（含实验）12 分钟｜光路可逆 4 分钟｜生活中的折射 7 分钟｜练习 7 分钟｜小结 2 分钟。"
+ },
+ {
+  "tool": "render_slide",
+  "slide": 1
+ },
+ {
+  "tool": "preview_animation",
+  "slide": 1
+ },
+ {
+  "tool": "build_slide",
+  "layout": "6",
+  "title": "筷子“折断”了？",
+  "elements": [
+   {
+    "type": "image",
+    "name": "chopstickPhoto",
+    "path": "C:/assets/chopstick_in_bowl_of_water.jpg",
+    "left": 480,
+    "top": 0,
+    "width": 480,
+    "height": 540
+   },
+   {
+    "type": "text",
+    "name": "introLead",
+    "left": 60,
+    "top": 140,
+    "width": 380,
+    "height": 90,
+    "text": "把一根筷子斜着插进装水的碗里，\n从侧面看——",
+    "fontSize": 22,
+    "lineSpacing": 1.35,
+    "margins": "0"
+   },
+   {
+    "type": "text",
+    "name": "introQ",
+    "left": 60,
+    "top": 250,
+    "width": 380,
+    "height": 60,
+    "text": "筷子真的断了吗？",
+    "fontName": "+mj-lt|+mj-ea",
+    "fontSize": 36,
+    "bold": true,
+    "color": "accent1",
+    "margins": "0",
+    "animation": {
+     "effect": "Fade",
+     "duration": 0.4
+    }
+   },
+   {
+    "type": "text",
+    "name": "introA",
+    "left": 60,
+    "top": 340,
+    "width": 380,
+    "height": 120,
+    "text": "拿出来看：筷子完好无损。\n[那眼睛看到的“折断”，是怎么来的？]{color=dark2}",
+    "fontSize": 22,
+    "lineSpacing": 1.35,
+    "spaceAfter": 8,
+    "margins": "0",
+    "animation": {
+     "effect": "Fade",
+     "duration": 0.4
+    }
+   }
+  ],
+  "notes": "建议先做真实演示：透明玻璃杯装水，插入筷子，请学生从侧面观察，再放这页。\n单击 1：抛出问题“筷子真的断了吗？”，让学生猜。\n单击 2：把筷子拿出来——完好。引出今天的问题：我们看到的“折断”是怎么来的？这节课结束时回到这个问题（第 12 页）。\n照片是占位图，请换成你自己拍的演示照片。"
+ },
+ {
+  "tool": "update_shape",
+  "slide": 2,
+  "shapeName": "chopstickPhoto",
+  "altText": "斜插在一碗水里的筷子，水面以下的部分看起来向上弯折，像是断了"
+ },
+ {
+  "tool": "render_slide",
+  "slide": 2
+ },
+ {
+  "tool": "build_slide",
+  "layout": "6",
+  "title": "光进入水中，传播方向拐了个弯",
+  "elements": [
+   {
+    "type": "shape",
+    "name": "!!water",
+    "shapeType": "rectangle",
+    "left": 60,
+    "top": 300,
+    "width": 500,
+    "height": 190,
+    "fillColor": "accent2",
+    "transparency": 0.86,
+    "lineColor": "none"
+   },
+   {
+    "type": "line",
+    "name": "!!surface",
+    "left": 60,
+    "top": 300,
+    "width": 500,
+    "height": 0,
+    "lineColor": "accent2",
+    "lineWidth": 2
+   },
+   {
+    "type": "text",
+    "name": "!!airLabel",
+    "left": 72,
+    "top": 148,
+    "width": 80,
+    "height": 26,
+    "text": "空气",
+    "fontSize": 18,
+    "color": "dark2",
+    "margins": "0"
+   },
+   {
+    "type": "text",
+    "name": "!!waterLabel",
+    "left": 72,
+    "top": 452,
+    "width": 80,
+    "height": 26,
+    "text": "水",
+    "fontSize": 18,
+    "color": "dark2",
+    "margins": "0"
+   },
+   {
+    "type": "arrow",
+    "name": "!!inRay",
+    "left": 235.0,
+    "top": 170.1,
+    "width": 75.0,
+    "height": 129.9,
+    "lineColor": "accent1",
+    "lineWidth": 3,
+    "animation": {
+     "effect": "Wipe",
+     "direction": "top",
+     "duration": 0.6
+    }
+   },
+   {
+    "type": "line",
+    "name": "ghostRay",
+    "left": 310,
+    "top": 300,
+    "width": 75,
+    "height": 129.9,
+    "lineColor": "accent3",
+    "lineWidth": 2,
+    "lineDash": "dash",
+    "animation": {
+     "effect": "Wipe",
+     "direction": "top",
+     "duration": 0.5
+    }
+   },
+   {
+    "type": "text",
+    "name": "ghostLabel",
+    "left": 392,
+    "top": 414,
+    "width": 160,
+    "height": 24,
+    "text": "如果不拐弯，会这样走",
+    "fontSize": 16,
+    "color": "dark2",
+    "margins": "0",
+    "animation": {
+     "effect": "Fade",
+     "trigger": "withPrevious",
+     "duration": 0.4
+    }
+   },
+   {
+    "type": "arrow",
+    "name": "!!outRay",
+    "left": 310.0,
+    "top": 300.0,
+    "width": 56.4,
+    "height": 139.0,
+    "lineColor": "accent1",
+    "lineWidth": 3,
+    "animation": {
+     "effect": "Wipe",
+     "direction": "top",
+     "duration": 0.6
+    }
+   },
+   {
+    "type": "text",
+    "name": "defText",
+    "left": 600,
+    "top": 150,
+    "width": 300,
+    "height": 150,
+    "text": "光从一种介质**斜射**入另一种介质时，传播方向发生**偏折**，这种现象叫做[光的折射]{color=accent1}。",
+    "fontSize": 22,
+    "lineSpacing": 1.4,
+    "margins": "0",
+    "animation": {
+     "effect": "Fade",
+     "duration": 0.4
+    }
+   },
+   {
+    "type": "text",
+    "name": "mediumNote",
+    "left": 600,
+    "top": 320,
+    "width": 300,
+    "height": 60,
+    "text": "介质：光在其中传播的物质，\n如空气、水、玻璃。",
+    "fontSize": 18,
+    "color": "dark2",
+    "lineSpacing": 1.3,
+    "margins": "0",
+    "animation": {
+     "effect": "Fade",
+     "trigger": "afterPrevious",
+     "duration": 0.4
+    }
+   }
+  ],
+  "notes": "单击 1：一束光从空气斜射向水面。\n单击 2：问学生——如果光一直沿直线走，它会到哪？（虚线）\n单击 3：实际上，光进入水中后偏折到了这里。可以配合激光笔 + 水槽（水中加几滴牛奶、上方喷一点烟雾）演示。\n单击 4：给出定义，强调“斜射”和“另一种介质”两个关键词。"
+ },
+ {
+  "tool": "render_slide",
+  "slide": 3
+ },
+ {
+  "tool": "preview_animation",
+  "slide": 3
+ },
+ {
+  "tool": "build_slide",
+  "layout": "6",
+  "title": "读懂光路图：先找法线，再看两个角",
+  "elements": [
+   {
+    "type": "shape",
+    "name": "!!water",
+    "shapeType": "rectangle",
+    "left": 60,
+    "top": 300,
+    "width": 500,
+    "height": 190,
+    "fillColor": "accent2",
+    "transparency": 0.86,
+    "lineColor": "none"
+   },
+   {
+    "type": "line",
+    "name": "!!surface",
+    "left": 60,
+    "top": 300,
+    "width": 500,
+    "height": 0,
+    "lineColor": "accent2",
+    "lineWidth": 2
+   },
+   {
+    "type": "text",
+    "name": "!!airLabel",
+    "left": 72,
+    "top": 148,
+    "width": 80,
+    "height": 26,
+    "text": "空气",
+    "fontSize": 18,
+    "color": "dark2",
+    "margins": "0"
+   },
+   {
+    "type": "text",
+    "name": "!!waterLabel",
+    "left": 72,
+    "top": 452,
+    "width": 80,
+    "height": 26,
+    "text": "水",
+    "fontSize": 18,
+    "color": "dark2",
+    "margins": "0"
+   },
+   {
+    "type": "arrow",
+    "name": "!!inRay",
+    "left": 235.0,
+    "top": 170.1,
+    "width": 75.0,
+    "height": 129.9,
+    "lineColor": "accent1",
+    "lineWidth": 3
+   },
+   {
+    "type": "arrow",
+    "name": "!!outRay",
+    "left": 310.0,
+    "top": 300.0,
+    "width": 56.4,
+    "height": 139.0,
+    "lineColor": "accent1",
+    "lineWidth": 3
+   },
+   {
+    "type": "shape",
+    "name": "!!O",
+    "shapeType": "ellipse",
+    "left": 306,
+    "top": 296,
+    "width": 8,
+    "height": 8,
+    "fillColor": "dark1",
+    "lineColor": "none",
+    "animation": {
+     "effect": "Zoom",
+     "duration": 0.3
+    }
+   },
+   {
+    "type": "text",
+    "name": "Olabel",
+    "left": 318,
+    "top": 304,
+    "width": 24,
+    "height": 26,
+    "text": "*O*",
+    "fontSize": 18,
+    "margins": "0",
+    "animation": {
+     "effect": "Fade",
+     "trigger": "withPrevious",
+     "duration": 0.3
+    }
+   },
+   {
+    "type": "text",
+    "name": "d1",
+    "left": 600,
+    "top": 140,
+    "width": 300,
+    "height": 87.5,
+    "text": "**入射点 O**\n[光射到水面上的那一点]{size=18 color=dark2}",
+    "fontSize": 22,
+    "lineSpacing": 1.2,
+    "margins": "0",
+    "autoFit": "none",
+    "animation": {
+     "effect": "Fade",
+     "trigger": "withPrevious",
+     "duration": 0.4
+    }
+   },
+   {
+    "type": "line",
+    "name": "!!normal",
+    "left": 310,
+    "top": 150,
+    "width": 0,
+    "height": 300,
+    "lineColor": "dark2",
+    "lineWidth": 1.5,
+    "lineDash": "dash",
+    "animation": {
+     "effect": "Wipe",
+     "direction": "top",
+     "duration": 0.6
+    }
+   },
+   {
+    "type": "text",
+    "name": "normalLabel",
+    "left": 318,
+    "top": 148,
+    "width": 60,
+    "height": 26,
+    "text": "法线",
+    "fontSize": 18,
+    "color": "dark2",
+    "margins": "0",
+    "animation": {
+     "effect": "Fade",
+     "trigger": "withPrevious",
+     "duration": 0.4
+    }
+   },
+   {
+    "type": "text",
+    "name": "d2",
+    "left": 600,
+    "top": 227.5,
+    "width": 300,
+    "height": 87.5,
+    "text": "**法线**\n[过入射点、垂直于水面的直线，画成虚线]{size=18 color=dark2}",
+    "fontSize": 22,
+    "lineSpacing": 1.2,
+    "margins": "0",
+    "autoFit": "none",
+    "animation": {
+     "effect": "Fade",
+     "trigger": "withPrevious",
+     "duration": 0.4
+    }
+   },
+   {
+    "type": "shape",
+    "name": "!!iArc",
+    "shapeType": "arc",
+    "left": 260,
+    "top": 250,
+    "width": 100,
+    "height": 100,
+    "fillColor": "none",
+    "lineColor": "accent1",
+    "lineWidth": 2,
+    "adjustments": [
+     -120,
+     -90
+    ],
+    "animation": {
+     "effect": "Wheel",
+     "duration": 0.5
+    }
+   },
+   {
+    "type": "text",
+    "name": "!!iTag",
+    "left": 279.4,
+    "top": 216.5,
+    "width": 24,
+    "height": 28,
+    "text": "*i*",
+    "fontSize": 20,
+    "bold": true,
+    "color": "accent1",
+    "align": "center",
+    "margins": "0",
+    "autoFit": "none",
+    "animation": {
+     "effect": "Fade",
+     "trigger": "withPrevious",
+     "duration": 0.4
+    }
+   },
+   {
+    "type": "text",
+    "name": "d3",
+    "left": 600,
+    "top": 315,
+    "width": 300,
+    "height": 87.5,
+    "text": "**[入射角 i]{color=accent1}**\n[入射光线与法线的夹角（不是与水面）]{size=18 color=dark2}",
+    "fontSize": 22,
+    "lineSpacing": 1.2,
+    "margins": "0",
+    "autoFit": "none",
+    "animation": {
+     "effect": "Fade",
+     "trigger": "withPrevious",
+     "duration": 0.4
+    }
+   },
+   {
+    "type": "shape",
+    "name": "!!rArc",
+    "shapeType": "arc",
+    "left": 260,
+    "top": 250,
+    "width": 100,
+    "height": 100,
+    "fillColor": "none",
+    "lineColor": "accent2",
+    "lineWidth": 2,
+    "adjustments": [
+     67.9,
+     90
+    ],
+    "animation": {
+     "effect": "Wheel",
+     "duration": 0.5
+    }
+   },
+   {
+    "type": "text",
+    "name": "!!rTag",
+    "left": 312.2,
+    "top": 358.6,
+    "width": 24,
+    "height": 28,
+    "text": "*r*",
+    "fontSize": 20,
+    "bold": true,
+    "color": "accent2",
+    "align": "center",
+    "margins": "0",
+    "autoFit": "none",
+    "animation": {
+     "effect": "Fade",
+     "trigger": "withPrevious",
+     "duration": 0.4
+    }
+   },
+   {
+    "type": "text",
+    "name": "d4",
+    "left": 600,
+    "top": 402.5,
+    "width": 300,
+    "height": 87.5,
+    "text": "**[折射角 r]{color=accent2}**\n[折射光线与法线的夹角]{size=18 color=dark2}",
+    "fontSize": 22,
+    "lineSpacing": 1.2,
+    "margins": "0",
+    "autoFit": "none",
+    "animation": {
+     "effect": "Fade",
+     "trigger": "withPrevious",
+     "duration": 0.4
+    }
+   }
+  ],
+  "transition": "morph",
+  "notes": "上一页的光路平滑过渡到这一页，图不变，只补名称。\n单击 1：入射点 O。\n单击 2：法线——过入射点、垂直于界面，画成虚线。\n单击 3：入射角 i。强调是和法线的夹角，学生最常错成和水面的夹角。\n单击 4：折射角 r。\n颜色约定：橙色是入射角（在空气里），蓝色是折射角（在水里），后面几页都沿用。"
+ },
+ {
+  "tool": "com_invoke",
+  "path": "Slides(4).Shapes(\"!!iArc\").Adjustments.Item(1)",
+  "action": "get"
+ },
+ {
+  "tool": "com_invoke",
+  "path": "Slides(4).Shapes(\"!!rArc\").Adjustments.Item(1)",
+  "action": "get"
+ },
+ {
+  "tool": "render_slide",
+  "slide": 4
+ },
+ {
+  "tool": "check_slide",
+  "slide": 4
+ },
+ {
+  "tool": "preview_animation",
+  "slide": 4
+ },
+ {
+  "tool": "build_slide",
+  "layout": "6",
+  "title": "光从空气斜射入水中，折射角和入射角哪个大？",
+  "elements": [
+   {
+    "type": "shape",
+    "name": "!!water",
+    "shapeType": "rectangle",
+    "left": 60,
+    "top": 300,
+    "width": 500,
+    "height": 190,
+    "fillColor": "accent2",
+    "transparency": 0.86,
+    "lineColor": "none"
+   },
+   {
+    "type": "line",
+    "name": "!!surface",
+    "left": 60,
+    "top": 300,
+    "width": 500,
+    "height": 0,
+    "lineColor": "accent2",
+    "lineWidth": 2
+   },
+   {
+    "type": "text",
+    "name": "!!airLabel",
+    "left": 72,
+    "top": 148,
+    "width": 80,
+    "height": 26,
+    "text": "空气",
+    "fontSize": 18,
+    "color": "dark2",
+    "margins": "0"
+   },
+   {
+    "type": "text",
+    "name": "!!waterLabel",
+    "left": 72,
+    "top": 452,
+    "width": 80,
+    "height": 26,
+    "text": "水",
+    "fontSize": 18,
+    "color": "dark2",
+    "margins": "0"
+   },
+   {
+    "type": "arrow",
+    "name": "!!inRay",
+    "left": 235.0,
+    "top": 170.1,
+    "width": 75.0,
+    "height": 129.9,
+    "lineColor": "accent1",
+    "lineWidth": 3
+   },
+   {
+    "type": "arrow",
+    "name": "!!outRay",
+    "left": 310.0,
+    "top": 300.0,
+    "width": 56.4,
+    "height": 139.0,
+    "lineColor": "accent1",
+    "lineWidth": 3
+   },
+   {
+    "type": "line",
+    "name": "!!normal",
+    "left": 310,
+    "top": 150,
+    "width": 0,
+    "height": 300,
+    "lineColor": "dark2",
+    "lineWidth": 1.5,
+    "lineDash": "dash"
+   },
+   {
+    "type": "shape",
+    "name": "!!O",
+    "shapeType": "ellipse",
+    "left": 306,
+    "top": 296,
+    "width": 8,
+    "height": 8,
+    "fillColor": "dark1",
+    "lineColor": "none"
+   },
+   {
+    "type": "shape",
+    "name": "!!iArc",
+    "shapeType": "arc",
+    "left": 260,
+    "top": 250,
+    "width": 100,
+    "height": 100,
+    "fillColor": "none",
+    "lineColor": "accent1",
+    "lineWidth": 2,
+    "adjustments": [
+     -120,
+     -90
+    ]
+   },
+   {
+    "type": "shape",
+    "name": "!!rArc",
+    "shapeType": "arc",
+    "left": 260,
+    "top": 250,
+    "width": 100,
+    "height": 100,
+    "fillColor": "none",
+    "lineColor": "accent2",
+    "lineWidth": 2,
+    "adjustments": [
+     67.9,
+     90
+    ]
+   },
+   {
+    "type": "text",
+    "name": "!!iTag",
+    "left": 279.4,
+    "top": 216.5,
+    "width": 24,
+    "height": 28,
+    "text": "*i*",
+    "fontSize": 20,
+    "bold": true,
+    "color": "accent1",
+    "align": "center",
+    "margins": "0",
+    "autoFit": "none"
+   },
+   {
+    "type": "text",
+    "name": "!!rTag",
+    "left": 312.2,
+    "top": 358.6,
+    "width": 24,
+    "height": 28,
+    "text": "*r*",
+    "fontSize": 20,
+    "bold": true,
+    "color": "accent2",
+    "align": "center",
+    "margins": "0",
+    "autoFit": "none"
+   },
+   {
+    "type": "text",
+    "name": "!!iVal",
+    "left": 600,
+    "top": 140,
+    "width": 300,
+    "height": 110,
+    "text": "入射角 *i*\n[30°]{size=54 color=accent1}",
+    "fontSize": 20,
+    "color": "dark2",
+    "fontName": "+mj-lt|+mj-ea",
+    "lineSpacing": 1.0,
+    "margins": "0",
+    "autoFit": "none"
+   },
+   {
+    "type": "text",
+    "name": "!!rVal",
+    "left": 600,
+    "top": 266,
+    "width": 300,
+    "height": 110,
+    "text": "折射角 *r*\n[≈ 22°]{size=54 color=accent2}",
+    "fontSize": 20,
+    "color": "dark2",
+    "fontName": "+mj-lt|+mj-ea",
+    "lineSpacing": 1.0,
+    "margins": "0",
+    "autoFit": "none",
+    "animation": {
+     "effect": "Fade",
+     "duration": 0.4
+    }
+   },
+   {
+    "type": "text",
+    "name": "cmp5",
+    "left": 600,
+    "top": 396,
+    "width": 300,
+    "height": 40,
+    "text": "折射角 **小于** 入射角",
+    "fontSize": 22,
+    "color": "dark1",
+    "margins": "0",
+    "animation": {
+     "effect": "Fade",
+     "duration": 0.4
+    }
+   },
+   {
+    "type": "text",
+    "name": "!!dataNote",
+    "left": 600,
+    "top": 462,
+    "width": 300,
+    "height": 20,
+    "text": "角度按水的折射率约 1.33 算出，取整",
+    "fontSize": 14,
+    "color": "dark2",
+    "margins": "0"
+   }
+  ],
+  "transition": "morph",
+  "notes": "先让学生预测：哪个角大？\n单击 1：显示折射角约 22°。\n单击 2：结论——折射角小于入射角。\n如有光具盘，可以现场测一组数据，和屏幕上的数比较；实测有误差很正常。"
+ },
+ {
+  "tool": "render_slide",
+  "slide": 5
+ },
+ {
+  "tool": "preview_animation",
+  "slide": 5
+ },
+ {
+  "tool": "build_slide",
+  "layout": "6",
+  "title": "光从空气斜射入水中，折射角和入射角哪个大？",
+  "elements": [
+   {
+    "type": "shape",
+    "name": "!!water",
+    "shapeType": "rectangle",
+    "left": 60,
+    "top": 300,
+    "width": 500,
+    "height": 190,
+    "fillColor": "accent2",
+    "transparency": 0.86,
+    "lineColor": "none"
+   },
+   {
+    "type": "line",
+    "name": "!!surface",
+    "left": 60,
+    "top": 300,
+    "width": 500,
+    "height": 0,
+    "lineColor": "accent2",
+    "lineWidth": 2
+   },
+   {
+    "type": "text",
+    "name": "!!airLabel",
+    "left": 72,
+    "top": 148,
+    "width": 80,
+    "height": 26,
+    "text": "空气",
+    "fontSize": 18,
+    "color": "dark2",
+    "margins": "0"
+   },
+   {
+    "type": "text",
+    "name": "!!waterLabel",
+    "left": 72,
+    "top": 452,
+    "width": 80,
+    "height": 26,
+    "text": "水",
+    "fontSize": 18,
+    "color": "dark2",
+    "margins": "0"
+   },
+   {
+    "type": "arrow",
+    "name": "!!inRay",
+    "left": 180.1,
+    "top": 225.0,
+    "width": 129.9,
+    "height": 75.0,
+    "lineColor": "accent1",
+    "lineWidth": 3
+   },
+   {
+    "type": "arrow",
+    "name": "!!outRay",
+    "left": 310.0,
+    "top": 300.0,
+    "width": 97.7,
+    "height": 113.8,
+    "lineColor": "accent1",
+    "lineWidth": 3
+   },
+   {
+    "type": "line",
+    "name": "!!normal",
+    "left": 310,
+    "top": 150,
+    "width": 0,
+    "height": 300,
+    "lineColor": "dark2",
+    "lineWidth": 1.5,
+    "lineDash": "dash"
+   },
+   {
+    "type": "shape",
+    "name": "!!O",
+    "shapeType": "ellipse",
+    "left": 306,
+    "top": 296,
+    "width": 8,
+    "height": 8,
+    "fillColor": "dark1",
+    "lineColor": "none"
+   },
+   {
+    "type": "shape",
+    "name": "!!iArc",
+    "shapeType": "arc",
+    "left": 260,
+    "top": 250,
+    "width": 100,
+    "height": 100,
+    "fillColor": "none",
+    "lineColor": "accent1",
+    "lineWidth": 2,
+    "adjustments": [
+     -150,
+     -90
+    ]
+   },
+   {
+    "type": "shape",
+    "name": "!!rArc",
+    "shapeType": "arc",
+    "left": 260,
+    "top": 250,
+    "width": 100,
+    "height": 100,
+    "fillColor": "none",
+    "lineColor": "accent2",
+    "lineWidth": 2,
+    "adjustments": [
+     49.4,
+     90
+    ]
+   },
+   {
+    "type": "text",
+    "name": "!!iTag",
+    "left": 262.0,
+    "top": 223.6,
+    "width": 24,
+    "height": 28,
+    "text": "*i*",
+    "fontSize": 20,
+    "bold": true,
+    "color": "accent1",
+    "align": "center",
+    "margins": "0",
+    "autoFit": "none"
+   },
+   {
+    "type": "text",
+    "name": "!!rTag",
+    "left": 323.7,
+    "top": 355.4,
+    "width": 24,
+    "height": 28,
+    "text": "*r*",
+    "fontSize": 20,
+    "bold": true,
+    "color": "accent2",
+    "align": "center",
+    "margins": "0",
+    "autoFit": "none"
+   },
+   {
+    "type": "text",
+    "name": "!!iVal",
+    "left": 600,
+    "top": 140,
+    "width": 300,
+    "height": 110,
+    "text": "入射角 *i*\n[60°]{size=54 color=accent1}",
+    "fontSize": 20,
+    "color": "dark2",
+    "fontName": "+mj-lt|+mj-ea",
+    "lineSpacing": 1.0,
+    "margins": "0",
+    "autoFit": "none"
+   },
+   {
+    "type": "text",
+    "name": "!!rVal",
+    "left": 600,
+    "top": 266,
+    "width": 300,
+    "height": 110,
+    "text": "折射角 *r*\n[≈ 41°]{size=54 color=accent2}",
+    "fontSize": 20,
+    "color": "dark2",
+    "fontName": "+mj-lt|+mj-ea",
+    "lineSpacing": 1.0,
+    "margins": "0",
+    "autoFit": "none"
+   },
+   {
+    "type": "text",
+    "name": "cmp6",
+    "left": 600,
+    "top": 396,
+    "width": 300,
+    "height": 60,
+    "text": "入射角变大，折射角也变大，\n但仍然 **小于** 入射角",
+    "fontSize": 20,
+    "lineSpacing": 1.25,
+    "margins": "0",
+    "animation": {
+     "effect": "Fade",
+     "duration": 0.4
+    }
+   },
+   {
+    "type": "text",
+    "name": "!!dataNote",
+    "left": 600,
+    "top": 462,
+    "width": 300,
+    "height": 20,
+    "text": "角度按水的折射率约 1.33 算出，取整",
+    "fontSize": 14,
+    "color": "dark2",
+    "margins": "0"
+   }
+  ],
+  "transition": "morph",
+  "notes": "切到这页时，入射光线会从 30° 平滑转到 60°，折射光线跟着转——让学生盯着折射光线看它怎么动。\n单击 1：入射角增大，折射角也增大，但折射角始终小于入射角。"
+ },
+ {
+  "tool": "render_slide",
+  "slide": 6
+ },
+ {
+  "tool": "preview_animation",
+  "slide": 6
+ },
+ {
+  "tool": "build_slide",
+  "layout": "6",
+  "title": "垂直射入时方向不变；斜射时，折射角小于入射角",
+  "elements": [
+   {
+    "type": "shape",
+    "name": "!!water",
+    "shapeType": "rectangle",
+    "left": 60,
+    "top": 300,
+    "width": 500,
+    "height": 190,
+    "fillColor": "accent2",
+    "transparency": 0.86,
+    "lineColor": "none"
+   },
+   {
+    "type": "line",
+    "name": "!!surface",
+    "left": 60,
+    "top": 300,
+    "width": 500,
+    "height": 0,
+    "lineColor": "accent2",
+    "lineWidth": 2
+   },
+   {
+    "type": "text",
+    "name": "!!airLabel",
+    "left": 72,
+    "top": 148,
+    "width": 80,
+    "height": 26,
+    "text": "空气",
+    "fontSize": 18,
+    "color": "dark2",
+    "margins": "0"
+   },
+   {
+    "type": "text",
+    "name": "!!waterLabel",
+    "left": 72,
+    "top": 452,
+    "width": 80,
+    "height": 26,
+    "text": "水",
+    "fontSize": 18,
+    "color": "dark2",
+    "margins": "0"
+   },
+   {
+    "type": "arrow",
+    "name": "!!inRay",
+    "left": 310.0,
+    "top": 150.0,
+    "width": 0.0,
+    "height": 150.0,
+    "lineColor": "accent1",
+    "lineWidth": 3
+   },
+   {
+    "type": "arrow",
+    "name": "!!outRay",
+    "left": 310.0,
+    "top": 300.0,
+    "width": 0.0,
+    "height": 150.0,
+    "lineColor": "accent1",
+    "lineWidth": 3
+   },
+   {
+    "type": "line",
+    "name": "!!normal",
+    "left": 310,
+    "top": 150,
+    "width": 0,
+    "height": 300,
+    "lineColor": "dark2",
+    "lineWidth": 1.5,
+    "lineDash": "dash"
+   },
+   {
+    "type": "shape",
+    "name": "!!O",
+    "shapeType": "ellipse",
+    "left": 306,
+    "top": 296,
+    "width": 8,
+    "height": 8,
+    "fillColor": "dark1",
+    "lineColor": "none"
+   },
+   {
+    "type": "shape",
+    "name": "!!iArc",
+    "shapeType": "arc",
+    "left": 260,
+    "top": 250,
+    "width": 100,
+    "height": 100,
+    "fillColor": "none",
+    "lineColor": "accent1",
+    "lineWidth": 2,
+    "adjustments": [
+     -90.5,
+     -90
+    ]
+   },
+   {
+    "type": "shape",
+    "name": "!!rArc",
+    "shapeType": "arc",
+    "left": 260,
+    "top": 250,
+    "width": 100,
+    "height": 100,
+    "fillColor": "none",
+    "lineColor": "accent2",
+    "lineWidth": 2,
+    "adjustments": [
+     89.5,
+     90
+    ]
+   },
+   {
+    "type": "text",
+    "name": "!!iVal",
+    "left": 600,
+    "top": 140,
+    "width": 140,
+    "height": 86,
+    "text": "入射角 *i*\n[0°]{size=40 color=accent1}",
+    "fontSize": 18,
+    "color": "dark2",
+    "fontName": "+mj-lt|+mj-ea",
+    "lineSpacing": 1.0,
+    "margins": "0",
+    "autoFit": "none"
+   },
+   {
+    "type": "text",
+    "name": "!!rVal",
+    "left": 760,
+    "top": 140,
+    "width": 140,
+    "height": 86,
+    "text": "折射角 *r*\n[0°]{size=40 color=accent2}",
+    "fontSize": 18,
+    "color": "dark2",
+    "fontName": "+mj-lt|+mj-ea",
+    "lineSpacing": 1.0,
+    "margins": "0",
+    "autoFit": "none"
+   },
+   {
+    "type": "text",
+    "name": "vertical7",
+    "left": 600,
+    "top": 244,
+    "width": 300,
+    "height": 30,
+    "text": "垂直射入：传播方向不变",
+    "fontSize": 20,
+    "bold": true,
+    "margins": "0"
+   },
+   {
+    "type": "text",
+    "name": "rule7",
+    "left": 600,
+    "top": 296,
+    "width": 300,
+    "height": 160,
+    "text": "- 斜射入水：折射光线向法线偏折，折射角 < 入射角\n- 入射角增大，折射角也增大\n- 垂直射入：两个角都是 0°",
+    "fontSize": 20,
+    "lineSpacing": 1.2,
+    "spaceAfter": 10,
+    "margins": "0",
+    "animation": {
+     "effect": "Fade",
+     "animateBy": "paragraph",
+     "duration": 0.4
+    }
+   },
+   {
+    "type": "text",
+    "name": "!!dataNote",
+    "left": 600,
+    "top": 462,
+    "width": 300,
+    "height": 20,
+    "text": "角度按水的折射率约 1.33 算出，取整",
+    "fontSize": 14,
+    "color": "dark2",
+    "margins": "0"
+   }
+  ],
+  "transition": "morph",
+  "notes": "切到这页时，光线转到垂直位置：光直直射入，不拐弯。常见错题：垂直入射时入射角是 0°，不是 90°。\n单击 1–3：逐条归纳规律，可以让学生先说，再出示。"
+ },
+ {
+  "tool": "render_slide",
+  "slide": 7
+ },
+ {
+  "tool": "preview_animation",
+  "slide": 7
+ },
+ {
+  "tool": "build_slide",
+  "layout": "6",
+  "title": "光路是可逆的",
+  "elements": [
+   {
+    "type": "shape",
+    "name": "!!water",
+    "shapeType": "rectangle",
+    "left": 60,
+    "top": 300,
+    "width": 500,
+    "height": 190,
+    "fillColor": "accent2",
+    "transparency": 0.86,
+    "lineColor": "none"
+   },
+   {
+    "type": "line",
+    "name": "!!surface",
+    "left": 60,
+    "top": 300,
+    "width": 500,
+    "height": 0,
+    "lineColor": "accent2",
+    "lineWidth": 2
+   },
+   {
+    "type": "text",
+    "name": "!!airLabel",
+    "left": 72,
+    "top": 148,
+    "width": 80,
+    "height": 26,
+    "text": "空气",
+    "fontSize": 18,
+    "color": "dark2",
+    "margins": "0"
+   },
+   {
+    "type": "text",
+    "name": "!!waterLabel",
+    "left": 72,
+    "top": 452,
+    "width": 80,
+    "height": 26,
+    "text": "水",
+    "fontSize": 18,
+    "color": "dark2",
+    "margins": "0"
+   },
+   {
+    "type": "arrow",
+    "name": "!!inRay",
+    "left": 235.0,
+    "top": 170.1,
+    "width": 75.0,
+    "height": 129.9,
+    "lineColor": "accent1",
+    "lineWidth": 3
+   },
+   {
+    "type": "arrow",
+    "name": "!!outRay",
+    "left": 310.0,
+    "top": 300.0,
+    "width": 56.4,
+    "height": 139.0,
+    "lineColor": "accent1",
+    "lineWidth": 3
+   },
+   {
+    "type": "line",
+    "name": "!!normal",
+    "left": 310,
+    "top": 150,
+    "width": 0,
+    "height": 300,
+    "lineColor": "dark2",
+    "lineWidth": 1.5,
+    "lineDash": "dash"
+   },
+   {
+    "type": "shape",
+    "name": "!!O",
+    "shapeType": "ellipse",
+    "left": 306,
+    "top": 296,
+    "width": 8,
+    "height": 8,
+    "fillColor": "dark1",
+    "lineColor": "none"
+   },
+   {
+    "type": "shape",
+    "name": "!!iArc",
+    "shapeType": "arc",
+    "left": 260,
+    "top": 250,
+    "width": 100,
+    "height": 100,
+    "fillColor": "none",
+    "lineColor": "accent1",
+    "lineWidth": 2,
+    "adjustments": [
+     -120,
+     -90
+    ]
+   },
+   {
+    "type": "shape",
+    "name": "!!rArc",
+    "shapeType": "arc",
+    "left": 260,
+    "top": 250,
+    "width": 100,
+    "height": 100,
+    "fillColor": "none",
+    "lineColor": "accent2",
+    "lineWidth": 2,
+    "adjustments": [
+     67.9,
+     90
+    ]
+   },
+   {
+    "type": "arrow",
+    "name": "revOut",
+    "left": 366.4,
+    "top": 439.0,
+    "width": -56.4,
+    "height": -139.0,
+    "lineColor": "accent6",
+    "lineWidth": 3,
+    "animation": {
+     "effect": "Wipe",
+     "direction": "bottom",
+     "trigger": "afterPrevious",
+     "duration": 0.6
+    }
+   },
+   {
+    "type": "arrow",
+    "name": "revIn",
+    "left": 310.0,
+    "top": 300.0,
+    "width": -75.0,
+    "height": -129.9,
+    "lineColor": "accent6",
+    "lineWidth": 3,
+    "animation": {
+     "effect": "Wipe",
+     "direction": "bottom",
+     "trigger": "afterPrevious",
+     "duration": 0.6
+    }
+   },
+   {
+    "type": "text",
+    "name": "rev1",
+    "left": 600,
+    "top": 150,
+    "width": 300,
+    "height": 120,
+    "text": "让光逆着原来的折射光线射向水面，它就会逆着原来的入射光线射出。",
+    "fontSize": 22,
+    "lineSpacing": 1.4,
+    "margins": "0",
+    "animation": {
+     "effect": "Fade",
+     "duration": 0.4
+    }
+   },
+   {
+    "type": "text",
+    "name": "rev2",
+    "left": 600,
+    "top": 300,
+    "width": 300,
+    "height": 100,
+    "text": "所以光从水斜射入空气时，\n**折射角大于入射角**。\n[这一条下一页就要用。]{color=dark2}",
+    "fontSize": 20,
+    "lineSpacing": 1.35,
+    "margins": "0",
+    "animation": {
+     "effect": "Fade",
+     "duration": 0.4
+    }
+   }
+  ],
+  "transition": "morph",
+  "notes": "切过来时光线回到 30°。\n单击 1：先把原来的光线变淡，再让绿色的光从水里沿原折射光线射出——它沿原入射光线返回。\n单击 2：一句话说结论。\n单击 3：推论——光从水斜射入空气，折射角大于入射角（下一页“池水变浅”要用）。"
+ },
+ {
+  "tool": "add_animation",
+  "slide": 8,
+  "shapeName": "!!inRay",
+  "effect": "Transparency",
+  "duration": 0.4,
+  "moveTo": 1
+ },
+ {
+  "tool": "add_animation",
+  "slide": 8,
+  "shapeName": "!!outRay",
+  "effect": "Transparency",
+  "trigger": "withPrevious",
+  "duration": 0.4,
+  "moveTo": 2
+ },
+ {
+  "tool": "render_slide",
+  "slide": 8
+ },
+ {
+  "tool": "preview_animation",
+  "slide": 8
+ },
+ {
+  "tool": "build_slide",
+  "layout": "6",
+  "title": "池水看起来比实际浅",
+  "elements": [
+   {
+    "type": "shape",
+    "name": "pool",
+    "shapeType": "rectangle",
+    "left": 60,
+    "top": 250,
+    "width": 500,
+    "height": 220,
+    "fillColor": "accent2",
+    "transparency": 0.86,
+    "lineColor": "none"
+   },
+   {
+    "type": "line",
+    "name": "poolSurface",
+    "left": 60,
+    "top": 250,
+    "width": 500,
+    "height": 0,
+    "lineColor": "accent2",
+    "lineWidth": 2
+   },
+   {
+    "type": "line",
+    "name": "poolBottom",
+    "left": 60,
+    "top": 470,
+    "width": 500,
+    "height": 0,
+    "lineColor": "dark2",
+    "lineWidth": 2
+   },
+   {
+    "type": "text",
+    "left": 72,
+    "top": 160,
+    "width": 80,
+    "height": 26,
+    "text": "空气",
+    "fontSize": 18,
+    "color": "dark2",
+    "margins": "0"
+   },
+   {
+    "type": "text",
+    "left": 72,
+    "top": 262,
+    "width": 80,
+    "height": 26,
+    "text": "水",
+    "fontSize": 18,
+    "color": "dark2",
+    "margins": "0"
+   },
+   {
+    "type": "shape",
+    "name": "stoneA",
+    "shapeType": "ellipse",
+    "left": 318,
+    "top": 453,
+    "width": 24,
+    "height": 14,
+    "fillColor": "dark2",
+    "lineColor": "none"
+   },
+   {
+    "type": "text",
+    "name": "labelA",
+    "left": 196,
+    "top": 448,
+    "width": 110,
+    "height": 24,
+    "text": "实际的 A",
+    "fontSize": 18,
+    "align": "right",
+    "margins": "0"
+   },
+   {
+    "type": "image",
+    "name": "eye9",
+    "path": "C:/assets/eye_looking_down_left.png",
+    "left": 470,
+    "top": 40,
+    "width": 56,
+    "height": 36
+   },
+   {
+    "type": "arrow",
+    "name": "poolRay1",
+    "left": 330,
+    "top": 460,
+    "width": 70,
+    "height": -210,
+    "lineColor": "accent1",
+    "lineWidth": 3,
+    "animation": {
+     "effect": "Wipe",
+     "direction": "bottom",
+     "duration": 0.6
+    }
+   },
+   {
+    "type": "text",
+    "name": "p1",
+    "left": 600,
+    "top": 140,
+    "width": 300,
+    "height": 87.5,
+    "text": "池底 A 反射的光，从水中斜射入空气",
+    "fontSize": 20,
+    "lineSpacing": 1.25,
+    "margins": "0",
+    "autoFit": "none",
+    "animation": {
+     "effect": "Fade",
+     "trigger": "withPrevious",
+     "duration": 0.4
+    }
+   },
+   {
+    "type": "line",
+    "name": "poolNormal",
+    "left": 400,
+    "top": 190,
+    "width": 0,
+    "height": 120,
+    "lineColor": "dark2",
+    "lineWidth": 1.5,
+    "lineDash": "dash",
+    "animation": {
+     "effect": "Wipe",
+     "direction": "top",
+     "duration": 0.4
+    }
+   },
+   {
+    "type": "arrow",
+    "name": "poolRay2",
+    "left": 400,
+    "top": 250,
+    "width": 84.1,
+    "height": -181.5,
+    "lineColor": "accent1",
+    "lineWidth": 3,
+    "animation": {
+     "effect": "Wipe",
+     "direction": "bottom",
+     "trigger": "afterPrevious",
+     "duration": 0.6
+    }
+   },
+   {
+    "type": "text",
+    "name": "p2",
+    "left": 600,
+    "top": 227.5,
+    "width": 300,
+    "height": 87.5,
+    "text": "在水面偏折：折射角大于入射角，光线偏离法线",
+    "fontSize": 20,
+    "lineSpacing": 1.25,
+    "margins": "0",
+    "autoFit": "none",
+    "animation": {
+     "effect": "Fade",
+     "trigger": "withPrevious",
+     "duration": 0.4
+    }
+   },
+   {
+    "type": "line",
+    "name": "poolBack",
+    "left": 400,
+    "top": 250,
+    "width": -70,
+    "height": 151.0,
+    "lineColor": "accent3",
+    "lineWidth": 2,
+    "lineDash": "dash",
+    "animation": {
+     "effect": "Wipe",
+     "direction": "top",
+     "duration": 0.6
+    }
+   },
+   {
+    "type": "shape",
+    "name": "imageA",
+    "shapeType": "ellipse",
+    "left": 318,
+    "top": 394.0,
+    "width": 24,
+    "height": 14,
+    "fillColor": "none",
+    "lineColor": "accent1",
+    "lineWidth": 1.5,
+    "lineDash": "dash",
+    "animation": {
+     "effect": "Fade",
+     "trigger": "afterPrevious",
+     "duration": 0.4
+    }
+   },
+   {
+    "type": "text",
+    "name": "labelA2",
+    "left": 196,
+    "top": 389.0,
+    "width": 110,
+    "height": 24,
+    "text": "看到的 A′",
+    "fontSize": 18,
+    "color": "accent1",
+    "align": "right",
+    "margins": "0",
+    "animation": {
+     "effect": "Fade",
+     "trigger": "withPrevious",
+     "duration": 0.4
+    }
+   },
+   {
+    "type": "text",
+    "name": "p3",
+    "left": 600,
+    "top": 315,
+    "width": 300,
+    "height": 87.5,
+    "text": "眼睛逆着射来的光看去，以为光来自 A′",
+    "fontSize": 20,
+    "lineSpacing": 1.25,
+    "margins": "0",
+    "autoFit": "none",
+    "animation": {
+     "effect": "Fade",
+     "trigger": "withPrevious",
+     "duration": 0.4
+    }
+   },
+   {
+    "type": "text",
+    "name": "p4",
+    "left": 600,
+    "top": 402.5,
+    "width": 300,
+    "height": 87.5,
+    "text": "**[A′ 比 A 高：池水看起来变浅了]{color=accent1}**\n[水比看上去深，不要贸然下水。]{size=18 color=dark2}",
+    "fontSize": 20,
+    "lineSpacing": 1.25,
+    "margins": "0",
+    "autoFit": "none",
+    "animation": {
+     "effect": "Fade",
+     "duration": 0.4
+    }
+   }
+  ],
+  "transition": "fade",
+  "notes": "这一页用上一页的推论：光从水斜射入空气，折射角大于入射角。\n单击 1：池底 A 反射的光射向水面。\n单击 2：在水面偏折，偏离法线，进入眼睛。\n单击 3：眼睛总以为光是沿直线来的，顺着反向延长线看，看到的是 A′。\n单击 4：A′ 比 A 高——池水变浅。顺带进行安全教育：不要凭眼睛判断水深。"
+ },
+ {
+  "tool": "update_shape",
+  "slide": 9,
+  "shapeName": "eye9",
+  "altText": "观察者的眼睛，在水面右上方向下看"
+ },
+ {
+  "tool": "render_slide",
+  "slide": 9
+ },
+ {
+  "tool": "check_slide",
+  "slide": 9
+ },
+ {
+  "tool": "preview_animation",
+  "slide": 9
+ },
+ {
+  "tool": "build_slide",
+  "layout": "6",
+  "title": "海市蜃楼也是光的折射",
+  "elements": [
+   {
+    "type": "image",
+    "name": "miragePhoto",
+    "path": "C:/assets/mirage_over_sea.jpg",
+    "left": 480,
+    "top": 0,
+    "width": 480,
+    "height": 540
+   },
+   {
+    "type": "text",
+    "name": "m1",
+    "left": 60,
+    "top": 130,
+    "width": 380,
+    "height": 56,
+    "text": "海面上方的空气下冷上热，疏密不均匀。",
+    "fontSize": 20,
+    "lineSpacing": 1.3,
+    "margins": "0",
+    "animation": {
+     "effect": "Fade",
+     "duration": 0.4
+    }
+   },
+   {
+    "type": "text",
+    "name": "m2",
+    "left": 60,
+    "top": 196,
+    "width": 380,
+    "height": 56,
+    "text": "远处景物的光穿过这层空气时不断偏折，弯向下方进入人眼。",
+    "fontSize": 20,
+    "lineSpacing": 1.3,
+    "margins": "0",
+    "animation": {
+     "effect": "Fade",
+     "duration": 0.4
+    }
+   },
+   {
+    "type": "text",
+    "name": "m3",
+    "left": 60,
+    "top": 262,
+    "width": 380,
+    "height": 56,
+    "text": "人眼逆着光看去，景物好像浮在空中。",
+    "fontSize": 20,
+    "lineSpacing": 1.3,
+    "margins": "0",
+    "animation": {
+     "effect": "Fade",
+     "duration": 0.4
+    }
+   },
+   {
+    "type": "shape",
+    "name": "sea",
+    "shapeType": "rectangle",
+    "left": 60,
+    "top": 468,
+    "width": 400,
+    "height": 22,
+    "fillColor": "accent2",
+    "transparency": 0.6,
+    "lineColor": "none"
+   },
+   {
+    "type": "image",
+    "name": "ship",
+    "path": "C:/assets/ship_silhouette.png",
+    "left": 70,
+    "top": 438,
+    "width": 50,
+    "height": 30
+   },
+   {
+    "type": "image",
+    "name": "eye10",
+    "path": "C:/assets/eye_looking_left.png",
+    "left": 420,
+    "top": 428,
+    "width": 40,
+    "height": 26
+   },
+   {
+    "type": "line",
+    "name": "sightLine",
+    "left": 85,
+    "top": 375,
+    "width": 335,
+    "height": 65,
+    "lineColor": "accent3",
+    "lineWidth": 2,
+    "lineDash": "dash",
+    "animation": {
+     "effect": "Wipe",
+     "direction": "right",
+     "trigger": "withPrevious",
+     "duration": 0.6
+    }
+   },
+   {
+    "type": "image",
+    "name": "shipImage",
+    "path": "C:/assets/ship_silhouette.png",
+    "left": 60,
+    "top": 360,
+    "width": 50,
+    "height": 30,
+    "animation": {
+     "effect": "Fade",
+     "trigger": "afterPrevious",
+     "duration": 0.5
+    }
+   },
+   {
+    "type": "text",
+    "name": "shipImageLabel",
+    "left": 118,
+    "top": 350,
+    "width": 120,
+    "height": 24,
+    "text": "看到的像",
+    "fontSize": 16,
+    "color": "accent1",
+    "margins": "0",
+    "animation": {
+     "effect": "Fade",
+     "trigger": "withPrevious",
+     "duration": 0.5
+    }
+   }
+  ],
+  "transition": "fade",
+  "notes": "海市蜃楼：光在疏密不均匀的空气里传播时不断偏折（不是一次在界面上拐弯，而是一路慢慢弯）。\n单击 1：空气下冷上热。\n单击 2：光弯曲着进入人眼（曲线）。\n单击 3：人眼逆着光看，看到浮在空中的像（虚线）。\n照片是占位图，请换成有出处的海市蜃楼照片，并在页面上注明来源。"
+ },
+ {
+  "tool": "com_invoke",
+  "path": "Slides(10).Shapes.AddCurve([[95,438],[150,385],[330,421],[420,440]]).Name",
+  "action": "set",
+  "value": "lightCurve"
+ },
+ {
+  "tool": "update_shape",
+  "slide": 10,
+  "shapeName": "lightCurve",
+  "fillColor": "none",
+  "lineColor": "accent1",
+  "lineWidth": 3,
+  "arrowheads": "end"
+ },
+ {
+  "tool": "add_animation",
+  "slide": 10,
+  "shapeName": "lightCurve",
+  "effect": "Wipe",
+  "direction": "left",
+  "trigger": "withPrevious",
+  "duration": 1.0,
+  "moveTo": 3
+ },
+ {
+  "tool": "update_shape",
+  "slide": 10,
+  "shapeName": "miragePhoto",
+  "altText": "海面远处的船和岛屿像浮在空中的海市蜃楼景象"
+ },
+ {
+  "tool": "update_shape",
+  "slide": 10,
+  "shapeName": "ship",
+  "altText": "远处海面上的船"
+ },
+ {
+  "tool": "update_shape",
+  "slide": 10,
+  "shapeName": "shipImage",
+  "altText": "人眼看到的、浮在空中的船的像"
+ },
+ {
+  "tool": "render_slide",
+  "slide": 10
+ },
+ {
+  "tool": "check_slide",
+  "slide": 10
+ },
+ {
+  "tool": "preview_animation",
+  "slide": 10
+ },
+ {
+  "tool": "build_slide",
+  "layout": "6",
+  "title": "课堂练习",
+  "elements": [
+   {
+    "type": "text",
+    "left": 60,
+    "top": 140,
+    "width": 48,
+    "height": 116.7,
+    "text": "1",
+    "fontName": "+mj-lt|+mj-ea",
+    "fontSize": 26,
+    "bold": true,
+    "color": "accent1",
+    "margins": "0",
+    "autoFit": "none"
+   },
+   {
+    "type": "text",
+    "name": "q1",
+    "left": 132,
+    "top": 140,
+    "width": 512,
+    "height": 116.7,
+    "text": "光从空气斜射入水中，入射角为 45°，\n折射角可能是（　　）\n[A. 0°　　B. 32°　　C. 45°　　D. 60°]{color=dark2}",
+    "fontSize": 22,
+    "lineSpacing": 1.25,
+    "margins": "0",
+    "autoFit": "none"
+   },
+   {
+    "type": "text",
+    "name": "a1",
+    "left": 668,
+    "top": 140,
+    "width": 232,
+    "height": 116.7,
+    "text": "**[B. 32°]{color=accent6}**\n[斜射入水，折射角小于入射角，又不会是 0°]{size=18 color=dark2}",
+    "fontSize": 22,
+    "lineSpacing": 1.2,
+    "margins": "0",
+    "autoFit": "none",
+    "animation": {
+     "effect": "Fade",
+     "duration": 0.4
+    }
+   },
+   {
+    "type": "text",
+    "left": 60,
+    "top": 256.7,
+    "width": 48,
+    "height": 116.7,
+    "text": "2",
+    "fontName": "+mj-lt|+mj-ea",
+    "fontSize": 26,
+    "bold": true,
+    "color": "accent1",
+    "margins": "0",
+    "autoFit": "none"
+   },
+   {
+    "type": "text",
+    "name": "q2",
+    "left": 132,
+    "top": 256.7,
+    "width": 512,
+    "height": 116.7,
+    "text": "一束光垂直射向水面，\n入射角是______，折射角是______。",
+    "fontSize": 22,
+    "lineSpacing": 1.25,
+    "margins": "0",
+    "autoFit": "none"
+   },
+   {
+    "type": "text",
+    "name": "a2",
+    "left": 668,
+    "top": 256.7,
+    "width": 232,
+    "height": 116.7,
+    "text": "**[0°，0°]{color=accent6}**\n[角是和法线比的，不是和水面比]{size=18 color=dark2}",
+    "fontSize": 22,
+    "lineSpacing": 1.2,
+    "margins": "0",
+    "autoFit": "none",
+    "animation": {
+     "effect": "Fade",
+     "duration": 0.4
+    }
+   },
+   {
+    "type": "text",
+    "left": 60,
+    "top": 373.3,
+    "width": 48,
+    "height": 116.7,
+    "text": "3",
+    "fontName": "+mj-lt|+mj-ea",
+    "fontSize": 26,
+    "bold": true,
+    "color": "accent1",
+    "margins": "0",
+    "autoFit": "none"
+   },
+   {
+    "type": "text",
+    "name": "q3",
+    "left": 132,
+    "top": 373.3,
+    "width": 512,
+    "height": 116.7,
+    "text": "站在岸上叉鱼，应该对准看到的鱼的\n上方还是下方？",
+    "fontSize": 22,
+    "lineSpacing": 1.25,
+    "margins": "0",
+    "autoFit": "none"
+   },
+   {
+    "type": "text",
+    "name": "a3",
+    "left": 668,
+    "top": 373.3,
+    "width": 232,
+    "height": 116.7,
+    "text": "**[下方]{color=accent6}**\n[看到的是位置偏高的虚像，鱼在它下方]{size=18 color=dark2}",
+    "fontSize": 22,
+    "lineSpacing": 1.2,
+    "margins": "0",
+    "autoFit": "none",
+    "animation": {
+     "effect": "Fade",
+     "duration": 0.4
+    }
+   }
+  ],
+  "transition": "fade",
+  "notes": "三道题先让学生独立完成，再逐题单击出答案。\n第 1 题：排除法——斜射时折射角小于入射角（排除 C、D），斜射又不会是 0°（排除 A）。\n第 2 题：典型易错——垂直入射时入射角是 0°，不是 90°。\n第 3 题：联系“池水变浅”，看到的鱼是偏高的虚像。"
+ },
+ {
+  "tool": "render_slide",
+  "slide": 11
+ },
+ {
+  "tool": "build_slide",
+  "layout": "6",
+  "title": "回到开头：筷子为什么看起来“折断”了？",
+  "elements": [
+   {
+    "type": "shape",
+    "name": "glass",
+    "shapeType": "rectangle",
+    "left": 100,
+    "top": 180,
+    "width": 420,
+    "height": 290,
+    "fillColor": "none",
+    "lineColor": "accent3",
+    "lineWidth": 1.5
+   },
+   {
+    "type": "shape",
+    "name": "glassWater",
+    "shapeType": "rectangle",
+    "left": 100,
+    "top": 260,
+    "width": 420,
+    "height": 210,
+    "fillColor": "accent2",
+    "transparency": 0.86,
+    "lineColor": "none"
+   },
+   {
+    "type": "line",
+    "name": "glassSurface",
+    "left": 100,
+    "top": 260,
+    "width": 420,
+    "height": 0,
+    "lineColor": "accent2",
+    "lineWidth": 2
+   },
+   {
+    "type": "line",
+    "name": "stickTop",
+    "left": 200,
+    "top": 140,
+    "width": 80,
+    "height": 120,
+    "lineColor": "dark1",
+    "lineWidth": 6
+   },
+   {
+    "type": "line",
+    "name": "stickSeen",
+    "left": 280,
+    "top": 260,
+    "width": 80,
+    "height": 86.3,
+    "lineColor": "dark1",
+    "lineWidth": 6
+   },
+   {
+    "type": "image",
+    "name": "eye12",
+    "path": "C:/assets/eye_looking_down_left.png",
+    "left": 466.2,
+    "top": 74,
+    "width": 56,
+    "height": 36
+   },
+   {
+    "type": "text",
+    "name": "task12",
+    "left": 600,
+    "top": 140,
+    "width": 300,
+    "height": 110,
+    "text": "**作图**：画出眼睛看到筷子下端 A 的光路，并解释筷子为什么看起来“折断”。",
+    "fontSize": 20,
+    "lineSpacing": 1.35,
+    "margins": "0"
+   },
+   {
+    "type": "line",
+    "name": "stickReal",
+    "left": 280,
+    "top": 260,
+    "width": 80,
+    "height": 120,
+    "lineColor": "accent3",
+    "lineWidth": 4,
+    "lineDash": "dash",
+    "animation": {
+     "effect": "Wipe",
+     "direction": "top",
+     "duration": 0.5
+    }
+   },
+   {
+    "type": "text",
+    "name": "labelReal",
+    "left": 368,
+    "top": 372,
+    "width": 120,
+    "height": 24,
+    "text": "A（实际）",
+    "fontSize": 18,
+    "margins": "0",
+    "animation": {
+     "effect": "Fade",
+     "trigger": "withPrevious",
+     "duration": 0.4
+    }
+   },
+   {
+    "type": "arrow",
+    "name": "stickRay1",
+    "left": 360,
+    "top": 380,
+    "width": 40,
+    "height": -120,
+    "lineColor": "accent1",
+    "lineWidth": 3,
+    "animation": {
+     "effect": "Wipe",
+     "direction": "bottom",
+     "duration": 0.5
+    }
+   },
+   {
+    "type": "line",
+    "name": "stickNormal",
+    "left": 400,
+    "top": 200,
+    "width": 0,
+    "height": 120,
+    "lineColor": "dark2",
+    "lineWidth": 1.5,
+    "lineDash": "dash",
+    "animation": {
+     "effect": "Wipe",
+     "direction": "top",
+     "duration": 0.4
+    }
+   },
+   {
+    "type": "arrow",
+    "name": "stickRay2",
+    "left": 400,
+    "top": 260,
+    "width": 74.2,
+    "height": -160,
+    "lineColor": "accent1",
+    "lineWidth": 3,
+    "animation": {
+     "effect": "Wipe",
+     "direction": "bottom",
+     "trigger": "afterPrevious",
+     "duration": 0.5
+    }
+   },
+   {
+    "type": "line",
+    "name": "stickBack",
+    "left": 400,
+    "top": 260,
+    "width": -40,
+    "height": 86.3,
+    "lineColor": "accent3",
+    "lineWidth": 2,
+    "lineDash": "dash",
+    "animation": {
+     "effect": "Wipe",
+     "direction": "top",
+     "duration": 0.5
+    }
+   },
+   {
+    "type": "text",
+    "name": "labelSeen",
+    "left": 176,
+    "top": 334.3,
+    "width": 120,
+    "height": 24,
+    "text": "A′（看到的）",
+    "fontSize": 18,
+    "color": "accent1",
+    "align": "right",
+    "margins": "0",
+    "animation": {
+     "effect": "Fade",
+     "trigger": "withPrevious",
+     "duration": 0.4
+    }
+   },
+   {
+    "type": "text",
+    "name": "answer12",
+    "left": 600,
+    "top": 280,
+    "width": 300,
+    "height": 190,
+    "text": "水中筷子反射的光斜射入空气时偏离法线；眼睛逆着折射光线看，看到的是位置偏高的虚像 A′。\n[水下部分整体“变浅”，筷子就像在水面处向上折了。]{color=accent1}",
+    "fontSize": 20,
+    "lineSpacing": 1.35,
+    "spaceAfter": 8,
+    "margins": "0",
+    "animation": {
+     "effect": "Fade",
+     "duration": 0.4
+    }
+   }
+  ],
+  "transition": "fade",
+  "notes": "让学生在练习本上先画，再逐步出示答案。\n单击 1：筷子水下部分的实际位置（虚线）和下端 A。\n单击 2：A 反射的光射向水面。\n单击 3：法线和进入眼睛的折射光线。\n单击 4：反向延长线，得到看到的 A′。\n单击 5：文字解释。和“池水变浅”是同一个道理。"
+ },
+ {
+  "tool": "update_shape",
+  "slide": 12,
+  "shapeName": "eye12",
+  "altText": "观察者的眼睛，在水面右上方"
+ },
+ {
+  "tool": "render_slide",
+  "slide": 12
+ },
+ {
+  "tool": "check_slide",
+  "slide": 12
+ },
+ {
+  "tool": "preview_animation",
+  "slide": 12
+ },
+ {
+  "tool": "build_slide",
+  "layout": "6",
+  "title": "本节小结",
+  "elements": [
+   {
+    "type": "text",
+    "name": "summary",
+    "left": 60,
+    "top": 150,
+    "width": 840,
+    "height": 320,
+    "text": "1. **光的折射**：光从一种介质斜射入另一种介质时，传播方向发生偏折\n2. **空气斜射入水**：折射角 < 入射角；入射角增大，折射角也增大；垂直射入，方向不变\n3. **光路可逆**：逆着折射光线射入，光沿原入射光线射出\n4. **生活中的折射**：池水变浅、筷子“折断”、海市蜃楼",
+    "fontSize": 24,
+    "lineSpacing": 1.3,
+    "spaceAfter": 20,
+    "margins": "0",
+    "animation": {
+     "effect": "Fade",
+     "animateBy": "paragraph",
+     "duration": 0.4
+    }
+   }
+  ],
+  "transition": "fade",
+  "notes": "可以先请学生回忆，每说出一条就单击出示一条。"
+ },
+ {
+  "tool": "render_slide",
+  "slide": 13
+ },
+ {
+  "tool": "update_slide",
+  "slides": "all",
+  "transition": "fade",
+  "transitionDuration": 0.4
+ },
+ {
+  "tool": "update_slide",
+  "slides": "4-8",
+  "transition": "morph",
+  "transitionDuration": 1.0
+ },
+ {
+  "tool": "preview_animation",
+  "slide": 4
+ },
+ {
+  "tool": "preview_animation",
+  "slide": 5
+ },
+ {
+  "tool": "preview_animation",
+  "slide": 6
+ },
+ {
+  "tool": "preview_animation",
+  "slide": 7
+ },
+ {
+  "tool": "preview_animation",
+  "slide": 8
+ },
+ {
+  "tool": "score_design"
+ },
+ {
+  "tool": "save_presentation",
+  "path": "C:/Users/Public/Documents/光的折射.pptx"
+ },
+ {
+  "tool": "_reply",
+  "text": "课件做好了，共 13 页，已存到 C:/Users/Public/Documents/光的折射.pptx。\n\n结构：封面 → 筷子“折断”引入 → 折射定义 → 光路图名称 → 规律（3 页）→ 光路可逆 → 池水变浅 → 海市蜃楼 → 课堂练习 → 回到筷子（作图）→ 小结。比 10 页多 3 页，是因为“规律”拆成了 30°、60°、垂直三个状态，放映时是一段连续动画。\n\n动画是按讲课的节奏设计的，每次单击出一步，不用的话也可以直接翻页：\n- 光线都是“画”出来的：先出入射光线，再出偏折后的折射光线；第 3 页还会先出一条虚线，让学生对比“如果不拐弯会去哪”。\n- 第 3 页到第 8 页之间用了平滑切换：光路图位置不动，入射光线从 30° 转到 60° 再转到垂直，折射光线和角度读数跟着变，学生能直接看到“入射角变大，折射角也变大，但始终更小”。\n- 光路可逆：原光线变淡，绿色的光从水里沿原路倒着射出来。\n- 池水变浅、海市蜃楼、筷子作图：光线、法线、反向延长线、看到的像逐步出现，文字说明同步出现。\n- 练习题先出题，单击后才出答案；小结逐条出现。\n每页的备注里写了每次单击对应讲什么，第 1 页备注里还有 45 分钟的时间分配建议，可以按你的课堂调整。\n\n需要你处理的几件事：\n1. 第 2 页（筷子）、第 10 页（海市蜃楼）的照片，和眼睛、小船图标都是占位图，请换成你自己的照片和图标；海市蜃楼的照片请在页面上注明来源。\n2. 第 5–6 页的角度（30° 对应约 22°，60° 对应约 41°）是按水的折射率约 1.33 计算的，页面上已注明，和课本数据或现场实测可能有一两度差别。\n3. 平滑切换需要 PowerPoint 2019 或 Microsoft 365；教室电脑如果是 WPS 或旧版 PowerPoint，这几页可能会变成普通淡入，建议课前在教室电脑上放一遍。全篇用的是微软雅黑，Windows 电脑都自带。\n\n需要的话，我可以再加一页作业，或者把练习改成点选项就显示对错的互动题。"
+ }
+]
