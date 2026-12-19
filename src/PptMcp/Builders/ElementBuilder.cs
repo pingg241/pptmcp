@@ -142,6 +142,14 @@ internal static class ElementBuilder
     {
         var shape = shapes.AddShape(ResolveShapeType(e.ShapeType ?? "rectangle"),
             Required(e.Left, "left", e), Required(e.Top, "top", e), Required(e.Width, "width", e), Required(e.Height, "height", e));
+
+        // AddShape 带着主题的默认样式：主色填充加一圈深一档的 0.75pt 轮廓。填充的形状再描一圈细边，正是"线框图""手绘线条"的来源，
+        // 所以没写 lineColor / lineWidth / lineDash 时去掉轮廓；要边框就明确写出来
+        if (e.LineColor == null && e.LineWidth == null && e.LineDash == null)
+        {
+            shape.Line.Visible = MsoTriState.msoFalse;
+        }
+
         ShapePaint.Of(e).ApplyTo(shape);
 
         if (e.Text != null)

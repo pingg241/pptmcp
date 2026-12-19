@@ -34,7 +34,7 @@ pi mcp add pptmcp -- E:\pptmcp\publish\PptMcp.exe
 |---|---|
 | 文稿 | `list_presentations` `open_presentation` `create_presentation`（模板 / 宽高比） `save_presentation`（可嵌入字体，并核对实际嵌进去了哪些） `export_presentation`（pdf：幻灯片、备注页、讲义或大纲，可带上隐藏页；png） `close_presentation` `find_replace` `manage_sections` `insert_slides_from_file` `slideshow` |
 | 幻灯片 | `get_deck_outline` `list_layouts` `add_slide` `update_slide`（版式 / 背景 / 切换 / 隐藏 / 页脚 / 页码） `get_slide`（含替代文字、装饰标记、链接对象的源文件） `delete_slide` `duplicate_slide` `move_slide` `set_notes` |
-| 整页构建 | `build_slide`：一次调用创建（或 `clear` 后重建）整页，含标题、正文、任意元素（支持 `softEdge` 柔化边缘、`shadow`、`rotation`、`adjustments`、`link` 点击跳转、`hoverLink` 悬停跳转、`tableStyle` 极简表格、多步 `animations` 数组）、备注、背景、切换，并返回检查结果 |
+| 整页构建 | `build_slide`：一次调用创建（或 `clear` 后重建）整页，含标题、正文、任意元素（支持 `softEdge` 柔化边缘、`shadow` / `elevation` 卡片投影（0–4 档柔和、5 档硬投影；形状默认无轮廓）、`rotation`、`adjustments`、`link` 点击跳转、`hoverLink` 悬停跳转、`tableStyle` 极简表格、多步 `animations` 数组）、备注、背景、切换，并返回检查结果 |
 | 形状 | `add_textbox` `add_shape` `add_image` `add_media` `add_table` `update_table` `update_shape` `set_text` `arrange_shapes`（对齐 / 分布 / 组合 / 取消组合） `duplicate_shape` `delete_shape` |
 | 图表 | `add_chart` `update_chart`：柱形 / 条形 / 折线 / 饼图 / 圆环 / 面积 / 散点 / 雷达 / 气泡，新式的瀑布图（`totals` 标出汇总柱）、漏斗图、树状图和旭日图（类别写成 `亚洲 > 中国` 这样的路径）、直方图、箱形图、排列图；组合图、次坐标轴、系列颜色和单点颜色、数据标签及其数字格式、网格线和数值轴的开关、柱间距、坐标轴标题 |
 | SmartArt | `add_smartart` `list_smartart_layouts` |

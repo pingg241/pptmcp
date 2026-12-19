@@ -90,6 +90,38 @@
 | S70 | 哔哩哔哩课程：[av79454963](https://www.bilibili.com/video/av79454963)、[av67400471](https://www.bilibili.com/video/av67400471) 等 | 只读到分集标题：布尔运算、免抠图、文字穿插、做图标、改造字体、创意图表、SmartArt、组合动画、平滑动画、切换动画、片头动画、"动画之视频欺骗" |
 | S71 | Class Central 收录的 YouTube 课程：[动画幻灯片设计](https://classcentral.com/course/youtube-animated-powerpoint-slide-design-tutorial-2022-117761)、[十大动画技巧](https://classcentral.com/course/youtube-top-10-powerpoint-animations-tips-tricks-117760)、[幻灯片缩放](https://classcentral.com/course/youtube-powerpoint-slide-zoom-tutorial-2025-free-template-364774) | 课程大纲（分段标题） |
 
+
+## AI 生成演示稿的研究和设计方法（视觉系统一节用）
+
+| 编号 | 页面 | 用到的内容 |
+|---|---|---|
+| S72 | Anthropic 博客：用 skill 改进前端设计（frontend-design skill） | "分布收敛"：没有明确方向时模型落到最常见的安全选择；给具名美学方向、主色加锐利强调色、字重字号拉开对比、分层背景、提醒不要收敛到同一套 |
+| S73 | [PPTAgent（arXiv 2501.03936）](https://arxiv.org/abs/2501.03936) | 先分析参考稿的版式和功能再编辑生成；PPTEval 从内容、设计、连贯三方面打分，设计分高于从零生成的方法 |
+| S74 | [AutoPresent / SlidesBench（arXiv 2501.00912）](https://arxiv.org/abs/2501.00912) | 生成代码画幻灯片；看渲染图再改能提升质量；和人做的稿仍有差距，图片对观感影响大 |
+| S75 | SlideCoder（arXiv 论文） | 按参考图的版式分区检索例子再生成 |
+| S76 | [DeepSlides（arXiv 2605.26451）](https://arxiv.org/abs/2605.26451) | 先定全局风格和每页版式说明，再写代码；背景、版式、内容三层；检查回路 |
+| S77 | [SlidesWeaver（arXiv 2611.28010）](https://arxiv.org/abs/2611.28010) | 生成的视觉底图 + 可编辑文字；去掉生成图后版式多样性明显下降 |
+| S78 | [AeSlides（arXiv 2604.22840）](https://arxiv.org/abs/2604.22840) | 可验证的美观指标：留白、重叠、失衡 |
+| S79 | Beautiful.ai 博客：设计原则 | 层级、克制、一致、图像有用途、叙事 |
+| S80 | Zoho Show 博客：模板结构 | 一套模板约十种版式；60-30-10 配色；一致靠系统，变化靠版式 |
+| S81 | ethos3 博客：幻灯片的景深 | 前中后三层制造景深 |
+| S82 | [少数派 51188](https://sspai.com/post/51188) | 文字一到三级；用间距表达层级；一个主色；装饰最后加 |
+| S83 | 哔哩哔哩专栏、网易号的 PPT 设计文章 | 蒙版、渐变形状、形状承载内容、平行四边形和圆角竖条图片框加投影 |
+
+### GitHub 上的 PPT skill 和样张（2026 年 12 月读，只读源码和示例图，没有运行）
+
+| 编号 | 来源 | 用到的结论 |
+|---|---|---|
+| S84 | [hugohe3/ppt-master](https://github.com/hugohe3/ppt-master) | 风格卡必须写构图母题和质感 / 纵深；丰富感主要来自图片和插画层，模板 SVG 本身很克制；方向性蒙版；渲染后按硬性 / 软性条目自检 |
+| S85 | [alchaincyf/huashu-design](https://github.com/alchaincyf/huashu-design) | 每页一个主角；实心卡片 + 零模糊硬阴影，不描边；截图自检连续的"字 + 框"页；它自己的细线雷达图样张是"扁"的反例 |
+| S86 | [op7418/guizang-ppt-skill](https://github.com/op7418/guizang-ppt-skill) | 每页标深浅，封面满屏强调色；打包纸纹、网点渐变的背景图 |
+| S87 | [oil-oil/oil-slide](https://github.com/oil-oil/oil-slide) | 设计图拆成无字背景、透明底插画、原生文字三层；主角占 40–60% |
+| S88 | [anthropics/skills](https://github.com/anthropics/skills) 的 pptx | 卡片靠底色、阴影区分，不用描边；不画标题下划线和装饰细条 |
+| S89 | [carnot-tech/jinba-consulting-pptx-skill](https://github.com/carnot-tech/jinba-consulting-pptx-skill) | 有填充就不描边，写成机器检查；箭头只表达顺序和因果，用实心 chevron |
+| S90 | [hemu996/smart-ppt-designer](https://github.com/hemu996/smart-ppt-designer) | 把丰富量化：最大元素占页面三分之一、至少一对叠压、字号跨度；反面：靠细线、细框凑元素数，画面成了线稿 |
+| S91 | [sunbigfly/ppt-agent-skills](https://github.com/sunbigfly/ppt-agent-skills)、[Akxan/ppt-agent-skill](https://github.com/Akxan/ppt-agent-skill) | 每页至少激活三层景深；背景结构（底色、渐变、纹理、光斑）写进风格；HTML 转 PPT 时投影丢失会变平 |
+| S92 | [zarazhangrui/frontend-slides](https://github.com/zarazhangrui/frontend-slides)、[chuspeeism/dashi-ppt-skill](https://github.com/chuspeeism/dashi-ppt-skill)、[nicobailon/visual-explainer](https://github.com/nicobailon/visual-explainer)、[AIPMAndy/PPTskill](https://github.com/AIPMAndy/PPTskill) | 风格卡写"纵深来源"（偏心光斑、硬偏移阴影、水印巨字、微倾斜、纸纹）；示意图节点用填充实体而不是描边框；白卡浮在浅灰底上、不描边 |
+
 ## 读不到或已下线
 
 算作已尝试，没有通过缓存、镜像或存档绕过：

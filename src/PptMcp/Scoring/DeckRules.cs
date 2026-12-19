@@ -3,7 +3,7 @@ using System.Text.RegularExpressions;
 namespace PptMcp.Scoring;
 
 /// <summary>
-/// 整篇观察：版式重复、标题位置、切换和字体是否统一、全篇配色、视觉元素的比例、大数字和母版横线用了多少页、背景是否全程素净，以及常见的 AI 模板痕迹。
+/// 整篇观察：版式重复、标题位置、切换和字体是否统一、全篇配色、视觉元素的比例、大数字和母版横线用了多少页、背景是否全程素净、连续的平页和线条页，以及常见的 AI 模板痕迹。
 /// 与单页一样按内容和用途判断，不累计审美分数。
 /// </summary>
 internal static partial class DeckRules
@@ -19,6 +19,7 @@ internal static partial class DeckRules
         Repetition(slides, marks);
         Consistency(slides, marks);
         Variety(slides, marks);
+        Flatness(slides, marks);
         Devices(slides, marks);
         TemplateTells(slides, marks);
         Pacing(slides, marks);
@@ -102,6 +103,25 @@ internal static partial class DeckRules
             marks.Note($"only {layered} of {slides.Count} slides have anything on the background: if the pages blur into one another, " +
                 "give statement pages a different ground from content pages (references/backgrounds.md)");
         }
+    }
+
+    // 连着几页都"平"或者"线条感"重：整份稿会被读成线框图、Markdown
+    private static void Flatness(IReadOnlyList<SlideFacts> slides, Marks marks)
+    {
+        var run = 0;
+        var longest = 0;
+        foreach (var f in slides)
+        {
+            run = SlideRules.IsFlat(f) ? run + 1 : 0;
+            longest = Math.Max(longest, run);
+        }
+
+        marks.When(longest >= 3, $"{longest} flat slides in a row (bare background, nothing covering a fifth of the page): " +
+            "break the run with a color-field, full-picture or big-number page, or give content pages a background layer (references/visual-system.md)");
+
+        var lined = slides.Count(f => SlideRules.Strokes(f).Count() >= 6);
+        marks.When(slides.Count >= 3 && lined >= 0.4 * slides.Count,
+            $"{lined} of {slides.Count} slides are drawn mostly with thin lines and outlines: the deck reads as a sketch. Use filled blocks and few thick connectors");
     }
 
     // 重复的手法可能承担叙事或导航：列出数量，交给设计者判断
