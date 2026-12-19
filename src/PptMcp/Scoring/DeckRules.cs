@@ -22,6 +22,7 @@ internal static partial class DeckRules
         Flatness(slides, marks);
         Devices(slides, marks);
         TemplateTells(slides, marks);
+        Pacing(slides, marks);
         return marks;
     }
 
@@ -190,4 +191,37 @@ internal static partial class DeckRules
 
     [GeneratedRegex(@"谢谢|感谢|致谢|thank|Q\s*&\s*A|问答", RegexOptions.IgnoreCase)]
     private static partial Regex ClosingPattern();
+
+    // 现场讲的稿子一次全出，放映起来和翻 PDF 一样。阅读稿不加逐步动画是对的，所以只列为待核对的 motion 条目
+    private static void Pacing(IReadOnlyList<SlideFacts> slides, Marks marks)
+    {
+        if (slides.Count < 4)
+        {
+            return;
+        }
+
+        static bool Morph(SlideFacts f) => f.Transition?.StartsWith("morph", StringComparison.OrdinalIgnoreCase) == true;
+        static int Lines(Part p) => p.Text!.Text.Split(new[] { '\r', '\n', '\v' }, StringSplitOptions.RemoveEmptyEntries).Count(l => l.Trim().Length > 0);
+
+        // 逐项讲的页：一段多行的文字、图表，或四块以上并列的内容
+        static bool Stepwise(SlideFacts f) => !f.IsStatement &&
+            (f.Parts.Any(p => p.Kind == PartKind.Chart) ||
+             f.Texts.Any(p => !p.IsTitle && Lines(p) >= 3) ||
+             f.Parts.Count(p => !p.IsTitle && p.Kind is not (PartKind.Other or PartKind.Furniture or PartKind.Line)) >= 4);
+
+        if (!slides.Any(f => f.Effects.Count > 0 || Morph(f)))
+        {
+            marks.Motion("no slide has a build or a Morph transition: presented live, every slide appears all at once, like paging through a PDF. " +
+                "For a talk, plan what appears on each click (ppt-motion skill) and add element animations; for a reading deck this is fine");
+            return;
+        }
+
+        var still = slides.Where(f => Stepwise(f) && f.Effects.Count == 0).Select(f => f.Index).ToList();
+        var stepwise = slides.Count(Stepwise);
+        if (still.Count >= 2 && still.Count * 2 >= stepwise)
+        {
+            marks.Motion($"slides {string.Join(", ", still)} hold lists, charts or several blocks but show everything at once: " +
+                "if they are presented, build them in speaking order (paragraph / category builds, one block per click)");
+        }
+    }
 }

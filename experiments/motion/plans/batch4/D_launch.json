@@ -1,0 +1,198 @@
+[
+{"tool": "create_presentation", "aspectRatio": "16:9"},
+{"tool": "set_theme",
+ "colors": {"light1": "#0B0B0C", "dark1": "#F5F5F7", "dark2": "#86868B", "light2": "#2A2A2E",
+            "accent1": "#FF8A3D", "accent2": "#5B6B7A", "accent3": "#C9CCD1", "accent4": "#3A3A3F", "accent5": "#FFB37A", "accent6": "#8E8E93"},
+ "majorFont": "HarmonyOS Sans SC", "minorFont": "HarmonyOS Sans SC"},
+{"tool": "list_layouts"},
+
+{"tool": "build_slide", "layout": "7", "transition": "fade",
+ "elements": [
+  {"type": "shape", "name": "!!anchor", "shapeType": "ellipse", "left": 180, "top": -30, "width": 600, "height": 600, "fillColor": "accent1@0.55", "lineColor": "none", "softEdge": 110},
+  {"type": "text", "name": "line1", "left": 60, "top": 150, "width": 840, "height": 110, "text": "一杯热水", "fontName": "+mj-lt|+mj-ea", "fontSize": 84, "bold": true, "color": "dark1", "align": "center", "margins": "0", "autoFit": "none", "verticalAnchor": "middle",
+   "animation": {"effect": "Fly", "direction": "left", "trigger": "withPrevious", "ease": "out", "duration": 0.7}},
+  {"type": "text", "name": "line2", "left": 60, "top": 262, "width": 840, "height": 110, "text": "等你 12 小时", "fontName": "+mj-lt|+mj-ea", "fontSize": 84, "bold": true, "color": "dark1", "align": "center", "margins": "0", "autoFit": "none", "verticalAnchor": "middle",
+   "animation": {"effect": "Fly", "direction": "right", "trigger": "withPrevious", "ease": "out", "duration": 0.7}},
+  {"type": "text", "name": "subtitle", "left": 60, "top": 400, "width": 840, "height": 40, "text": "暖拾 智能保温杯 · 新品发布", "fontSize": 24, "color": "dark2", "align": "center", "margins": "0",
+   "animation": {"effect": "Fade", "trigger": "afterPrevious", "delay": 0.1, "duration": 0.5}}
+ ],
+ "notes": "【开场，不用点】两行大字从左右两边同时飞进来汇合，副标题接着淡入。开场白：今天只讲一个杯子。\n【下一次点击】进入第 2 页（Morph）。"},
+{"tool": "render_slide", "slide": 1},
+{"tool": "check_slide", "slide": 1},
+{"tool": "preview_animation", "slide": 1},
+
+{"tool": "build_slide", "layout": "7", "transition": "morph",
+ "elements": [
+  {"type": "shape", "name": "!!anchor", "shapeType": "ellipse", "left": 720, "top": 220, "width": 220, "height": 220, "fillColor": "accent2@0.5", "lineColor": "none", "softEdge": 60},
+  {"type": "image", "name": "!!liner", "path": "C:/assets/nuanshi/liner_titanium.png", "left": 535, "top": 640, "width": 130, "height": 270},
+  {"type": "image", "name": "!!body", "path": "C:/assets/nuanshi/body_shell.png", "left": 525, "top": 630, "width": 150, "height": 290},
+  {"type": "image", "name": "!!lid", "path": "C:/assets/nuanshi/lid_touchscreen.png", "left": 525, "top": 560, "width": 150, "height": 80},
+  {"type": "shape", "name": "!!Decor stage", "shapeType": "rectangle", "left": 0, "top": 470, "width": 960, "height": 70, "fillColor": "light1", "lineColor": "none"},
+  {"type": "text", "name": "kicker", "left": 60, "top": 130, "width": 600, "height": 32, "text": "你一定遇到过", "fontSize": 22, "color": "dark2", "margins": "0"},
+  {"type": "text", "name": "pains", "left": 60, "top": 182, "width": 840, "height": 180, "text": "上午倒的热水，下午就凉了。\n忙起来，一整天忘了喝水。", "fontName": "+mj-lt|+mj-ea", "fontSize": 40, "bold": true, "color": "dark1", "margins": "0", "lineSpacing": 1.1, "spaceAfter": 24,
+   "animation": {"effect": "Fade", "animateBy": "paragraph", "after": "dim:#5A5F66", "duration": 0.5}}
+ ],
+ "notes": "【开页】光点缩到右侧、变成冷色。\n【点击 1】上午倒的热水，下午就凉了。\n【点击 2】忙起来，一整天忘了喝水。（上一句自动变暗）\n【下一次点击】杯子从地平线升起，进入第 3 页。杯子的三个部件此时放在页面下方画外，供 Morph 升起用，不要删。"},
+{"tool": "render_slide", "slide": 2},
+{"tool": "check_slide", "slide": 2},
+{"tool": "preview_animation", "slide": 2},
+
+{"tool": "build_slide", "layout": "7", "transition": "morph",
+ "elements": [
+  {"type": "shape", "name": "!!anchor", "shapeType": "ellipse", "left": 330, "top": 0, "width": 540, "height": 540, "fillColor": "accent1@0.5", "lineColor": "none", "softEdge": 100},
+  {"type": "image", "name": "!!liner", "path": "C:/assets/nuanshi/liner_titanium.png", "left": 535, "top": 190, "width": 130, "height": 270},
+  {"type": "image", "name": "!!body", "path": "C:/assets/nuanshi/body_shell.png", "left": 525, "top": 180, "width": 150, "height": 290},
+  {"type": "image", "name": "!!lid", "path": "C:/assets/nuanshi/lid_touchscreen.png", "left": 525, "top": 110, "width": 150, "height": 80},
+  {"type": "shape", "name": "!!Decor stage", "shapeType": "rectangle", "left": 0, "top": 470, "width": 960, "height": 70, "fillColor": "light1", "lineColor": "none"},
+  {"type": "shape", "name": "!!Decor floor", "shapeType": "ellipse", "left": 510, "top": 462, "width": 180, "height": 16, "fillColor": "accent1@0.35", "lineColor": "none", "softEdge": 8},
+  {"type": "text", "name": "name", "left": 60, "top": 180, "width": 400, "height": 150, "text": "暖拾", "fontName": "+mj-lt|+mj-ea", "fontSize": 130, "bold": true, "color": "dark1", "margins": "0", "autoFit": "none", "lineSpacing": 0.9,
+   "animation": {"effect": "Fade", "textUnit": "letter", "duration": 0.8}},
+  {"type": "text", "name": "category", "left": 64, "top": 344, "width": 400, "height": 40, "text": "智能保温杯", "fontSize": 30, "color": "dark2", "margins": "0",
+   "animation": {"effect": "Fade", "trigger": "afterPrevious", "delay": 0.1, "duration": 0.5}}
+ ],
+ "notes": "【切换】暖光回到中央，杯子从地平线后面升起（Morph 1.6 秒）。停两秒，让大家看清。\n【点击 1】它叫——暖拾。名字逐字出现，“智能保温杯”接着淡入。"},
+{"tool": "render_slide", "slide": 3},
+{"tool": "check_slide", "slide": 3},
+{"tool": "preview_animation", "slide": 3},
+
+{"tool": "build_slide", "layout": "7", "transition": "morph",
+ "elements": [
+  {"type": "shape", "name": "!!anchor", "shapeType": "ellipse", "left": -50, "top": -180, "width": 900, "height": 900, "fillColor": "accent1@0.45", "lineColor": "none", "softEdge": 150},
+  {"type": "image", "name": "!!liner", "path": "C:/assets/nuanshi/liner_titanium.png", "left": 205, "top": 435, "width": 390, "height": 810},
+  {"type": "image", "name": "!!body", "path": "C:/assets/nuanshi/body_shell.png", "left": 175, "top": 405, "width": 450, "height": 870},
+  {"type": "image", "name": "!!lid", "path": "C:/assets/nuanshi/lid_touchscreen.png", "left": 175, "top": 195, "width": 450, "height": 240},
+  {"type": "shape", "name": "!!Decor stage", "shapeType": "rectangle", "left": -1400, "top": 1275, "width": 2880, "height": 210, "fillColor": "light1", "lineColor": "none"},
+  {"type": "shape", "name": "!!Decor floor", "shapeType": "ellipse", "left": 145, "top": 1251, "width": 540, "height": 48, "fillColor": "accent1@0.35", "lineColor": "none", "softEdge": 8},
+  {"type": "text", "name": "lidTitle", "left": 660, "top": 180, "width": 260, "height": 110, "text": "杯盖\n就是一块屏", "fontName": "+mj-lt|+mj-ea", "fontSize": 40, "bold": true, "color": "dark1", "margins": "0", "lineSpacing": 1.05},
+  {"type": "text", "name": "lidDesc", "left": 660, "top": 312, "width": 260, "height": 80, "text": "轻触杯盖，水温直接显示。\n喝之前，先看一眼。", "fontSize": 20, "color": "dark2", "margins": "0", "lineSpacing": 1.3,
+   "animation": {"effect": "Fade", "duration": 0.4}}
+ ],
+ "notes": "【切换】镜头推近到杯盖的触控屏（Morph 1.5 秒）。先看杯盖。\n【点击 1】轻触杯盖，水温直接显示；喝之前先看一眼。\n（推近按杯盖屏幕中心在第 3 页的 (600, 135) 计算，放大 3 倍；拿到真实产品图后按屏幕实际位置微调。）"},
+{"tool": "render_slide", "slide": 4},
+{"tool": "check_slide", "slide": 4},
+{"tool": "preview_animation", "slide": 4},
+
+{"tool": "build_slide", "layout": "7", "transition": "morph",
+ "elements": [
+  {"type": "shape", "name": "!!anchor", "shapeType": "ellipse", "left": -30, "top": 44, "width": 460, "height": 460, "fillColor": "accent1@0.45", "lineColor": "none", "softEdge": 90},
+  {"type": "image", "name": "!!liner", "path": "C:/assets/nuanshi/liner_titanium.png", "left": 148, "top": 194, "width": 104, "height": 216},
+  {"type": "image", "name": "!!body", "path": "C:/assets/nuanshi/body_shell.png", "left": 140, "top": 186, "width": 120, "height": 232},
+  {"type": "image", "name": "!!lid", "path": "C:/assets/nuanshi/lid_touchscreen.png", "left": 140, "top": 130, "width": 120, "height": 64},
+  {"type": "shape", "name": "!!Decor floor", "shapeType": "ellipse", "left": 128, "top": 410, "width": 144, "height": 13, "fillColor": "accent1@0.35", "lineColor": "none", "softEdge": 6},
+  {"type": "text", "name": "big12", "left": 400, "top": 140, "width": 520, "height": 150, "text": "12[ 小时]{size=48 color=dark2}", "fontName": "+mj-lt|+mj-ea", "fontSize": 150, "bold": true, "color": "accent1", "margins": "0", "autoFit": "none", "lineSpacing": 0.8,
+   "animation": {"effect": "Zoom", "duration": 0.6}},
+  {"type": "text", "name": "temp", "left": 404, "top": 300, "width": 500, "height": 50, "text": "水温依然在 55°C 以上", "fontSize": 36, "bold": true, "color": "dark1", "margins": "0",
+   "animations": [
+     {"effect": "Fade", "trigger": "afterPrevious", "delay": 0.1, "duration": 0.4},
+     {"effect": "GrowShrink", "scale": 1.1, "autoReverse": true, "ease": "smooth", "duration": 0.3}
+   ]}
+ ],
+ "notes": "【切换】镜头拉远，杯子退到左边（Morph 1.2 秒）。问一句：它能热多久？\n【点击 1】12 小时放大出现，“水温依然在 55°C 以上”接着出现。\n【点击 2】55°C 这一行弹一下：强调是 55 度以上，不是温吞水。\n【上台前核对】12 小时 / 55°C 的测试条件（初始水温、环境温度），现场被问到时能答。"},
+{"tool": "render_slide", "slide": 5},
+{"tool": "check_slide", "slide": 5},
+{"tool": "preview_animation", "slide": 5},
+
+{"tool": "build_slide", "layout": "7", "transition": "morph",
+ "elements": [
+  {"type": "shape", "name": "!!anchor", "shapeType": "ellipse", "left": 110, "top": 26, "width": 500, "height": 500, "fillColor": "accent1@0.4", "lineColor": "none", "softEdge": 100},
+  {"type": "image", "name": "!!liner", "path": "C:/assets/nuanshi/liner_titanium.png", "left": 300, "top": 150, "width": 104, "height": 216},
+  {"type": "image", "name": "!!body", "path": "C:/assets/nuanshi/body_shell.png", "left": 150, "top": 250, "width": 120, "height": 232},
+  {"type": "image", "name": "!!lid", "path": "C:/assets/nuanshi/lid_touchscreen.png", "left": 440, "top": 70, "width": 120, "height": 64},
+  {"type": "shape", "name": "!!Decor floor", "shapeType": "ellipse", "left": 138, "top": 474, "width": 144, "height": 13, "fillColor": "accent1@0.35", "lineColor": "none", "softEdge": 6},
+  {"type": "image", "name": "!!phone", "path": "C:/assets/nuanshi/phone_app_reminder.png", "left": 1000, "top": 60, "width": 220, "height": 440},
+  {"type": "text", "name": "lidLabel", "left": 580, "top": 86, "width": 320, "height": 32, "text": "触控杯盖 · 显示水温", "fontSize": 22, "color": "dark1", "margins": "0",
+   "animation": {"effect": "Fade", "trigger": "withPrevious", "duration": 0.4}},
+  {"type": "text", "name": "linerLabel", "left": 424, "top": 236, "width": 220, "height": 40, "text": "钛合金内胆", "fontSize": 26, "bold": true, "color": "accent3", "margins": "0",
+   "animation": {"effect": "Fade", "trigger": "withPrevious", "delay": 0.12, "duration": 0.4}},
+  {"type": "text", "name": "weight", "left": 600, "top": 320, "width": 320, "height": 120, "text": "280[ 克]{size=40 color=dark2}", "fontName": "+mj-lt|+mj-ea", "fontSize": 110, "bold": true, "color": "accent1", "margins": "0", "autoFit": "none", "lineSpacing": 0.8,
+   "animation": {"effect": "Zoom", "duration": 0.6}},
+  {"type": "text", "name": "weightCap", "left": 604, "top": 440, "width": 300, "height": 30, "text": "整杯重量", "fontSize": 20, "color": "dark2", "margins": "0",
+   "animation": {"effect": "Fade", "trigger": "afterPrevious", "delay": 0.1, "duration": 0.4}}
+ ],
+ "notes": "【切换】杯子拆开：杯盖抬起、钛合金内胆抽出（Morph 1.2 秒），两个标签自动依次出现。介绍杯盖和钛合金内胆。\n【点击 1】280 克放大出现，“整杯重量”接着出现。\n手机图此时放在页面右侧画外，供下一页滑入，不要删。\n【上台前核对】280 克的称重口径（是否含杯盖）。"},
+{"tool": "render_slide", "slide": 6},
+{"tool": "check_slide", "slide": 6},
+{"tool": "preview_animation", "slide": 6},
+
+{"tool": "build_slide", "layout": "7", "transition": "morph",
+ "elements": [
+  {"type": "shape", "name": "!!anchor", "shapeType": "ellipse", "left": 220, "top": 50, "width": 440, "height": 440, "fillColor": "accent1@0.4", "lineColor": "none", "softEdge": 100},
+  {"type": "image", "name": "!!liner", "path": "C:/assets/nuanshi/liner_titanium.png", "left": 98, "top": 194, "width": 104, "height": 216},
+  {"type": "image", "name": "!!body", "path": "C:/assets/nuanshi/body_shell.png", "left": 90, "top": 186, "width": 120, "height": 232},
+  {"type": "image", "name": "!!lid", "path": "C:/assets/nuanshi/lid_touchscreen.png", "left": 90, "top": 130, "width": 120, "height": 64},
+  {"type": "shape", "name": "!!Decor floor", "shapeType": "ellipse", "left": 78, "top": 410, "width": 144, "height": 13, "fillColor": "accent1@0.35", "lineColor": "none", "softEdge": 6},
+  {"type": "image", "name": "!!phone", "path": "C:/assets/nuanshi/phone_app_reminder.png", "left": 330, "top": 60, "width": 220, "height": 440},
+  {"type": "text", "name": "appTitle", "left": 600, "top": 150, "width": 320, "height": 100, "text": "到点了，\nAPP 提醒你喝一口", "fontName": "+mj-lt|+mj-ea", "fontSize": 34, "bold": true, "color": "dark1", "margins": "0", "lineSpacing": 1.1},
+  {"type": "text", "name": "appDesc", "left": 600, "top": 272, "width": 300, "height": 60, "text": "配套 APP 按时提醒喝水，\n不用再靠自己记。", "fontSize": 20, "color": "dark2", "margins": "0", "lineSpacing": 1.3},
+  {"type": "shape", "name": "toast", "shapeType": "roundedRectangle", "left": 342, "top": 108, "width": 196, "height": 52, "adjustments": [0.3], "fillColor": "light2", "lineColor": "none", "shadow": true,
+   "text": "暖拾 · 该喝口水了", "fontSize": 16, "color": "dark1", "align": "center", "verticalAnchor": "middle",
+   "animation": {"effect": "Fly", "direction": "top", "ease": "out", "duration": 0.5}}
+ ],
+ "notes": "【切换】杯子合拢退到左边，手机从右侧滑进来（Morph 1.0 秒）。回扣第 2 页：忙起来忘了喝水。\n【点击 1】喝水提醒从手机屏幕顶端弹出来。"},
+{"tool": "render_slide", "slide": 7},
+{"tool": "check_slide", "slide": 7},
+{"tool": "preview_animation", "slide": 7},
+
+{"tool": "build_slide", "layout": "7", "transition": "morph",
+ "elements": [
+  {"type": "shape", "name": "!!anchor", "shapeType": "ellipse", "left": -30, "top": 44, "width": 460, "height": 460, "fillColor": "accent1@0.5", "lineColor": "none", "softEdge": 90},
+  {"type": "image", "name": "!!liner", "path": "C:/assets/nuanshi/liner_titanium.png", "left": 148, "top": 194, "width": 104, "height": 216},
+  {"type": "image", "name": "!!body", "path": "C:/assets/nuanshi/body_shell.png", "left": 140, "top": 186, "width": 120, "height": 232},
+  {"type": "image", "name": "!!lid", "path": "C:/assets/nuanshi/lid_touchscreen.png", "left": 140, "top": 130, "width": 120, "height": 64},
+  {"type": "shape", "name": "!!Decor floor", "shapeType": "ellipse", "left": 128, "top": 410, "width": 144, "height": 13, "fillColor": "accent1@0.35", "lineColor": "none", "softEdge": 6},
+  {"type": "text", "name": "d1", "left": 470, "top": 170, "width": 100, "height": 192, "text": "3", "fontName": "+mj-lt|+mj-ea", "fontSize": 160, "bold": true, "color": "dark1", "margins": "0", "lineSpacing": 1.0, "spaceAfter": 0, "autoFit": "none", "align": "center"},
+  {"type": "text", "name": "d2", "left": 570, "top": -1558, "width": 100, "height": 1920, "text": "0\n1\n2\n3\n4\n5\n6\n7\n8\n9", "fontName": "+mj-lt|+mj-ea", "fontSize": 160, "bold": true, "color": "dark1", "margins": "0", "lineSpacing": 1.0, "spaceAfter": 0, "autoFit": "none", "align": "center",
+   "animations": [
+     {"effect": "Appear", "trigger": "withPrevious"},
+     {"effect": "PathDown", "dy": 960, "trigger": "withPrevious", "ease": "out", "duration": 1.4}
+   ]},
+  {"type": "text", "name": "d3", "left": 670, "top": 170, "width": 100, "height": 192, "text": "9", "fontName": "+mj-lt|+mj-ea", "fontSize": 160, "bold": true, "color": "dark1", "margins": "0", "lineSpacing": 1.0, "spaceAfter": 0, "autoFit": "none", "align": "center"},
+  {"type": "text", "name": "yuan", "left": 778, "top": 300, "width": 60, "height": 50, "text": "元", "fontSize": 36, "color": "dark2", "margins": "0"},
+  {"type": "shape", "name": "Decor cover_top", "shapeType": "rectangle", "left": 560, "top": 0, "width": 120, "height": 170, "fillColor": "light1", "lineColor": "none"},
+  {"type": "shape", "name": "Decor cover_bottom", "shapeType": "rectangle", "left": 560, "top": 362, "width": 120, "height": 178, "fillColor": "light1", "lineColor": "none"},
+  {"type": "text", "name": "labelRegular", "left": 470, "top": 120, "width": 420, "height": 34, "text": "售价", "fontSize": 24, "color": "dark2", "margins": "0",
+   "animation": {"effect": "Appear", "trigger": "withPrevious", "after": "hideOnNextClick", "moveTo": 1}},
+  {"type": "text", "name": "labelLaunch", "left": 470, "top": 120, "width": 420, "height": 34, "text": "首发优惠价", "fontSize": 24, "bold": true, "color": "accent1", "margins": "0",
+   "animation": {"effect": "Fade", "duration": 0.4, "moveTo": 3}},
+  {"type": "text", "name": "oldPrice", "left": 470, "top": 384, "width": 320, "height": 34, "text": "[原价 399 元]{s}", "fontSize": 22, "color": "dark2", "margins": "0",
+   "animation": {"effect": "Fade", "trigger": "afterPrevious", "delay": 0.2, "duration": 0.4}}
+ ],
+ "notes": "【开页】售价 399 元。这么一只杯子，售价 399 元。\n【点击 1】“首发优惠价”换掉“售价”，中间一位数字从 9 滚到 4：349 元；“原价 399 元”划线出现。\n（中间一位是 0–9 竖排的滚动数字，上下两块和背景同色的遮板只露出一行，不要删也不要移动。）\n【上台前核对】首发优惠的期限和渠道，被问到时能答。"},
+{"tool": "render_slide", "slide": 8},
+{"tool": "check_slide", "slide": 8},
+{"tool": "preview_animation", "slide": 8},
+
+{"tool": "build_slide", "layout": "7", "transition": "morph",
+ "elements": [
+  {"type": "shape", "name": "!!anchor", "shapeType": "ellipse", "left": 280, "top": -60, "width": 640, "height": 640, "fillColor": "accent1@0.55", "lineColor": "none", "softEdge": 120},
+  {"type": "image", "name": "!!liner", "path": "C:/assets/nuanshi/liner_titanium.png", "left": 535, "top": 190, "width": 130, "height": 270},
+  {"type": "image", "name": "!!body", "path": "C:/assets/nuanshi/body_shell.png", "left": 525, "top": 180, "width": 150, "height": 290},
+  {"type": "image", "name": "!!lid", "path": "C:/assets/nuanshi/lid_touchscreen.png", "left": 525, "top": 110, "width": 150, "height": 80},
+  {"type": "shape", "name": "!!Decor floor", "shapeType": "ellipse", "left": 510, "top": 462, "width": 180, "height": 16, "fillColor": "accent1@0.35", "lineColor": "none", "softEdge": 8},
+  {"type": "text", "name": "endName", "left": 60, "top": 160, "width": 400, "height": 150, "text": "暖拾", "fontName": "+mj-lt|+mj-ea", "fontSize": 130, "bold": true, "color": "dark1", "margins": "0", "autoFit": "none", "lineSpacing": 0.9},
+  {"type": "text", "name": "slogan", "left": 64, "top": 320, "width": 420, "height": 44, "text": "一杯热水，等你 12 小时", "fontSize": 28, "color": "dark1", "margins": "0",
+   "animation": {"effect": "Fade", "trigger": "withPrevious", "delay": 0.2, "duration": 0.6}},
+  {"type": "text", "name": "endPrice", "left": 64, "top": 376, "width": 420, "height": 40, "text": "首发价 349 元", "fontSize": 26, "bold": true, "color": "accent1", "margins": "0",
+   "animation": {"effect": "Fade", "trigger": "afterPrevious", "delay": 0.1, "duration": 0.5}}
+ ],
+ "notes": "【切换】杯子回到舞台中央（Morph 1.4 秒），口号和首发价自动出现，不用点。\n收尾：一杯热水，等你 12 小时。暖拾，首发价 349 元。"},
+{"tool": "render_slide", "slide": 9},
+{"tool": "check_slide", "slide": 9},
+{"tool": "preview_animation", "slide": 9},
+
+{"tool": "update_slide", "slides": "1", "transition": "fade", "transitionDuration": 0.6},
+{"tool": "update_slide", "slides": "2,7,8", "transition": "morph", "transitionDuration": 1.0},
+{"tool": "update_slide", "slides": "3", "transition": "morph", "transitionDuration": 1.6},
+{"tool": "update_slide", "slides": "4", "transition": "morph", "transitionDuration": 1.5},
+{"tool": "update_slide", "slides": "5,6", "transition": "morph", "transitionDuration": 1.2},
+{"tool": "update_slide", "slides": "9", "transition": "morph", "transitionDuration": 1.4},
+
+{"tool": "update_shape", "slide": 3, "shapeName": "!!body", "altText": "暖拾智能保温杯杯身"},
+{"tool": "update_shape", "slide": 3, "shapeName": "!!lid", "altText": "暖拾杯盖，带触控屏，显示水温"},
+{"tool": "update_shape", "slide": 7, "shapeName": "!!phone", "altText": "手机上的暖拾 APP 喝水提醒界面"},
+
+{"tool": "score_design"},
+{"tool": "save_presentation", "path": "C:/Users/Public/Documents/暖拾发布会主讲稿.pptx", "embedFonts": true, "overwrite": false},
+
+{"tool": "_reply", "text": "暖拾发布会主讲稿做好了，一共 9 页，已存到 C:/Users/Public/Documents/暖拾发布会主讲稿.pptx（嵌入了字体）。\n\n【视觉方向】\n近黑舞台，适合 300 人大厅投影；全篇只有一个暖橙色强调色，对应“暖”。杯子身后有一团暖光，每页都换位置，翻页一律用平滑切换（Morph），整场看起来像一个镜头拍下来的。杯子由杯盖、杯身、钛合金内胆三张透明底图叠成，这样才能推近和拆解。字体用 HarmonyOS Sans SC。\n\n【每页讲什么 / 放映时点几下】\n1 封面：一杯热水，等你 12 小时。两行字从左右汇入，不用点。\n2 痛点：点 2 下。“水凉了”“忘了喝水”，讲完的那句变暗；暖光缩成角落里的冷色。\n3 揭幕：翻页时杯子从地平线升起（Morph 1.6 秒）；点 1 下，“暖拾”逐字出现。\n4 杯盖触屏：镜头推近杯盖（Morph）；点 1 下出说明。\n5 保温：镜头拉远；点 1 下出“12 小时”，再点 1 下，“55°C 以上”弹一下。\n6 拆解：杯盖抬起、内胆抽出，标签自动出现；点 1 下出“280 克”。\n7 APP 提醒：杯子合拢，手机从右侧滑入；点 1 下弹出喝水提醒。\n8 价格：先显示 399；点 1 下，中间一位数字从 9 滚到 4，变成首发价 349，原价划线。\n9 结尾：杯子回到中央，口号和首发价自动出现。\n每一拍讲什么都写在备注里（【点击 n】）。\n\n【需要你提供】\n(1) 三张透明底 PNG，比例和现在的占位一致：杯盖 150:80（第 4 页要放大 3 倍，分辨率要高）、杯身 150:290、内胆 130:270；(2) 一张手机上的 APP 提醒截图，比例 1:2。现在用的是占位路径，换图后第 4 页的推近位置要按杯盖屏幕的实际位置微调。\n\n【上台前请核对】\n12 小时 / 55°C 的测试条件、280 克是否含杯盖、首发优惠的期限和渠道。页面上只写了你给的数字，没有补充别的参数。\n\n【注意】\n第 2、6 页画面外放着下一页要用的杯子和手机，第 8 页的滚动数字和两块遮板也要保留，都不要删。会场电脑请装好或嵌入 HarmonyOS Sans SC，并用 PowerPoint 2019 / Microsoft 365 实际放一遍：Morph 在 WPS 和旧版 PowerPoint 里会退化。另外导出 PDF 会丢掉全部动画，只适合会后分发。"}
+]

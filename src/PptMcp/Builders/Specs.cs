@@ -178,10 +178,13 @@ public sealed class ElementSpec
     [Description("smartart: layout id suffix (e.g. 'default', 'process1', 'cycle2', 'hierarchy1'), full id, or name from list_smartart_layouts.")]
     public string? SmartArtLayout { get; init; }
 
-    [Description("Optional animation for this element.")]
+    [Description("When this element appears or changes during the talk. Examples: {effect:'Fade', animateBy:'paragraph'} list items one per click; " +
+        "{effect:'Wipe', direction:'bottom', animateBy:'category', animateBackground:false} a column chart bar by bar; " +
+        "{effect:'Fade', trigger:'afterPrevious'} a caption right after the previous step; {effect:'Zoom', trigger:'withPrevious'} a big number as the slide opens. " +
+        "Elements animate in array order, so list them in speaking order. Omit for what is visible when the slide opens.")]
     public AnimationSpec? Animation { get; init; }
 
-    [Description("Optional multiple animations for this element (e.g. an entrance followed by an emphasis, exit, or trigger animation).")]
+    [Description("Several animations for this element, played in order (e.g. an entrance, then a GrowShrink emphasis on a later click, a motion path, or an exit).")]
     public AnimationSpec[]? Animations { get; init; }
 }
 
@@ -217,7 +220,7 @@ public sealed class AnimationSpec
     [Description(EffectDescription)]
     public required string Effect { get; init; }
 
-    [Description("onClick (default) | withPrevious | afterPrevious")]
+    [Description("onClick (default: one presenter click per step) | withPrevious (together with the previous step; on the first step, as soon as the slide opens) | afterPrevious (automatically when the previous step ends)")]
     public string? Trigger { get; init; }
 
     [Description("Direction for directional effects: left, right, up, down, top, bottom, in, out, horizontal, vertical…")]
@@ -256,9 +259,42 @@ public sealed class AnimationSpec
     [Description("1-based sequence index to move this animation to (useful when inserting an emphasis/exit step into an existing timeline).")]
     public int? MoveTo { get; init; }
 
+    [Description(AfterDescription)]
+    public string? After { get; init; }
+
+    [Description(TextUnitDescription)]
+    public string? TextUnit { get; init; }
+
+    [Description(EaseDescription)]
+    public string? Ease { get; init; }
+
+    [Description(RepeatDescription)]
+    public int? Repeat { get; init; }
+
+    [Description(AutoReverseDescription)]
+    public bool? AutoReverse { get; init; }
+
     public const string AnimateByDescription =
         "all (default) | paragraph (text one paragraph at a time) | for charts: series | category | seriesElements | categoryElements " +
         "(the chart builds up step by step: one step per click with onClick, otherwise automatically; replaces the chart's existing animations).";
+
+    public const string AfterDescription =
+        "What happens after the step: 'dim' (turns gray when the next step starts, so the audience follows the current point; " +
+        "'dim:<color>' picks the color, e.g. 'dim:light2' or 'dim:#B0B0B0'), 'hide' (disappears as soon as it ends), " +
+        "'hideOnNextClick' (stays until the next click, then disappears, e.g. to replace one picture with the next).";
+
+    public const string TextUnitDescription =
+        "Text: 'word' or 'letter' plays the effect word by word or letter by letter (kinetic text for one short punchline, not for body text).";
+
+    public const string EaseDescription =
+        "Speed curve: 'smooth' (eases in and out; use for motion paths, Fly and GrowShrink so movement looks natural), " +
+        "'out' (fast start, gentle stop), 'in' (gentle start), 'bounce' (overshoots and settles at the end), 'none' (constant speed).";
+
+    public const string RepeatDescription =
+        "Play the effect this many times (2–100), e.g. a slow GrowShrink pulse on the item being discussed.";
+
+    public const string AutoReverseDescription =
+        "Play forward, then backward to where it started, e.g. GrowShrink 1.1 with autoReverse for a quick 'pop' on a number.";
 
     public const string AnimateBackgroundDescription =
         "Charts built by series/category: animate the axes and legend as the first step (default true); false shows them from the start.";

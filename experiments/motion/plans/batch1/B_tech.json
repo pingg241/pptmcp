@@ -1,0 +1,1963 @@
+[
+ {
+  "tool": "create_presentation",
+  "aspectRatio": "16:9"
+ },
+ {
+  "tool": "set_theme",
+  "colors": {
+   "dark1": "#1B242B",
+   "light1": "#F5F7F8",
+   "dark2": "#56626C",
+   "light2": "#D0D7DC",
+   "accent1": "#C2410C",
+   "accent2": "#3A444C",
+   "accent3": "#85909A",
+   "accent4": "#BAC3CA",
+   "accent5": "#2F6690",
+   "accent6": "#9AA4AC"
+  },
+  "fonts": {
+   "majorLatin": "Bahnschrift",
+   "majorEastAsian": "微软雅黑",
+   "minorLatin": "等线",
+   "minorEastAsian": "等线"
+  }
+ },
+ {
+  "tool": "com_invoke",
+  "path": "SlideMaster.Shapes.Placeholders(1).Left",
+  "action": "set",
+  "value": 204
+ },
+ {
+  "tool": "com_invoke",
+  "path": "SlideMaster.Shapes.Placeholders(1).Top",
+  "action": "set",
+  "value": 40
+ },
+ {
+  "tool": "com_invoke",
+  "path": "SlideMaster.Shapes.Placeholders(1).Width",
+  "action": "set",
+  "value": 696
+ },
+ {
+  "tool": "com_invoke",
+  "path": "SlideMaster.Shapes.Placeholders(1).Height",
+  "action": "set",
+  "value": 60
+ },
+ {
+  "tool": "com_invoke",
+  "path": "SlideMaster.Shapes.Placeholders(1).TextFrame2.TextRange.Font.Size",
+  "action": "set",
+  "value": 28
+ },
+ {
+  "tool": "com_invoke",
+  "path": "SlideMaster.Shapes.Placeholders(1).TextFrame2.MarginLeft",
+  "action": "set",
+  "value": 0
+ },
+ {
+  "tool": "com_invoke",
+  "path": "SlideMaster.Shapes.Placeholders(1).TextFrame2.VerticalAnchor",
+  "action": "set",
+  "value": 1
+ },
+ {
+  "tool": "com_invoke",
+  "path": "SlideMaster.Shapes.Placeholders(1).TextFrame2.TextRange.Font.Bold",
+  "action": "set",
+  "value": -1
+ },
+ {
+  "tool": "list_layouts"
+ },
+ {
+  "tool": "build_slide",
+  "layout": "空白",
+  "elements": [
+   {
+    "type": "text",
+    "name": "cap",
+    "left": 60,
+    "top": 48,
+    "width": 400,
+    "height": 20,
+    "text": "后端技术分享",
+    "fontSize": 14,
+    "color": "dark2",
+    "margins": "0"
+   },
+   {
+    "type": "line",
+    "name": "Decor poll",
+    "left": 60,
+    "top": 470,
+    "width": 360,
+    "height": 0,
+    "lineColor": "accent4",
+    "lineWidth": 2,
+    "lineDash": "dash"
+   },
+   {
+    "type": "arrow",
+    "name": "Decor push",
+    "left": 440,
+    "top": 470,
+    "width": 460,
+    "height": 0,
+    "lineColor": "accent5",
+    "lineWidth": 2
+   },
+   {
+    "type": "text",
+    "name": "title",
+    "left": 60,
+    "top": 170,
+    "width": 840,
+    "height": 190,
+    "text": "订单服务\n从定时轮询到 Kafka",
+    "fontName": "+mj-lt|+mj-ea",
+    "fontSize": 64,
+    "bold": true,
+    "lineSpacing": 0.95,
+    "margins": "0",
+    "autoFit": "none",
+    "verticalAnchor": "bottom",
+    "animation": {
+     "effect": "Fade",
+     "trigger": "withPrevious",
+     "duration": 0.7
+    }
+   },
+   {
+    "type": "text",
+    "name": "sub",
+    "left": 60,
+    "top": 384,
+    "width": 840,
+    "height": 30,
+    "text": "为什么改、怎么迁、踩了哪些坑",
+    "fontSize": 22,
+    "color": "dark2",
+    "margins": "0",
+    "animation": {
+     "effect": "Fade",
+     "trigger": "afterPrevious",
+     "duration": 0.4
+    }
+   }
+  ],
+  "notes": "（无点击）标题自动淡入，副标题接上。开场：今天讲订单服务为什么从定时轮询改成 Kafka，以及迁移和踩坑。底部虚线→实线的箭头就是今天的主线：从拉变成推。"
+ },
+ {
+  "tool": "render_slide",
+  "slide": 1
+ },
+ {
+  "tool": "preview_animation",
+  "slide": 1
+ },
+ {
+  "tool": "build_slide",
+  "layout": "仅标题",
+  "title": "高峰时，轮询 QPS 是业务 QPS 的 6 倍",
+  "elements": [
+   {
+    "type": "text",
+    "name": "mlabel",
+    "left": 60,
+    "top": 150,
+    "width": 120,
+    "height": 40,
+    "text": "高峰时段\n以业务 QPS 为 1",
+    "fontSize": 14,
+    "color": "dark2",
+    "margins": "0"
+   },
+   {
+    "type": "chart",
+    "name": "qpsChart",
+    "chartType": "column",
+    "left": 196,
+    "top": 140,
+    "width": 344,
+    "height": 330,
+    "categories": [
+     "业务 QPS",
+     "轮询 QPS"
+    ],
+    "series": [
+     {
+      "name": "相对 QPS",
+      "values": [
+       1,
+       6
+      ],
+      "color": "accent4",
+      "pointColors": [
+       null,
+       "accent1"
+      ]
+     }
+    ],
+    "legend": "none",
+    "dataLabels": true,
+    "labelFormat": "0\"×\"",
+    "gridlines": false,
+    "valueAxis": false,
+    "gapWidth": 60,
+    "chartTitle": "",
+    "fontSize": 18,
+    "animation": {
+     "effect": "Wipe",
+     "direction": "bottom",
+     "animateBy": "category",
+     "animateBackground": false,
+     "duration": 0.5
+    }
+   },
+   {
+    "type": "text",
+    "name": "f1",
+    "left": 564,
+    "top": 160,
+    "width": 336,
+    "height": 100,
+    "text": "**数据库 CPU 78%**\n[轮询查询和业务读写挤在同一个库上]{size=18 color=dark2}",
+    "fontSize": 26,
+    "margins": "0",
+    "lineSpacing": 1.2,
+    "spaceAfter": 6,
+    "animation": {
+     "effect": "Fade",
+     "duration": 0.4
+    }
+   },
+   {
+    "type": "text",
+    "name": "f2",
+    "left": 564,
+    "top": 290,
+    "width": 336,
+    "height": 110,
+    "text": "**P99 延迟 4.2 秒**\n[状态变了，下游要等下一轮扫表才看得到]{size=18 color=dark2}",
+    "fontSize": 26,
+    "margins": "0",
+    "lineSpacing": 1.2,
+    "spaceAfter": 6,
+    "animation": {
+     "effect": "Fade",
+     "duration": 0.4
+    }
+   }
+  ],
+  "notes": "【点击 1】这是业务本身的 QPS，记作 1。【点击 2】同一时段打到库上的轮询 QPS，是它的 6 倍——库的大部分查询不是业务在用。【点击 3】结果一：数据库 CPU 到了 78%。【点击 4】结果二：订单状态 P99 要 4.2 秒才到下游。下一页看为什么会这样。（待核对：78% 与 4.2 秒的统计口径/时段）"
+ },
+ {
+  "tool": "update_shape",
+  "slide": 2,
+  "shapeName": "qpsChart",
+  "altText": "高峰时段轮询 QPS 是业务 QPS 的 6 倍"
+ },
+ {
+  "tool": "render_slide",
+  "slide": 2
+ },
+ {
+  "tool": "preview_animation",
+  "slide": 2
+ },
+ {
+  "tool": "build_slide",
+  "layout": "仅标题",
+  "title": "定时轮询：每个下游都在反复扫订单库",
+  "elements": [
+   {
+    "type": "shape",
+    "name": "!!order",
+    "shapeType": "roundedRectangle",
+    "left": 204,
+    "top": 160,
+    "width": 150,
+    "height": 60,
+    "fillColor": "accent2",
+    "lineColor": "none",
+    "adjustments": [
+     0.12
+    ],
+    "text": "订单服务",
+    "fontSize": 20,
+    "color": "light1"
+   },
+   {
+    "type": "arrow",
+    "name": "!!wr",
+    "left": 279,
+    "top": 224,
+    "width": 0,
+    "height": 28,
+    "lineColor": "dark2",
+    "lineWidth": 2
+   },
+   {
+    "type": "text",
+    "name": "!!wrlbl",
+    "left": 290,
+    "top": 226,
+    "width": 60,
+    "height": 20,
+    "text": "写入",
+    "fontSize": 14,
+    "color": "dark2",
+    "margins": "0"
+   },
+   {
+    "type": "shape",
+    "name": "!!db",
+    "shapeType": "can",
+    "left": 204,
+    "top": 256,
+    "width": 150,
+    "height": 120,
+    "fillColor": "light2",
+    "lineColor": "dark2",
+    "lineWidth": 1.25,
+    "text": "订单库",
+    "fontSize": 20,
+    "color": "dark1"
+   },
+   {
+    "type": "shape",
+    "name": "!!kafka",
+    "shapeType": "roundedRectangle",
+    "left": 470,
+    "top": 560,
+    "width": 90,
+    "height": 216,
+    "fillColor": "accent5",
+    "lineColor": "none",
+    "adjustments": [
+     0.1
+    ],
+    "text": "Kafka\n[订单事件]{size=14}",
+    "fontSize": 20,
+    "color": "light1"
+   },
+   {
+    "type": "shape",
+    "name": "!!down1",
+    "shapeType": "roundedRectangle",
+    "left": 720,
+    "top": 160,
+    "width": 180,
+    "height": 60,
+    "fillColor": "light1",
+    "lineColor": "dark2",
+    "lineWidth": 1.25,
+    "adjustments": [
+     0.12
+    ],
+    "text": "下游服务 A",
+    "fontSize": 20,
+    "color": "dark1",
+    "animation": {
+     "effect": "Fade",
+     "duration": 0.4
+    }
+   },
+   {
+    "type": "shape",
+    "name": "!!down2",
+    "shapeType": "roundedRectangle",
+    "left": 720,
+    "top": 238,
+    "width": 180,
+    "height": 60,
+    "fillColor": "light1",
+    "lineColor": "dark2",
+    "lineWidth": 1.25,
+    "adjustments": [
+     0.12
+    ],
+    "text": "下游服务 B",
+    "fontSize": 20,
+    "color": "dark1",
+    "animation": {
+     "effect": "Fade",
+     "trigger": "withPrevious",
+     "delay": 0.15,
+     "duration": 0.4
+    }
+   },
+   {
+    "type": "shape",
+    "name": "!!down3",
+    "shapeType": "roundedRectangle",
+    "left": 720,
+    "top": 316,
+    "width": 180,
+    "height": 60,
+    "fillColor": "light1",
+    "lineColor": "dark2",
+    "lineWidth": 1.25,
+    "adjustments": [
+     0.12
+    ],
+    "text": "下游服务 C",
+    "fontSize": 20,
+    "color": "dark1",
+    "animation": {
+     "effect": "Fade",
+     "trigger": "withPrevious",
+     "delay": 0.3,
+     "duration": 0.4
+    }
+   },
+   {
+    "type": "arrow",
+    "name": "poll1",
+    "left": 358,
+    "top": 190,
+    "width": 358,
+    "height": 126,
+    "lineColor": "accent3",
+    "lineWidth": 1.75,
+    "lineDash": "dash",
+    "animation": {
+     "effect": "Wipe",
+     "direction": "left",
+     "trigger": "afterPrevious",
+     "duration": 0.4
+    }
+   },
+   {
+    "type": "arrow",
+    "name": "poll2",
+    "left": 358,
+    "top": 268,
+    "width": 358,
+    "height": 48,
+    "lineColor": "accent3",
+    "lineWidth": 1.75,
+    "lineDash": "dash",
+    "animation": {
+     "effect": "Wipe",
+     "direction": "left",
+     "trigger": "withPrevious",
+     "duration": 0.4
+    }
+   },
+   {
+    "type": "arrow",
+    "name": "poll3",
+    "left": 358,
+    "top": 316,
+    "width": 358,
+    "height": 30,
+    "lineColor": "accent3",
+    "lineWidth": 1.75,
+    "lineDash": "dash",
+    "animation": {
+     "effect": "Wipe",
+     "direction": "left",
+     "trigger": "withPrevious",
+     "duration": 0.4
+    }
+   },
+   {
+    "type": "text",
+    "name": "!!cap",
+    "left": 720,
+    "top": 382,
+    "width": 180,
+    "height": 20,
+    "text": "各自定时扫表",
+    "fontSize": 14,
+    "color": "dark2",
+    "margins": "0",
+    "align": "center",
+    "animation": {
+     "effect": "Fade",
+     "trigger": "withPrevious",
+     "duration": 0.4
+    }
+   },
+   {
+    "type": "text",
+    "name": "wait",
+    "left": 370,
+    "top": 128,
+    "width": 330,
+    "height": 22,
+    "text": "状态已经变了，下游还要等下一轮扫表",
+    "fontSize": 16,
+    "color": "accent1",
+    "margins": "0",
+    "animation": {
+     "effect": "Fade",
+     "duration": 0.3
+    }
+   },
+   {
+    "type": "shape",
+    "name": "evt",
+    "shapeType": "ellipse",
+    "left": 268,
+    "top": 305,
+    "width": 22,
+    "height": 22,
+    "fillColor": "accent1",
+    "lineColor": "none",
+    "animations": [
+     {
+      "effect": "Zoom",
+      "trigger": "withPrevious",
+      "duration": 0.3
+     },
+     {
+      "effect": "PathRight",
+      "dx": 430,
+      "dy": -126,
+      "trigger": "afterPrevious",
+      "delay": 1.2,
+      "duration": 0.8
+     }
+    ]
+   },
+   {
+    "type": "text",
+    "name": "concl",
+    "left": 204,
+    "top": 414,
+    "width": 696,
+    "height": 30,
+    "text": "下游越多、扫得越勤，库越忙；扫得越慢，状态越晚被看到",
+    "fontSize": 20,
+    "margins": "0",
+    "animation": {
+     "effect": "Fade",
+     "duration": 0.4
+    }
+   }
+  ],
+  "notes": "开页：订单服务写订单库，这部分没变。【点击 1】下游服务 A、B、C 各自定时扫订单库——不管有没有新订单都在扫，这就是 6 倍 QPS 的来源。【点击 2】一笔订单状态变了（橙点），但下游要停一下、等下一轮扫表才把它取走，这就是延迟。【点击 3】轮询把延迟和库压力绑在一个旋钮上：扫得勤库累，扫得慢延迟高。（下游服务名请换成实际服务；Kafka 方块此时放在页面下方画外，供下一页平滑切换移入，属有意为之）"
+ },
+ {
+  "tool": "update_shape",
+  "slide": 3,
+  "shapeName": "poll1",
+  "flip": "vertical"
+ },
+ {
+  "tool": "update_shape",
+  "slide": 3,
+  "shapeName": "poll2",
+  "flip": "vertical"
+ },
+ {
+  "tool": "render_slide",
+  "slide": 3
+ },
+ {
+  "tool": "preview_animation",
+  "slide": 3
+ },
+ {
+  "tool": "duplicate_slide",
+  "slide": 3
+ },
+ {
+  "tool": "remove_animation",
+  "slide": 4
+ },
+ {
+  "tool": "delete_shape",
+  "slide": 4,
+  "shapeName": "poll1"
+ },
+ {
+  "tool": "delete_shape",
+  "slide": 4,
+  "shapeName": "poll2"
+ },
+ {
+  "tool": "delete_shape",
+  "slide": 4,
+  "shapeName": "poll3"
+ },
+ {
+  "tool": "delete_shape",
+  "slide": 4,
+  "shapeName": "wait"
+ },
+ {
+  "tool": "delete_shape",
+  "slide": 4,
+  "shapeName": "evt"
+ },
+ {
+  "tool": "delete_shape",
+  "slide": 4,
+  "shapeName": "concl"
+ },
+ {
+  "tool": "update_shape",
+  "slide": 4,
+  "shapeName": "!!kafka",
+  "top": 160
+ },
+ {
+  "tool": "set_text",
+  "slide": 4,
+  "shapeName": "!!cap",
+  "text": "订阅同一个 topic"
+ },
+ {
+  "tool": "build_slide",
+  "slide": 4,
+  "title": "改成 Kafka：状态一变，事件就推给下游",
+  "elements": [
+   {
+    "type": "arrow",
+    "name": "pub",
+    "left": 358,
+    "top": 190,
+    "width": 108,
+    "height": 0,
+    "lineColor": "accent5",
+    "lineWidth": 2,
+    "animation": {
+     "effect": "Wipe",
+     "direction": "left",
+     "trigger": "afterPrevious",
+     "duration": 0.3
+    }
+   },
+   {
+    "type": "text",
+    "name": "publbl",
+    "left": 362,
+    "top": 166,
+    "width": 100,
+    "height": 20,
+    "text": "发事件",
+    "fontSize": 14,
+    "color": "accent5",
+    "margins": "0",
+    "animation": {
+     "effect": "Fade",
+     "trigger": "withPrevious",
+     "duration": 0.3
+    }
+   },
+   {
+    "type": "arrow",
+    "name": "c1",
+    "left": 564,
+    "top": 190,
+    "width": 152,
+    "height": 0,
+    "lineColor": "accent5",
+    "lineWidth": 2,
+    "animation": {
+     "effect": "Wipe",
+     "direction": "left",
+     "trigger": "afterPrevious",
+     "duration": 0.3
+    }
+   },
+   {
+    "type": "arrow",
+    "name": "c2",
+    "left": 564,
+    "top": 268,
+    "width": 152,
+    "height": 0,
+    "lineColor": "accent5",
+    "lineWidth": 2,
+    "animation": {
+     "effect": "Wipe",
+     "direction": "left",
+     "trigger": "withPrevious",
+     "duration": 0.3
+    }
+   },
+   {
+    "type": "arrow",
+    "name": "c3",
+    "left": 564,
+    "top": 346,
+    "width": 152,
+    "height": 0,
+    "lineColor": "accent5",
+    "lineWidth": 2,
+    "animation": {
+     "effect": "Wipe",
+     "direction": "left",
+     "trigger": "withPrevious",
+     "duration": 0.3
+    }
+   },
+   {
+    "type": "shape",
+    "name": "pkt0",
+    "shapeType": "ellipse",
+    "left": 350,
+    "top": 180,
+    "width": 20,
+    "height": 20,
+    "fillColor": "accent1",
+    "lineColor": "none",
+    "animations": [
+     {
+      "effect": "Fade",
+      "duration": 0.2
+     },
+     {
+      "effect": "PathRight",
+      "dx": 110,
+      "dy": 0,
+      "trigger": "afterPrevious",
+      "duration": 0.5
+     },
+     {
+      "effect": "Fade",
+      "exit": true,
+      "trigger": "afterPrevious",
+      "duration": 0.15
+     }
+    ]
+   },
+   {
+    "type": "shape",
+    "name": "pkt1",
+    "shapeType": "ellipse",
+    "left": 566,
+    "top": 180,
+    "width": 20,
+    "height": 20,
+    "fillColor": "accent1",
+    "lineColor": "none",
+    "animations": [
+     {
+      "effect": "Fade",
+      "trigger": "withPrevious",
+      "duration": 0.15
+     },
+     {
+      "effect": "PathRight",
+      "dx": 134,
+      "dy": 0,
+      "trigger": "afterPrevious",
+      "duration": 0.5
+     }
+    ]
+   },
+   {
+    "type": "shape",
+    "name": "pkt2",
+    "shapeType": "ellipse",
+    "left": 566,
+    "top": 258,
+    "width": 20,
+    "height": 20,
+    "fillColor": "accent1",
+    "lineColor": "none",
+    "animations": [
+     {
+      "effect": "Fade",
+      "trigger": "withPrevious",
+      "duration": 0.15
+     },
+     {
+      "effect": "PathRight",
+      "dx": 134,
+      "dy": 0,
+      "trigger": "afterPrevious",
+      "duration": 0.5
+     }
+    ]
+   },
+   {
+    "type": "shape",
+    "name": "pkt3",
+    "shapeType": "ellipse",
+    "left": 566,
+    "top": 336,
+    "width": 20,
+    "height": 20,
+    "fillColor": "accent1",
+    "lineColor": "none",
+    "animations": [
+     {
+      "effect": "Fade",
+      "trigger": "withPrevious",
+      "duration": 0.15
+     },
+     {
+      "effect": "PathRight",
+      "dx": 134,
+      "dy": 0,
+      "trigger": "afterPrevious",
+      "duration": 0.5
+     }
+    ]
+   },
+   {
+    "type": "text",
+    "name": "concl2",
+    "left": 204,
+    "top": 404,
+    "width": 696,
+    "height": 56,
+    "text": "下游只订阅 Kafka，不再扫订单库；\n延迟取决于消息投递，不再取决于扫表间隔",
+    "fontSize": 20,
+    "margins": "0",
+    "lineSpacing": 1.15,
+    "animation": {
+     "effect": "Fade",
+     "duration": 0.4
+    }
+   }
+  ],
+  "notes": "（平滑切换）扫表的虚线消失，Kafka 从下方移进订单服务和下游之间，随后发事件、订阅的箭头自动擦出。【点击 1】同样一笔状态变化：订单服务发一条事件进 Kafka，三个下游几乎同时收到，不用再等下一轮。【点击 2】下游只订阅 Kafka，库只承担业务读写；延迟取决于投递，而不是扫表间隔。（topic 名、是否用事务消息/outbox 保证写库与发消息一致，按实际补充）"
+ },
+ {
+  "tool": "render_slide",
+  "slide": 4
+ },
+ {
+  "tool": "build_slide",
+  "layout": "仅标题",
+  "title": "迁移：先双写留退路，再用 3 周灰度切流",
+  "elements": [
+   {
+    "type": "text",
+    "name": "wk1",
+    "left": 204,
+    "top": 140,
+    "width": 200,
+    "height": 22,
+    "text": "第 1 周",
+    "fontSize": 16,
+    "color": "dark2",
+    "margins": "0",
+    "align": "center"
+   },
+   {
+    "type": "text",
+    "name": "wk2",
+    "left": 404,
+    "top": 140,
+    "width": 200,
+    "height": 22,
+    "text": "第 2 周",
+    "fontSize": 16,
+    "color": "dark2",
+    "margins": "0",
+    "align": "center"
+   },
+   {
+    "type": "text",
+    "name": "wk3",
+    "left": 604,
+    "top": 140,
+    "width": 200,
+    "height": 22,
+    "text": "第 3 周",
+    "fontSize": 16,
+    "color": "dark2",
+    "margins": "0",
+    "align": "center"
+   },
+   {
+    "type": "text",
+    "name": "wk4",
+    "left": 804,
+    "top": 140,
+    "width": 96,
+    "height": 22,
+    "text": "收尾",
+    "fontSize": 16,
+    "color": "dark2",
+    "margins": "0",
+    "align": "center"
+   },
+   {
+    "type": "line",
+    "name": "grid1",
+    "left": 404,
+    "top": 168,
+    "width": 0,
+    "height": 224,
+    "lineColor": "accent4",
+    "lineWidth": 0.75,
+    "lineDash": "dash"
+   },
+   {
+    "type": "line",
+    "name": "grid2",
+    "left": 604,
+    "top": 168,
+    "width": 0,
+    "height": 224,
+    "lineColor": "accent4",
+    "lineWidth": 0.75,
+    "lineDash": "dash"
+   },
+   {
+    "type": "line",
+    "name": "grid3",
+    "left": 804,
+    "top": 168,
+    "width": 0,
+    "height": 224,
+    "lineColor": "accent4",
+    "lineWidth": 0.75,
+    "lineDash": "dash"
+   },
+   {
+    "type": "text",
+    "name": "row1",
+    "left": 60,
+    "top": 186,
+    "width": 120,
+    "height": 30,
+    "text": "订单服务",
+    "fontSize": 14,
+    "color": "dark2",
+    "margins": "0"
+   },
+   {
+    "type": "text",
+    "name": "row2",
+    "left": 60,
+    "top": 310,
+    "width": 120,
+    "height": 30,
+    "text": "下游读取",
+    "fontSize": 14,
+    "color": "dark2",
+    "margins": "0"
+   },
+   {
+    "type": "shape",
+    "name": "dual",
+    "shapeType": "rectangle",
+    "left": 204,
+    "top": 176,
+    "width": 696,
+    "height": 48,
+    "fillColor": "accent5",
+    "lineColor": "none",
+    "text": "双写：写订单库的同时发 Kafka 事件，旧链路照常跑，随时能切回",
+    "fontSize": 18,
+    "color": "light1",
+    "align": "left",
+    "margins": "16,0,16,0",
+    "verticalAnchor": "middle",
+    "animation": {
+     "effect": "Wipe",
+     "direction": "left",
+     "duration": 0.6
+    }
+   },
+   {
+    "type": "shape",
+    "name": "kband",
+    "shapeType": "rectangle",
+    "left": 204,
+    "top": 264,
+    "width": 600,
+    "height": 120,
+    "fillColor": "accent5",
+    "lineColor": "none",
+    "animation": {
+     "effect": "Wipe",
+     "direction": "left",
+     "duration": 2.0
+    }
+   },
+   {
+    "type": "shape",
+    "name": "pband",
+    "shapeType": "rightTriangle",
+    "left": 204,
+    "top": 264,
+    "width": 600,
+    "height": 120,
+    "fillColor": "accent4",
+    "lineColor": "none",
+    "animation": {
+     "effect": "Wipe",
+     "direction": "left",
+     "trigger": "withPrevious",
+     "duration": 2.0
+    }
+   },
+   {
+    "type": "text",
+    "name": "lblpoll",
+    "left": 214,
+    "top": 344,
+    "width": 120,
+    "height": 30,
+    "text": "轮询",
+    "fontSize": 18,
+    "color": "dark1",
+    "margins": "0",
+    "animation": {
+     "effect": "Fade",
+     "trigger": "withPrevious",
+     "duration": 0.4
+    }
+   },
+   {
+    "type": "text",
+    "name": "lblkafka",
+    "left": 650,
+    "top": 272,
+    "width": 144,
+    "height": 30,
+    "text": "Kafka 消费",
+    "fontSize": 18,
+    "color": "light1",
+    "margins": "0",
+    "align": "right",
+    "animation": {
+     "effect": "Fade",
+     "trigger": "afterPrevious",
+     "duration": 0.3
+    }
+   },
+   {
+    "type": "text",
+    "name": "bandcap",
+    "left": 204,
+    "top": 394,
+    "width": 600,
+    "height": 22,
+    "text": "灰度比例逐步调高，下游一个个从轮询切到消费（斜线为示意）",
+    "fontSize": 14,
+    "color": "dark2",
+    "margins": "0",
+    "animation": {
+     "effect": "Fade",
+     "trigger": "withPrevious",
+     "duration": 0.3
+    }
+   },
+   {
+    "type": "shape",
+    "name": "offpoll",
+    "shapeType": "roundedRectangle",
+    "left": 812,
+    "top": 264,
+    "width": 88,
+    "height": 120,
+    "fillColor": "light1",
+    "lineColor": "accent1",
+    "lineWidth": 1.5,
+    "adjustments": [
+     0.1
+    ],
+    "text": "下线\n轮询任务",
+    "fontSize": 16,
+    "color": "dark1",
+    "animation": {
+     "effect": "Fade",
+     "duration": 0.4
+    }
+   }
+  ],
+  "notes": "开页：三周的时间轴。【点击 1】第一步双写：订单服务写库的同时发 Kafka 事件，旧的轮询照常跑，两条链路并存，出问题随时切回。【点击 2】三周灰度：下游按比例从轮询切到消费，蓝色是走 Kafka 的部分，一点点吃掉灰色（斜线只是示意，实际每周比例：待补）。【点击 3】全部切完，下线轮询任务。（待核对：双写的具体含义、灰度按什么维度切——按下游服务、按订单比例还是按租户）"
+ },
+ {
+  "tool": "render_slide",
+  "slide": 5
+ },
+ {
+  "tool": "preview_animation",
+  "slide": 5
+ },
+ {
+  "tool": "build_slide",
+  "layout": "仅标题",
+  "title": "改造前：P99 延迟 4.2 秒，数据库 CPU 78%",
+  "elements": [
+   {
+    "type": "text",
+    "name": "!!scale",
+    "left": 60,
+    "top": 170,
+    "width": 120,
+    "height": 60,
+    "text": "两根柱各用\n自己的刻度",
+    "fontSize": 14,
+    "color": "dark2",
+    "margins": "0"
+   },
+   {
+    "type": "line",
+    "name": "!!base",
+    "left": 204,
+    "top": 440,
+    "width": 436,
+    "height": 0,
+    "lineColor": "dark2",
+    "lineWidth": 1
+   },
+   {
+    "type": "text",
+    "name": "!!cat_lat",
+    "left": 220,
+    "top": 450,
+    "width": 200,
+    "height": 24,
+    "text": "P99 延迟",
+    "fontSize": 16,
+    "color": "dark2",
+    "margins": "0",
+    "align": "center"
+   },
+   {
+    "type": "text",
+    "name": "!!cat_cpu",
+    "left": 440,
+    "top": 450,
+    "width": 200,
+    "height": 24,
+    "text": "数据库 CPU",
+    "fontSize": 16,
+    "color": "dark2",
+    "margins": "0",
+    "align": "center"
+   },
+   {
+    "type": "text",
+    "name": "!!state",
+    "left": 680,
+    "top": 170,
+    "width": 220,
+    "height": 40,
+    "text": "改造前",
+    "fontName": "+mj-lt|+mj-ea",
+    "fontSize": 28,
+    "bold": true,
+    "color": "dark2",
+    "margins": "0"
+   },
+   {
+    "type": "shape",
+    "name": "!!bar_lat",
+    "shapeType": "rectangle",
+    "left": 260,
+    "top": 170,
+    "width": 120,
+    "height": 270,
+    "fillColor": "accent1",
+    "lineColor": "none",
+    "animation": {
+     "effect": "Wipe",
+     "direction": "bottom",
+     "trigger": "withPrevious",
+     "duration": 0.5
+    }
+   },
+   {
+    "type": "shape",
+    "name": "!!bar_cpu",
+    "shapeType": "rectangle",
+    "left": 480,
+    "top": 229,
+    "width": 120,
+    "height": 211,
+    "fillColor": "accent1",
+    "lineColor": "none",
+    "animation": {
+     "effect": "Wipe",
+     "direction": "bottom",
+     "trigger": "withPrevious",
+     "delay": 0.15,
+     "duration": 0.5
+    }
+   },
+   {
+    "type": "text",
+    "name": "!!v_lat",
+    "left": 220,
+    "top": 128,
+    "width": 200,
+    "height": 36,
+    "text": "4.2 秒",
+    "fontName": "+mj-lt|+mj-ea",
+    "fontSize": 28,
+    "bold": true,
+    "color": "accent1",
+    "margins": "0",
+    "align": "center",
+    "animation": {
+     "effect": "Fade",
+     "trigger": "afterPrevious",
+     "duration": 0.3
+    }
+   },
+   {
+    "type": "text",
+    "name": "!!v_cpu",
+    "left": 440,
+    "top": 187,
+    "width": 200,
+    "height": 36,
+    "text": "78%",
+    "fontName": "+mj-lt|+mj-ea",
+    "fontSize": 28,
+    "bold": true,
+    "color": "accent1",
+    "margins": "0",
+    "align": "center",
+    "animation": {
+     "effect": "Fade",
+     "trigger": "withPrevious",
+     "duration": 0.3
+    }
+   }
+  ],
+  "notes": "（无点击，柱子随切换自动长出）先把改造前的两个数摆在这：P99 4.2 秒，数据库 CPU 78%。两根柱各用自己的刻度，只看各自前后的变化。下一页是上线后。"
+ },
+ {
+  "tool": "render_slide",
+  "slide": 6
+ },
+ {
+  "tool": "preview_animation",
+  "slide": 6
+ },
+ {
+  "tool": "duplicate_slide",
+  "slide": 6
+ },
+ {
+  "tool": "remove_animation",
+  "slide": 7
+ },
+ {
+  "tool": "update_shape",
+  "slide": 7,
+  "shapeName": "!!bar_lat",
+  "top": 428,
+  "height": 12,
+  "fillColor": "accent5"
+ },
+ {
+  "tool": "update_shape",
+  "slide": 7,
+  "shapeName": "!!v_lat",
+  "top": 386
+ },
+ {
+  "tool": "set_text",
+  "slide": 7,
+  "shapeName": "!!v_lat",
+  "text": "180 毫秒",
+  "color": "accent5"
+ },
+ {
+  "tool": "update_shape",
+  "slide": 7,
+  "shapeName": "!!bar_cpu",
+  "top": 356,
+  "height": 84,
+  "fillColor": "accent5"
+ },
+ {
+  "tool": "update_shape",
+  "slide": 7,
+  "shapeName": "!!v_cpu",
+  "top": 314
+ },
+ {
+  "tool": "set_text",
+  "slide": 7,
+  "shapeName": "!!v_cpu",
+  "text": "31%",
+  "color": "accent5"
+ },
+ {
+  "tool": "set_text",
+  "slide": 7,
+  "shapeName": "!!state",
+  "text": "上线后",
+  "color": "accent5"
+ },
+ {
+  "tool": "build_slide",
+  "slide": 7,
+  "title": "上线后：P99 180 毫秒，数据库 CPU 31%",
+  "elements": [
+   {
+    "type": "shape",
+    "name": "ghost_lat",
+    "shapeType": "rectangle",
+    "left": 260,
+    "top": 170,
+    "width": 120,
+    "height": 270,
+    "fillColor": "none",
+    "lineColor": "accent3",
+    "lineWidth": 1,
+    "lineDash": "dash"
+   },
+   {
+    "type": "shape",
+    "name": "ghost_cpu",
+    "shapeType": "rectangle",
+    "left": 480,
+    "top": 229,
+    "width": 120,
+    "height": 211,
+    "fillColor": "none",
+    "lineColor": "accent3",
+    "lineWidth": 1,
+    "lineDash": "dash"
+   },
+   {
+    "type": "text",
+    "name": "d_lat",
+    "left": 260,
+    "top": 280,
+    "width": 120,
+    "height": 40,
+    "text": "−96%",
+    "fontName": "+mj-lt|+mj-ea",
+    "fontSize": 28,
+    "bold": true,
+    "color": "accent5",
+    "margins": "0",
+    "align": "center",
+    "animation": {
+     "effect": "Zoom",
+     "trigger": "afterPrevious",
+     "duration": 0.5
+    }
+   },
+   {
+    "type": "text",
+    "name": "d_cpu",
+    "left": 480,
+    "top": 270,
+    "width": 120,
+    "height": 40,
+    "text": "−60%",
+    "fontName": "+mj-lt|+mj-ea",
+    "fontSize": 28,
+    "bold": true,
+    "color": "accent5",
+    "margins": "0",
+    "align": "center",
+    "animation": {
+     "effect": "Zoom",
+     "trigger": "withPrevious",
+     "duration": 0.5
+    }
+   },
+   {
+    "type": "text",
+    "name": "take",
+    "left": 680,
+    "top": 230,
+    "width": 220,
+    "height": 120,
+    "text": "延迟不再由扫表间隔决定\n订单库只承担业务读写",
+    "fontSize": 20,
+    "margins": "0",
+    "lineSpacing": 1.3,
+    "spaceAfter": 10,
+    "animation": {
+     "effect": "Fade",
+     "duration": 0.4
+    }
+   }
+  ],
+  "notes": "（平滑切换）两根柱子缩下去：P99 从 4.2 秒到 180 毫秒，数据库 CPU 从 78% 到 31%；虚线框是原来的高度，降幅随后自动出现（−96%、−60%，按 0.18/4.2 和 31/78 算的相对降幅）。【点击 1】原因就是前面那张图：延迟不再取决于扫表间隔，库也不再被轮询占满。"
+ },
+ {
+  "tool": "render_slide",
+  "slide": 7
+ },
+ {
+  "tool": "build_slide",
+  "layout": "仅标题",
+  "title": "坑一：同一条消息，会被消费两次",
+  "elements": [
+   {
+    "type": "shape",
+    "name": "s1",
+    "shapeType": "roundedRectangle",
+    "left": 204,
+    "top": 160,
+    "width": 150,
+    "height": 72,
+    "fillColor": "light1",
+    "lineColor": "dark2",
+    "lineWidth": 1.25,
+    "adjustments": [
+     0.12
+    ],
+    "text": "收到消息 M",
+    "fontSize": 18,
+    "color": "dark1",
+    "animation": {
+     "effect": "Fade",
+     "duration": 0.3
+    }
+   },
+   {
+    "type": "arrow",
+    "name": "a1",
+    "left": 358,
+    "top": 196,
+    "width": 24,
+    "height": 0,
+    "lineColor": "dark2",
+    "lineWidth": 1.75,
+    "animation": {
+     "effect": "Wipe",
+     "direction": "left",
+     "trigger": "afterPrevious",
+     "duration": 0.2
+    }
+   },
+   {
+    "type": "shape",
+    "name": "s2",
+    "shapeType": "roundedRectangle",
+    "left": 386,
+    "top": 160,
+    "width": 150,
+    "height": 72,
+    "fillColor": "light1",
+    "lineColor": "dark2",
+    "lineWidth": 1.25,
+    "adjustments": [
+     0.12
+    ],
+    "text": "处理完成",
+    "fontSize": 18,
+    "color": "dark1",
+    "animation": {
+     "effect": "Fade",
+     "trigger": "afterPrevious",
+     "duration": 0.3
+    }
+   },
+   {
+    "type": "arrow",
+    "name": "a2",
+    "left": 540,
+    "top": 196,
+    "width": 24,
+    "height": 0,
+    "lineColor": "dark2",
+    "lineWidth": 1.75,
+    "animation": {
+     "effect": "Wipe",
+     "direction": "left",
+     "duration": 0.2
+    }
+   },
+   {
+    "type": "shape",
+    "name": "s3",
+    "shapeType": "roundedRectangle",
+    "left": 568,
+    "top": 160,
+    "width": 150,
+    "height": 72,
+    "fillColor": "light1",
+    "lineColor": "accent1",
+    "lineWidth": 1.25,
+    "adjustments": [
+     0.12
+    ],
+    "text": "提交 offset 前\n实例重启 / 再均衡",
+    "fontSize": 16,
+    "color": "dark1",
+    "animation": {
+     "effect": "Fade",
+     "trigger": "afterPrevious",
+     "duration": 0.3
+    }
+   },
+   {
+    "type": "arrow",
+    "name": "a3",
+    "left": 722,
+    "top": 196,
+    "width": 24,
+    "height": 0,
+    "lineColor": "dark2",
+    "lineWidth": 1.75,
+    "animation": {
+     "effect": "Wipe",
+     "direction": "left",
+     "trigger": "afterPrevious",
+     "duration": 0.2
+    }
+   },
+   {
+    "type": "shape",
+    "name": "s4",
+    "shapeType": "roundedRectangle",
+    "left": 750,
+    "top": 160,
+    "width": 150,
+    "height": 72,
+    "fillColor": "accent1",
+    "lineColor": "none",
+    "lineWidth": 1.25,
+    "adjustments": [
+     0.12
+    ],
+    "text": "再次收到 M\n又处理一遍",
+    "fontSize": 16,
+    "color": "light1",
+    "animation": {
+     "effect": "Fade",
+     "trigger": "afterPrevious",
+     "duration": 0.3
+    }
+   },
+   {
+    "type": "text",
+    "name": "cause",
+    "left": 204,
+    "top": 262,
+    "width": 696,
+    "height": 60,
+    "text": "Kafka 按\"至少一次\"投递：处理完了但 offset 没提交上，这条消息就会再来一遍。\n重复不是偶发 bug，是消费端必须处理的常态。",
+    "fontSize": 20,
+    "margins": "0",
+    "lineSpacing": 1.2,
+    "animation": {
+     "effect": "Fade",
+     "duration": 0.4
+    }
+   },
+   {
+    "type": "shape",
+    "name": "fix",
+    "shapeType": "rectangle",
+    "left": 204,
+    "top": 350,
+    "width": 696,
+    "height": 120,
+    "fillColor": "light2",
+    "lineColor": "none",
+    "margins": "20,16,20,16",
+    "verticalAnchor": "middle",
+    "align": "left",
+    "text": "**修法：消费端做幂等**\n[以\"订单号 + 状态版本号\"为唯一键记录已处理的消息，再次收到直接跳过]{size=18 color=dark2}",
+    "fontSize": 22,
+    "color": "dark1",
+    "animation": {
+     "effect": "Fade",
+     "duration": 0.4
+    }
+   }
+  ],
+  "notes": "【点击 1】正常情况：收到消息 M，处理完成。【点击 2】但如果处理完、还没提交 offset，实例重启或者发生再均衡，M 会被重新投递，又处理一遍。【点击 3】这是至少一次投递的正常行为，不是偶发 bug。【点击 4】修法：消费端幂等。（待核对：此处的幂等键和去重存储是按常见做法写的，请换成你们实际的方案和当时出过的具体事故）"
+ },
+ {
+  "tool": "render_slide",
+  "slide": 8
+ },
+ {
+  "tool": "preview_animation",
+  "slide": 8
+ },
+ {
+  "tool": "build_slide",
+  "layout": "仅标题",
+  "title": "坑二：同一订单的两条消息，可能后发先至",
+  "elements": [
+   {
+    "type": "shape",
+    "name": "prod",
+    "shapeType": "roundedRectangle",
+    "left": 204,
+    "top": 160,
+    "width": 110,
+    "height": 140,
+    "fillColor": "accent2",
+    "lineColor": "none",
+    "adjustments": [
+     0.1
+    ],
+    "text": "订单服务",
+    "fontSize": 18,
+    "color": "light1"
+   },
+   {
+    "type": "line",
+    "name": "rail0",
+    "left": 330,
+    "top": 190,
+    "width": 446,
+    "height": 0,
+    "lineColor": "accent4",
+    "lineWidth": 2
+   },
+   {
+    "type": "text",
+    "name": "lbl0",
+    "left": 340,
+    "top": 212,
+    "width": 120,
+    "height": 18,
+    "text": "分区 P0",
+    "fontSize": 14,
+    "color": "dark2",
+    "margins": "0"
+   },
+   {
+    "type": "line",
+    "name": "rail1",
+    "left": 330,
+    "top": 270,
+    "width": 446,
+    "height": 0,
+    "lineColor": "accent4",
+    "lineWidth": 2
+   },
+   {
+    "type": "text",
+    "name": "lbl1",
+    "left": 340,
+    "top": 292,
+    "width": 120,
+    "height": 18,
+    "text": "分区 P1",
+    "fontSize": 14,
+    "color": "dark2",
+    "margins": "0"
+   },
+   {
+    "type": "shape",
+    "name": "cons",
+    "shapeType": "roundedRectangle",
+    "left": 790,
+    "top": 160,
+    "width": 110,
+    "height": 140,
+    "fillColor": "light1",
+    "lineColor": "dark2",
+    "lineWidth": 1.25,
+    "adjustments": [
+     0.1
+    ],
+    "text": "下游消费者",
+    "fontSize": 18,
+    "color": "dark1"
+   },
+   {
+    "type": "shape",
+    "name": "pkt_v2",
+    "shapeType": "roundedRectangle",
+    "left": 336,
+    "top": 173,
+    "width": 110,
+    "height": 34,
+    "fillColor": "accent5",
+    "lineColor": "none",
+    "adjustments": [
+     0.3
+    ],
+    "text": "① 已支付",
+    "fontSize": 16,
+    "color": "light1",
+    "animation": {
+     "effect": "PathRight",
+     "dx": 330,
+     "dy": 0,
+     "duration": 2.2
+    }
+   },
+   {
+    "type": "shape",
+    "name": "pkt_v3",
+    "shapeType": "roundedRectangle",
+    "left": 336,
+    "top": 253,
+    "width": 110,
+    "height": 34,
+    "fillColor": "accent5",
+    "lineColor": "none",
+    "adjustments": [
+     0.3
+    ],
+    "text": "② 已发货",
+    "fontSize": 16,
+    "color": "light1",
+    "animation": {
+     "effect": "PathRight",
+     "dx": 330,
+     "dy": 0,
+     "trigger": "withPrevious",
+     "duration": 0.9
+    }
+   },
+   {
+    "type": "text",
+    "name": "res",
+    "left": 204,
+    "top": 322,
+    "width": 696,
+    "height": 30,
+    "text": "消费者先收到 ②，后到的 ① 把状态从\"已发货\"[改回了\"已支付\"]{color=accent1}",
+    "fontSize": 18,
+    "margins": "0",
+    "animation": {
+     "effect": "Fade",
+     "trigger": "afterPrevious",
+     "delay": 1.4,
+     "duration": 0.4
+    }
+   },
+   {
+    "type": "text",
+    "name": "fixes",
+    "left": 204,
+    "top": 372,
+    "width": 696,
+    "height": 110,
+    "text": "**key = 订单号**：同一订单的消息只进同一个分区，分区内按顺序消费\n**带版本号**：消费端只接受比当前更新的状态，旧版本直接丢弃",
+    "fontSize": 20,
+    "margins": "0",
+    "lineSpacing": 1.2,
+    "spaceAfter": 14,
+    "animation": {
+     "effect": "Fade",
+     "animateBy": "paragraph",
+     "duration": 0.4
+    }
+   }
+  ],
+  "notes": "开页：订单服务先发 ① 已支付，再发 ② 已发货，两条消息落在不同分区。【点击 1】两个分区各自消费、快慢不同：② 先到，① 后到，状态被改回去了。【点击 2】修法一：用订单号做消息 key，同一订单只进一个分区，分区内天然有序。【点击 3】修法二：消息带版本号，消费端只接受更新的状态，作为重试、回放时的兜底。（待核对：请按你们实际的分区 key 和版本字段改写，并补一个当时遇到的真实例子）"
+ },
+ {
+  "tool": "render_slide",
+  "slide": 9
+ },
+ {
+  "tool": "preview_animation",
+  "slide": 9
+ },
+ {
+  "tool": "build_slide",
+  "layout": "仅标题",
+  "title": "回头看：三件值得带走的事",
+  "elements": [
+   {
+    "type": "text",
+    "name": "n1",
+    "left": 204,
+    "top": 140,
+    "width": 48,
+    "height": 100,
+    "text": "1",
+    "fontName": "+mj-lt|+mj-ea",
+    "fontSize": 26,
+    "bold": true,
+    "color": "accent5",
+    "margins": "0",
+    "autoFit": "none",
+    "animation": {
+     "effect": "Fade",
+     "duration": 0.4
+    }
+   },
+   {
+    "type": "text",
+    "name": "t1",
+    "left": 276,
+    "top": 140,
+    "width": 624,
+    "height": 100,
+    "text": "**轮询把延迟和数据库负载绑在一起**\n[扫得勤库累，扫得慢延迟高；换成事件推送，两头一起解开]{size=18 color=dark2}",
+    "fontSize": 24,
+    "margins": "0",
+    "autoFit": "none",
+    "lineSpacing": 1.2,
+    "spaceAfter": 6,
+    "animation": {
+     "effect": "Fade",
+     "trigger": "withPrevious",
+     "duration": 0.4
+    }
+   },
+   {
+    "type": "text",
+    "name": "n2",
+    "left": 204,
+    "top": 240,
+    "width": 48,
+    "height": 100,
+    "text": "2",
+    "fontName": "+mj-lt|+mj-ea",
+    "fontSize": 26,
+    "bold": true,
+    "color": "accent5",
+    "margins": "0",
+    "autoFit": "none",
+    "animation": {
+     "effect": "Fade",
+     "duration": 0.4
+    }
+   },
+   {
+    "type": "text",
+    "name": "t2",
+    "left": 276,
+    "top": 240,
+    "width": 624,
+    "height": 100,
+    "text": "**迁移先双写留退路，再灰度慢慢切**\n[旧链路一直都在，3 周切完再下线轮询]{size=18 color=dark2}",
+    "fontSize": 24,
+    "margins": "0",
+    "autoFit": "none",
+    "lineSpacing": 1.2,
+    "spaceAfter": 6,
+    "animation": {
+     "effect": "Fade",
+     "trigger": "withPrevious",
+     "duration": 0.4
+    }
+   },
+   {
+    "type": "text",
+    "name": "n3",
+    "left": 204,
+    "top": 340,
+    "width": 48,
+    "height": 100,
+    "text": "3",
+    "fontName": "+mj-lt|+mj-ea",
+    "fontSize": 26,
+    "bold": true,
+    "color": "accent5",
+    "margins": "0",
+    "autoFit": "none",
+    "animation": {
+     "effect": "Fade",
+     "duration": 0.4
+    }
+   },
+   {
+    "type": "text",
+    "name": "t3",
+    "left": 276,
+    "top": 340,
+    "width": 624,
+    "height": 100,
+    "text": "**上消息队列，先想好重复和顺序**\n[消费端幂等；同一订单用订单号作 key，带版本号兜底]{size=18 color=dark2}",
+    "fontSize": 24,
+    "margins": "0",
+    "autoFit": "none",
+    "lineSpacing": 1.2,
+    "spaceAfter": 6,
+    "animation": {
+     "effect": "Fade",
+     "trigger": "withPrevious",
+     "duration": 0.4
+    }
+   },
+   {
+    "type": "text",
+    "name": "qa",
+    "left": 204,
+    "top": 456,
+    "width": 300,
+    "height": 24,
+    "text": "提问与讨论",
+    "fontSize": 18,
+    "color": "dark2",
+    "margins": "0"
+   }
+  ],
+  "notes": "【点击 1】轮询的问题不是参数没调好，而是延迟和库压力是同一个旋钮的两头。【点击 2】迁移靠双写留退路、灰度慢切，3 周切完再下线轮询。【点击 3】用 MQ 的代价是重复和顺序要自己兜住。然后进入提问。"
+ },
+ {
+  "tool": "render_slide",
+  "slide": 10
+ },
+ {
+  "tool": "preview_animation",
+  "slide": 10
+ },
+ {
+  "tool": "update_slide",
+  "slides": "all",
+  "transition": "fade",
+  "transitionDuration": 0.4
+ },
+ {
+  "tool": "update_slide",
+  "slides": "2-10",
+  "slideNumber": true
+ },
+ {
+  "tool": "update_slide",
+  "slides": "4",
+  "transition": "morph",
+  "transitionDuration": 1.2
+ },
+ {
+  "tool": "update_slide",
+  "slides": "7",
+  "transition": "morph",
+  "transitionDuration": 1.0
+ },
+ {
+  "tool": "preview_animation",
+  "slide": 4
+ },
+ {
+  "tool": "preview_animation",
+  "slide": 7
+ },
+ {
+  "tool": "com_invoke",
+  "path": "Slides(1).Shapes(\"Decor poll\").Decorative",
+  "action": "set",
+  "value": -1
+ },
+ {
+  "tool": "com_invoke",
+  "path": "Slides(1).Shapes(\"Decor push\").Decorative",
+  "action": "set",
+  "value": -1
+ },
+ {
+  "tool": "update_shape",
+  "slide": 3,
+  "shapeName": "!!kafka",
+  "altText": "Kafka（下一页移入）"
+ },
+ {
+  "tool": "score_design"
+ },
+ {
+  "tool": "save_presentation",
+  "path": "C:/Users/Public/Documents/订单服务_从轮询到Kafka.pptx",
+  "embedFonts": true
+ },
+ {
+  "tool": "_reply",
+  "text": "做好了，10 页，已存到 C:/Users/Public/Documents/订单服务_从轮询到Kafka.pptx（嵌入了字体）。\n\n**思路**：给后端同事现场讲，所以按\"问题 → 机制 → 新架构 → 迁移 → 效果 → 踩坑 → 总结\"走。配色用冷白底 + 蓝黑字：橙色只表示问题（6×、4.2 秒、重复、乱序），蓝色只表示新链路（Kafka、上线后的数）。灰色是旧链路，三种颜色全篇都是这个意思。\n\n**每页内容和放映时要点几下**\n1. 封面：不用点，标题和副标题自动出现\n2. 高峰轮询 QPS 是业务的 6 倍：点 4 下。前两下是两根柱子，后两下是 CPU 78% 和 P99 4.2 秒\n3. 轮询架构：点 3 下。第 1 下三个下游开始扫表；第 2 下橙点在库里停一会儿才被扫走，用来讲延迟；第 3 下出结论\"扫得勤库累、扫得慢延迟高\"\n4. Kafka 架构：**平滑切换**。扫表的虚线消失，Kafka 从下方移进来，箭头自动擦出。之后点 2 下：第 1 下一条事件进 Kafka，再分给三个下游；第 2 下出结论\n5. 迁移：点 3 下。双写、3 周灰度（蓝色一点点吃掉灰色，约 2 秒）、下线轮询\n6. 改造前：不用点，两根柱子随翻页自动长出来\n7. 上线后：**平滑切换**。柱子缩到 180 毫秒和 31%，虚线框留着原来的高度，−96% 和 −60% 自动出现。之后点 1 下出原因\n8. 坑一·重复消费：点 4 下。正常流程、重启后重复投递、原因、修法\n9. 坑二·顺序：点 3 下。第 1 下两条消息\"赛跑\"，后发的 ② 先到；后两下各出一条修法\n10. 总结三件事：点 3 下\n\n每次点击讲什么，都写在各页备注的【点击 n】里。\n\n**请你核对或补充**（这些我没法从你给的信息确认，备注里也标了\"待核对\"）：\n- 第 3、4 页的\"下游服务 A/B/C\"换成真实服务名。topic 名要不要写上也由你定。\n- 第 8、9 页的修法是按常见做法写的：幂等键用\"订单号 + 版本号\"，分区 key 用订单号，再带版本号兜底。请换成你们实际的方案，最好各补一个当时真遇到的例子。\n- 第 5 页：我把\"双写\"理解成\"写库的同时发事件，轮询照跑\"。灰度的斜线只是示意，如果有每周的实际比例，可以标上去。\n- 4.2 秒、180 毫秒、78%、31% 的统计口径（哪个时段、峰值还是均值）最好在讲的时候说一句。−96% 和 −60% 是我按你给的数字算的相对降幅。\n\n**几点说明**\n- 第 3 页编辑时 Kafka 方块放在页面下方画外，这是为了第 4 页平滑切换时让它移进来，请不要删。\n- 平滑切换需要 PowerPoint 2019 / Microsoft 365。会场电脑如果版本旧或用 WPS，第 4、7 页会退化成普通淡入。\n- 我看不到实际播放效果，请在 PowerPoint 里完整放映一遍，重点看第 3、4、9 页的移动动画和两处平滑切换。\n- 如果之后还要把稿子发给大家，导出 PDF 时所有逐步出现的内容会一次全显示。第 6、7 页在 PDF 里是两张独立的前后对比图，仍然能看懂。"
+ }
+]

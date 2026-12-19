@@ -1,6 +1,6 @@
 ---
 name: ppt-design
-description: 用 pptmcp 新建、重做或美化 PowerPoint。根据用途、受众和内容选择视觉表达，提供可直接使用或改写的版式、配色和工具配方，并通过渲染检查可读性与构图。Design and review PowerPoint decks with pptmcp.
+description: 用 pptmcp 新建、重做或美化 PowerPoint。根据用途、受众和内容选择视觉表达，提供可直接使用或改写的版式、配色和工具配方，并通过渲染检查可读性与构图；要现场讲的稿子配合 ppt-motion 规划每页的动画和平滑切换。Design and review PowerPoint decks with pptmcp.
 ---
 
 # 按内容设计 PPT
@@ -19,6 +19,7 @@ description: 用 pptmcp 新建、重做或美化 PowerPoint。根据用途、受
 
 1. **明确用途**：从用户信息确定受众、投影 / 屏幕共享 / 独立阅读、时长、品牌模板和已有素材。缺失的信息确实影响设计时再问。有指定模板用 `create_presentation` 的 `templatePath`。
 2. **组织内容**：列出各页要让人理解的事，以及支持它的证据。现场讲解控制信息量；阅读材料保留必要上下文。见 `references/writing.md`。
+   - 现场讲的稿子，同时写出每页的**讲解节拍**：讲这一页会说哪几句，每句话对应画面上出现或变化什么。方法和格式见 ppt-motion skill（没加载时读 `../ppt-motion/SKILL.md`）。没有这一步，后面只会搭出一份静态稿，放映起来和 PDF 一样。
 3. **定视觉方向**：用 `references/direction.md` 的简短方向卡说明选择依据。方向不明确时，比较两个适合任务的构思再选；明确时直接做。色板和字体可以参考 `references/styles.md`，也可以自行定义。
    - **接着写视觉系统卡**（`references/visual-system.md`）：气质参照、主色占多大面积、字号表、每页的三层、一种形状母题、卡片海拔、点缀词汇、图像层、每种页型的主角，以及从 `references/layout-gallery.md` 选出的 6–10 种页型和整份稿的页型序列。可以从 `references/presets.md` 的 10 套起手系统里挑最接近的一套改。后面每页照卡搭，不每页重新发明，也不全篇一个骨架。
    - **四条硬规则**（`visual-system.md` 第 0 节）：填充不描边；每页一个占约三分之一画面的主角；每页有底层；2.5pt 以下的细线一页不超过 3 条。
@@ -28,9 +29,9 @@ description: 用 pptmcp 新建、重做或美化 PowerPoint。根据用途、受
    - 内容布局参考 `references/layout.md`，封面和大字页参考 `references/covers.md`；
    - 图表和文字参考 `references/charts.md`、`references/typography.md`；
    - 需要背景、点缀、图片时，再读 `references/backgrounds.md`、`references/decor.md`、`references/images.md`；
-   - 有运动或逐步讲解需求时读 `references/animation.md`，搭这一页时安排动画。
+   - **动画和页面一起搭**：现场讲的稿子，每页按节拍表在 `build_slide` 的元素里写 `animation`，元素按讲解顺序排；Morph 对在搭完第一页后马上 `duplicate_slide` 做出来。配方见 ppt-motion，进阶技法见 `references/animation.md`。阅读稿、只发 PDF 的稿子不加逐步动画。
    - 需要更强的表现力或某个具体效果时，从 `references/techniques.md` 按效果查技法和文件（见下面的"进阶参考"）。
-5. **看图修改**：用 `render_slide` 看实际效果，`check_slide` 查问题；动画用 `preview_animation` 看。按 `references/review.md` 检查重点、阅读顺序和关系。先改最影响理解的一处，再看效果。看图时专门问一句：这页是"面"撑起来的，还是"线"撑起来的？是线就把框改成实心块、把细箭头改成粗连线或箭头块。
+5. **看图修改**：用 `render_slide` 看实际效果，`check_slide` 查问题。`render_slide` 只显示最后的静态画面；有动画或 Morph 的页再用 `preview_animation` 核对点击次数是否等于节拍数、开页画面和每一步是否成立。按 `references/review.md` 检查重点、阅读顺序和关系。先改最影响理解的一处，再看效果。看图时专门问一句：这页是"面"撑起来的，还是"线"撑起来的？是线就把框改成实心块、把细箭头改成粗连线或箭头块。
 6. **全篇复查**：连看各页，检查重复是否帮助比较、变化是否表达转折。最后用 `score_design` 定位错误和待判断项，处理方式见 `references/scoring.md`。它不裁定风格优劣，也不能代替看图。
 7. **交付**：替代文字、阅读顺序、字体嵌入、导出格式和文件体积按 `references/delivery.md` 收尾。
 
@@ -129,12 +130,15 @@ description: 用 pptmcp 新建、重做或美化 PowerPoint。根据用途、受
   {"type": "chart", "left": 52, "top": 140, "width": 560, "height": 320, "chartType": "bar",
    "categories": ["电子", "更重的原子核", "氦核", "质子"],
    "series": [{"name": "占比", "values": [1, 1, 9, 89], "color": "accent4", "pointColors": [null, null, null, "accent1"]}],
-   "legend": "none", "dataLabels": true, "labelFormat": "0\"%\"", "gridlines": false, "valueAxis": false, "gapWidth": 60, "chartTitle": "", "fontSize": 16},
+   "legend": "none", "dataLabels": true, "labelFormat": "0\"%\"", "gridlines": false, "valueAxis": false, "gapWidth": 60, "chartTitle": "", "fontSize": 16,
+   "animation": {"effect": "Wipe", "direction": "left", "animateBy": "category", "animateBackground": false, "duration": 0.4}},
   {"type": "text", "left": 636, "top": 150, "width": 264, "height": 120, "text": "按粒子数计。\n电子和重核加起来不到 2%，却是判断加速源性质的关键线索。",
-   "fontSize": 18, "color": "dark2", "margins": "0", "lineSpacing": 1.35, "spaceAfter": 10}]}
+   "fontSize": 18, "color": "dark2", "margins": "0", "lineSpacing": 1.35, "spaceAfter": 10,
+   "animation": {"effect": "Fade", "animateBy": "paragraph", "duration": 0.4}}],
+ "notes": "【点击 1–4】四根条从下往上出现，讲到质子停一下。【点击 5】按粒子数计。【点击 6】电子和重核虽少，却是线索。"}
 ```
 
-说明文字投影用 18pt；阅读稿可以降到 16pt。
+说明文字投影用 18pt；阅读稿可以降到 16pt。这一页现场讲：标题和坐标轴开页就在，条形一类一拍，说明一段一拍；做阅读稿时去掉两个 `animation`。
 
 - 标题字体的文字框写 `"fontName": "+mj-lt|+mj-ea"`。正文默认就是主题的正文字体，不用写。这样字体都跟着主题走。
 - 线条写 `"lineDash": "dash"` 是虚线，`"dot"` 是点线；文字写 `"vertical": true` 是竖排。
